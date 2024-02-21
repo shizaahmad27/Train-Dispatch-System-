@@ -6,6 +6,9 @@ package edu.ntnu.stud;
 public class Complex extends Vector2D {
 
 
+    private final double imaginaryPart;
+    private final double realPart;
+
     /**
      * The constructor initializes the complex number with the given real and imaginary parts.
      *
@@ -14,6 +17,8 @@ public class Complex extends Vector2D {
      */
 public Complex(double realPart, double imaginaryPart) {
         super(realPart, imaginaryPart);
+        this.realPart = realPart;
+        this.imaginaryPart = imaginaryPart;
     }
 
     /**
@@ -55,5 +60,10 @@ public Complex(double realPart, double imaginaryPart) {
         return new Complex(real, imag);
     }
 
+    public Complex multiply(Complex other) {
+        double real = getX0() * other.getX0() - getX1() * other.getX1();
+        double imag = getX0() * other.getX1() + getX1() * other.getX0();
+        return new Complex(real, imag);
+    }
 }
 

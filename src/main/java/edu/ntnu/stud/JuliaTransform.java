@@ -7,7 +7,7 @@ package edu.ntnu.stud;
  */
 public class JuliaTransform implements Transform2D {
     private Complex point;
-    private int sign; // +1 or -1
+    private int sign;
 
   /**
    * Instantiates a new Julia transform.
@@ -16,6 +16,12 @@ public class JuliaTransform implements Transform2D {
    * @param sign the sign
    */
   public JuliaTransform(Complex point, int sign) {
+      if (point == null) {
+          throw new IllegalArgumentException("Complex point cannot be null");
+      }
+      if (sign != 1 && sign != -1) {
+          throw new IllegalArgumentException("Sign must be either +1 or -1");
+      }
       this.point = point;
       this.sign = sign;
     }
@@ -25,28 +31,19 @@ public class JuliaTransform implements Transform2D {
      * Overrides the transform method in the Transform2D interface.
      * The method transforms a point using the square root transformation of a complex number.
      *
-     * @param v the point to be transformed
+     * @param z the point to be transformed
      * @return Vector2D The resulting point.
      */
     @Override
-    public Vector2D transform(Vector2D v) {
-        // Convert the Vector2D point to a Complex number
-        Complex z = new Complex(v.getX0(), v.getX1());
-
-        // Subtract the complex constant 'point' from 'z'
-        Complex zMinusC = (Complex) z.subtract(this.point); // Make sure 'this.point' is a Complex object
-
-        // Calculate the square root of the result
-        Complex sqrtZMinusC = zMinusC.sqrt();
-
-        // Depending on the sign, we use the positive or negative square root
-        if (this.sign < 0) {
-            sqrtZMinusC = new Complex(-sqrtZMinusC.getRealPart(), -sqrtZMinusC.getImaginaryPart());
+    public Vector2D transform(Vector2D z) {
+        if (z == null) {
+            throw new IllegalArgumentException("Vector v cannot be null");
         }
+        Complex zComplex = new Complex(z.getX0(), z.getX1());
+        Complex multiplied = zComplex.multiply(new Complex(sign, 0));
+        Complex result = multiplied.sqrt();
+        return new Vector2D(result.getRealPart(), result.getImaginaryPart());
 
-        // Return the result as a new Vector2D
-        return new Vector2D(sqrtZMinusC.getRealPart(), sqrtZMinusC.getImaginaryPart());
     }
-
 }
 

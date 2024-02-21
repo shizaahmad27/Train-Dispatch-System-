@@ -4,6 +4,11 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * The class Matrix2x2Test is a test class for the Matrix2x2 class.
+ * Responsibility: To test the Matrix2x2 class.
+ */
 class Matrix2x2Test {
 
   @Test

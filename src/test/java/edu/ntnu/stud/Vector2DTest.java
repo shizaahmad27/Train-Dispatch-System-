@@ -6,7 +6,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Nested;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-
+/**
+ * The class Vector2DTest is a test class for the Vector2D class.
+ * Responsibility: To test the Vector2D class.
+ */
 public class Vector2DTest {
 
     private static final double DELTA = 1e-6;
