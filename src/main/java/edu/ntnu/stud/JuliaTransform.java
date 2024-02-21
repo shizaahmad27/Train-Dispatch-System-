@@ -16,4 +16,9 @@ public JuliaTransform(Complex point, int sign) {
 
     return new Vector2D(x0, x1);
   }
+
+  /*
+    public static void main(String[] args) {
+        System.out.println("Hello, world!");
+   */
 }
