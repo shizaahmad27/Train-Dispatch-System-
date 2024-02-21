@@ -10,10 +10,6 @@ import org.junit.jupiter.api.Nested;
  * Responsibility: To test the Complex class.
  */
 public class ComplexTest {
-
-    /*
-        * The delta value used for comparing double values.
-     */
         private static final double DELTA = 1e-6;
 
         @Nested

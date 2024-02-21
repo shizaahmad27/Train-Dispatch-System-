@@ -15,6 +15,9 @@ public class AffineTransform2D implements Transform2D {
    * @param vector the vector
    */
   public AffineTransform2D(Matrix2x2 matrix, Vector2D vector) {
+    if (matrix == null || vector == null) {
+      throw new IllegalArgumentException("Matrix and Vector cannot be null");
+    }
     this.matrix= matrix;
     this.vector = vector;
   }
