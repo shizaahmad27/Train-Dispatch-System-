@@ -15,4 +15,9 @@ public JuliaTransform(Complex point, int sign) {
     double x1 = 2 * point.getReal() * point.getImaginary() + this.point.getImaginary();
     return new Vector2D(x0, x1);
   }
+
+  /*
+    public static void main(String[] args) {
+        System.out.println("Hello, world!");
+   */
 }
