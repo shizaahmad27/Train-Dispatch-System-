@@ -36,4 +36,41 @@ public class Matrix2x2 {
     double x1 = a10 * vector.getX0() + a11 * vector.getX1();
     return new Vector2D(x0, x1);
   }
+
+  /**
+   * Method for getting the value of the first row and first column.
+   *
+   * @return double The value of the first row and first column.
+   */
+  public double getA00() {
+    return a00;
+  }
+
+  /**
+   * Method for getting the value of the first row and second column.
+   *
+   * @return double The value of the first row and second column.
+   */
+  public double getA01() {
+    return a01;
+  }
+
+  /**
+   * Method for getting the value of the second row and first column.
+   *
+   * @return double The value of the second row and first column.
+   */
+  public double getA10() {
+    return a10;
+  }
+
+  /**
+   * Method for getting the value of the second row and second column.
+   *
+   * @return double The value of the second row and second column.
+   */
+  public double getA11() {
+    return a11;
+  }
+
 }
