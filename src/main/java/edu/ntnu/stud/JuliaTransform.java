@@ -9,6 +9,7 @@ public JuliaTransform(Complex point, int sign) {
     this.sign = sign;
   }
 
+  @Override
   public Vector2D transform(Complex point) {
     double x0 = point.getReal() * point.getReal() - point.getImaginary() * point.getImaginary() + this.point.getReal();
     double x1 = 2 * point.getReal() * point.getImaginary() + this.point.getImaginary();
