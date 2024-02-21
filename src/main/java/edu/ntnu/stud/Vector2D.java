@@ -12,6 +12,9 @@ public class Vector2D {
    * @param x1 the x 1
    */
   public Vector2D(double x0, double x1) {
+    if(Double.isNaN(x0) || Double.isNaN(x1)) {
+      throw new IllegalArgumentException("NaN is not allowed");
+    }
     this.x0 = x0;
     this.x1 = x1;
   }
@@ -37,20 +40,28 @@ public class Vector2D {
   /**
    * Method that adds two vectors and returns the result.
    *
+   * @throws IllegalArgumentException if the vector is null.
    * @param other the other vector to add to this vector
    * @return the vector 2 d
    */
   public Vector2D add(Vector2D other) {
+    if (other == null) {
+      throw new IllegalArgumentException("Null Vector2D is not allowed");
+    }
     return new Vector2D(x0 + other.x0, x1 + other.x1);
   }
 
   /**
    * Method that subtracts two vectors and returns the result.
    *
+   * @throws IllegalArgumentException if the vector is null.
    * @param other the other vector to subtract from this vector
    * @return the vector 2 d
    */
   public Vector2D subtract(Vector2D other) {
+    if (other == null) {
+      throw new IllegalArgumentException("Null Vector2D is not allowed");
+    }
     return new Vector2D(x0 - other.x0, x1 - other.x1);
   }
 }

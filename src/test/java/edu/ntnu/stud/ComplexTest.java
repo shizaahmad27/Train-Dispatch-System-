@@ -50,6 +50,7 @@ public class ComplexTest {
         @DisplayName("Tests for the Complex class sqrt method")
         class ComplexSqrtTest {
             @Test
+            @DisplayName("Test sqrt with positive real number only")
             public void testSqrtPositiveRealOnly() {
                 Complex complex = new Complex(4.0, 0.0);
                 Complex result = complex.sqrt();
@@ -58,6 +59,7 @@ public class ComplexTest {
             }
 
             @Test
+            @DisplayName("Test sqrt with negative real number only")
             public void testSqrtNegativeRealOnly() {
                 Complex complex = new Complex(-4.0, 0.0);
                 Complex result = complex.sqrt();
@@ -66,6 +68,7 @@ public class ComplexTest {
             }
 
             @Test
+            @DisplayName("Test sqrt with positive imaginary number only")
             public void testSqrtPositiveImaginaryOnly() {
                 Complex complex = new Complex(0.0, 4.0);
                 Complex result = complex.sqrt();
@@ -74,6 +77,7 @@ public class ComplexTest {
             }
 
             @Test
+            @DisplayName("Test sqrt with negative imaginary number only")
             public void testSqrtComplexNumber() {
                 Complex complex = new Complex(1.0, 1.0);
                 Complex result = complex.sqrt();

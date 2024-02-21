@@ -1,18 +1,13 @@
 package edu.ntnu.stud;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
-
-/**
- * Test-class for the Matrix2x2 class.
- */
 class Matrix2x2Test {
 
-  /**
-   * Test for the multiplying method in the Matrix2x2 class.
-   */
   @Test
+  @DisplayName("Test the multiply method")
   void multiplyTest() {
     Matrix2x2 matrix = new Matrix2x2(1, 2, 3, 4);
     Vector2D vector = new Vector2D(5, 6);
@@ -20,5 +15,21 @@ class Matrix2x2Test {
 
     assertEquals(17, result.getX0());
     assertEquals(39, result.getX1());
+  }
+
+  @Test
+  @DisplayName("Test the constructor with NaN")
+  void constructorWithNaNShouldThrowException() {
+    assertThrows(IllegalArgumentException.class, () -> new Matrix2x2(Double.NaN, 1, 2, 3), "Constructor did not throw for NaN input");
+    assertThrows(IllegalArgumentException.class, () -> new Matrix2x2(1, Double.NaN, 2, 3), "Constructor did not throw for NaN input");
+    assertThrows(IllegalArgumentException.class, () -> new Matrix2x2(1, 2, Double.NaN, 3), "Constructor did not throw for NaN input");
+    assertThrows(IllegalArgumentException.class, () -> new Matrix2x2(1, 2, 3, Double.NaN), "Constructor did not throw for NaN input");
+  }
+
+  @Test
+  @DisplayName("Test multiply with null vector")
+  void multiplyWithNullVectorShouldThrowException() {
+    Matrix2x2 matrix = new Matrix2x2(1, 2, 3, 4);
+    assertThrows(IllegalArgumentException.class, () -> matrix.multiply(null), "Multiply did not throw for null vector");
   }
 }
