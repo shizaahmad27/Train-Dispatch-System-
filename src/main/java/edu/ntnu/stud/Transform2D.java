@@ -2,6 +2,7 @@ package edu.ntnu.stud;
 
 /**
  * The interface Transform2D represents a 2D transformation.
+ * Responsibility: Represent a 2D transformation.
  */
 public interface Transform2D {
   /**

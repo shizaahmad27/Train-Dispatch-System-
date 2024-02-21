@@ -2,6 +2,7 @@ package edu.ntnu.stud;
 
 /**
  * The class AffineTransform2D represents an affine transformation in 2D space.
+ * Responsibility: Represent an affine transformation in 2D space.
  */
 public class AffineTransform2D implements Transform2D {
   private Matrix2x2 matrix;

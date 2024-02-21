@@ -1,14 +1,33 @@
 package edu.ntnu.stud;
 
+/**
+ * The class JuliaTransform represents a transformation in 2D space.
+ * The transformation is a square root transformation of a complex number.
+ * Responsibility: Represent a transformation in 2D space.
+ */
 public class JuliaTransform implements Transform2D {
     private Complex point;
     private int sign; // +1 or -1
 
-    public JuliaTransform(Complex point, int sign) {
+  /**
+   * Instantiates a new Julia transform.
+   *
+   * @param point the point
+   * @param sign the sign
+   */
+  public JuliaTransform(Complex point, int sign) {
       this.point = point;
       this.sign = sign;
     }
 
+    /**
+     * Method for transforming a point using the transformation.
+     * Overrides the transform method in the Transform2D interface.
+     * The method transforms a point using the square root transformation of a complex number.
+     *
+     * @param v the point to be transformed
+     * @return Vector2D The resulting point.
+     */
     @Override
     public Vector2D transform(Vector2D v) {
         // Convert the Vector2D point to a Complex number
