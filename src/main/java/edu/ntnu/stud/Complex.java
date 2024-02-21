@@ -5,6 +5,7 @@ package edu.ntnu.stud;
  */
 public class Complex extends Vector2D {
 
+
     /**
      * The constructor initializes the complex number with the given real and imaginary parts.
      *
@@ -13,6 +14,25 @@ public class Complex extends Vector2D {
      */
 public Complex(double realPart, double imaginaryPart) {
         super(realPart, imaginaryPart);
+    }
+
+    /**
+     * Method for getting the real part of the complex number.
+     *
+     * @return double The real part of the complex number.
+     */
+    public double getRealPart() {
+        return getX0();
+    }
+
+    /**
+     * Method for getting the imaginary part of the complex number.
+     *
+     * @return double The imaginary part of the complex number.
+     */
+
+    public double getImaginaryPart() {
+        return getX1();
     }
 
     /**
