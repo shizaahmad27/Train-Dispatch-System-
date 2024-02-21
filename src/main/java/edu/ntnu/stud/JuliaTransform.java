@@ -1,6 +1,6 @@
 package edu.ntnu.stud;
 
-public class JuliaTransform {
+public class JuliaTransform implements Transform2D  {
   private Complex point;
   private int sign;
 
@@ -8,11 +8,12 @@ public JuliaTransform(Complex point, int sign) {
     this.point = point;
     this.sign = sign;
   }
-
   @Override
-  public Vector2D transform(Complex point) {
-    double x0 = point.getReal() * point.getReal() - point.getImaginary() * point.getImaginary() + this.point.getReal();
-    double x1 = 2 * point.getReal() * point.getImaginary() + this.point.getImaginary();
+  public Vector2D transform(Vector2D point) {
+    Complex z = new Complex(point.getX0(), point.getX1());
+
+    Complex sub = z.subtract(point);
+
     return new Vector2D(x0, x1);
   }
 }
