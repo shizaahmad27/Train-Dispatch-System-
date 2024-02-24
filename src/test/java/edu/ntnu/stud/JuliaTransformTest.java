@@ -52,7 +52,7 @@ public class JuliaTransformTest {
   @Test
   @DisplayName("Test that the transform method returns the correct result")
   void testTransform() {
-    Complex point = new Complex(1, 1);
+    Complex point = new Complex(0, 0);
     JuliaTransform transform = new JuliaTransform(point, 1);
     Vector2D vector = new Vector2D(1, 1);
     Vector2D result = transform.transform(vector);
