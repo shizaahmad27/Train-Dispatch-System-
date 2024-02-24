@@ -65,5 +65,12 @@ public Complex(double realPart, double imaginaryPart) {
         double imag = getX0() * other.getX1() + getX1() * other.getX0();
         return new Complex(real, imag);
     }
+
+
+    public Complex subtract(Complex other) {
+        double real = getX0() - other.getX0();
+        double imag = getX1() - other.getX1();
+        return new Complex(real, imag);
+    }
 }
 

@@ -40,7 +40,8 @@ public class JuliaTransform implements Transform2D {
             throw new IllegalArgumentException("Vector v cannot be null");
         }
         Complex zComplex = new Complex(z.getX0(), z.getX1());
-        Complex multiplied = zComplex.multiply(new Complex(sign, 0));
+        Complex temp = zComplex.subtract(point);
+        Complex multiplied = temp.multiply(new Complex(sign, 0));
         Complex result = multiplied.sqrt();
         return new Vector2D(result.getRealPart(), result.getImaginaryPart());
 
