@@ -1,4 +1,4 @@
-package edu.ntnu.stud;
+package edu.ntnu.stud.model;
 
 /**
  * The class JuliaTransform represents a transformation in 2D space.
@@ -41,8 +41,12 @@ public class JuliaTransform implements Transform2D {
         }
         Complex zComplex = new Complex(z.getX0(), z.getX1());
         Complex temp = zComplex.subtract(point);
-        Complex multiplied = temp.multiply(new Complex(sign, 0));
-        Complex result = multiplied.sqrt();
+        Complex result = temp.sqrt();
+
+        if(sign == -1) {
+            return new Vector2D(result.getRealPart() * -1, result.getImaginaryPart() * -1);
+        }
+
         return new Vector2D(result.getRealPart(), result.getImaginaryPart());
 
     }

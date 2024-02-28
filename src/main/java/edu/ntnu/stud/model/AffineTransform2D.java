@@ -1,4 +1,4 @@
-package edu.ntnu.stud;
+package edu.ntnu.stud.model;
 
 /**
  * The class AffineTransform2D represents an affine transformation in 2D space.
