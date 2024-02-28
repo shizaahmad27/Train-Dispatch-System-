@@ -1,4 +1,4 @@
-package edu.ntnu.stud;
+package edu.ntnu.stud.model;
 
 /**
  * The class Matrix2x2 represents a 2x2 matrix with four values.

@@ -1,4 +1,4 @@
-package edu.ntnu.stud;
+package edu.ntnu.stud.model;
 
 /**
  * The class Complex represents a complex number with a real and an imaginary part.
@@ -60,14 +60,19 @@ public Complex(double realPart, double imaginaryPart) {
         return new Complex(real, imag);
     }
 
-    public Complex multiply(Complex other) {
-        double real = getX0() * other.getX0() - getX1() * other.getX1();
-        double imag = getX0() * other.getX1() + getX1() * other.getX0();
-        return new Complex(real, imag);
-    }
 
+     /**
+      * Method for subtracting two complex numbers.
+      *
+      * @param other the other complex number to add to this complex number
+      * @return Complex The sum of the two complex numbers.
+      */
 
     public Complex subtract(Complex other) {
+      if(!(other instanceof Complex)) {
+        throw new ClassCastException("Complex number expected");
+
+      }
         double real = getX0() - other.getX0();
         double imag = getX1() - other.getX1();
         return new Complex(real, imag);

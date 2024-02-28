@@ -1,4 +1,4 @@
-package edu.ntnu.stud;
+package edu.ntnu.stud.model;
 
 /**
  * The interface Transform2D represents a 2D transformation.
