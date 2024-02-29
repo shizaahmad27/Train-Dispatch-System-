@@ -1,12 +1,12 @@
 package edu.ntnu.stud.model;
 
 /**
- * The class AffineTransform2D represents an affine transformation in 2D space.
- * Responsibility: Represent an affine transformation in 2D space.
+ * The class AffineTransform2D represents an affine transformation in 2D space. Responsibility:
+ * Represent an affine transformation in 2D space.
  */
 public class AffineTransform2D implements Transform2D {
-  private Matrix2x2 matrix;
-  private Vector2D vector;
+  private final Matrix2x2 matrix;
+  private final Vector2D vector;
 
   /**
    * The constructor initializes the affine transformation with the given matrix and vector.
@@ -18,7 +18,7 @@ public class AffineTransform2D implements Transform2D {
     if (matrix == null || vector == null) {
       throw new IllegalArgumentException("Matrix and Vector cannot be null");
     }
-    this.matrix= matrix;
+    this.matrix = matrix;
     this.vector = vector;
   }
 
@@ -26,8 +26,8 @@ public class AffineTransform2D implements Transform2D {
    * Method for transforming a point using the affine transformation.
    *
    * @param point the point to be transformed
-   * @throws IllegalArgumentException if the vector is null.
    * @return Vector2D The resulting point.
+   * @throws IllegalArgumentException if the vector is null.
    */
   @Override
   public Vector2D transform(Vector2D point) {
