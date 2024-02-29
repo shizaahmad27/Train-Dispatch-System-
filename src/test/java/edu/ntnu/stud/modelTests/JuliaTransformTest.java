@@ -2,7 +2,9 @@ package edu.ntnu.stud.modelTests;
 import edu.ntnu.stud.model.Complex;
 import edu.ntnu.stud.model.JuliaTransform;
 import edu.ntnu.stud.model.Vector2D;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -52,18 +54,35 @@ public class JuliaTransformTest {
             }, "Vector v cannot be null");
         }
 
-  @Test
-  @DisplayName("Test that the transform method returns the correct result")
-  void testTransform() {
-    Complex point = new Complex(0, 0);
-    JuliaTransform transform = new JuliaTransform(point, 1);
-    Vector2D vector = new Vector2D(1, 1);
-    Vector2D result = transform.transform(vector);
-    assertEquals(1.09868411346781, result.getX0(), 1e-10);
-    assertEquals(0.45508986056222733, result.getX1(), 1e-10);
-        }
+  @Nested
+  @DisplayName("Tests for the transform method")
+    class TransformMethodTest {
+      @Test
+      @DisplayName("Test that the transform method returns the correct result")
+      void testTransform() {
+          Complex point = new Complex(0, 0);
+          JuliaTransform transform = new JuliaTransform(point, 1);
+          Vector2D vector = new Vector2D(1, 1);
+          Vector2D result = transform.transform(vector);
 
+          assertEquals(1.09868411346781, result.getX0(), 1e-10);
+          assertEquals(0.45508986056222733, result.getX1(), 1e-10);
+      }
+      @Test
+        @DisplayName("Test that the transform method returns the correct result when the sign is negative")
+      public void testTransformWithNegativeSign() {
+          Complex point = new Complex(0, 0);
+          Vector2D vector = new Vector2D(1, 1);
+          JuliaTransform transform = new JuliaTransform(point, -1);
+
+          Vector2D result = transform.transform(vector);
+
+          assertEquals(-1.09868411346781, result.getX0(), 1e-10);
+          assertEquals(-0.45508986056222733, result.getX1(), 1e-10);
+      }
+  }
     }
+
 
 
 

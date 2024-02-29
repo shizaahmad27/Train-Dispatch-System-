@@ -82,7 +82,5 @@ public class ComplexTest {
                 Assertions.assertTrue(result.getX1() > 0, "Imaginary part of sqrt of complex number should be positive.");
             }
         }
-
-
     }
 

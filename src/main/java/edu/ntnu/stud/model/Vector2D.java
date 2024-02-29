@@ -2,8 +2,8 @@ package edu.ntnu.stud.model;
 
 /** The class Vector2D represents a 2D vector with x and y components. */
 public class Vector2D {
-  private double x0;
-  private double x1;
+  private final double x0;
+  private final double x1;
 
   /**
    * The constructor initializes the vector with the given x and y components.
@@ -12,7 +12,7 @@ public class Vector2D {
    * @param x1 the x 1
    */
   public Vector2D(double x0, double x1) {
-    if(Double.isNaN(x0) || Double.isNaN(x1)) {
+    if (Double.isNaN(x0) || Double.isNaN(x1)) {
       throw new IllegalArgumentException("NaN is not allowed");
     }
     this.x0 = x0;
@@ -40,9 +40,9 @@ public class Vector2D {
   /**
    * Method that adds two vectors and returns the result.
    *
-   * @throws IllegalArgumentException if the vector is null.
    * @param other the other vector to add to this vector
    * @return the vector 2 d
+   * @throws IllegalArgumentException if the vector is null.
    */
   public Vector2D add(Vector2D other) {
     if (other == null) {
@@ -54,9 +54,10 @@ public class Vector2D {
   /**
    * Method that subtracts two vectors and returns the result.
    *
-   * @throws IllegalArgumentException if the vector is null.
    * @param other the other vector to subtract from this vector
    * @return the vector 2 d
+   * @throws IllegalArgumentException if the vector is null.
+
    */
   public Vector2D subtract(Vector2D other) {
     if (other == null) {
