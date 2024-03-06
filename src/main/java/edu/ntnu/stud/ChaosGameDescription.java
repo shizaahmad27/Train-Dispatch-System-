@@ -14,6 +14,18 @@ public class ChaosGameDescription {
     this.transforms = transforms;
   }
 
+  public Vector2D getMinCoords() {
+    return minCoords;
+  }
+
+  public Vector2D getMaxCoords() {
+    return maxCoords;
+  }
+
+  public List<Vector2D> getTransforms() {
+    return transforms;
+  }
+
 
 
 }
