@@ -1,4 +1,4 @@
-package edu.ntnu.stud;
+package edu.ntnu.stud.controller;
 
 import edu.ntnu.stud.model.Vector2D;
 import java.util.List;
