@@ -1,5 +1,6 @@
-package edu.ntnu.stud;
+package edu.ntnu.stud.controller;
 
+import edu.ntnu.stud.model.Transform2D;
 import edu.ntnu.stud.model.Vector2D;
 import java.util.List;
 
@@ -12,7 +13,7 @@ import java.util.List;
 public class ChaosGameDescription {
   private final Vector2D minCoords;
   private final Vector2D maxCoords;
-  private final List<Vector2D> transforms;
+  private final List<Transform2D> transforms;
 
   /**
    * Constructs a new ChaosGameDescription with the given minimum and maximum coordinates,
@@ -22,7 +23,7 @@ public class ChaosGameDescription {
    * @param maxCoords Vector2D the maximum coordinates (in a vector)
    * @param transforms List of Vector2D for the transformations
    */
-  public ChaosGameDescription(Vector2D minCoords, Vector2D maxCoords, List<Vector2D> transforms) {
+  public ChaosGameDescription(Vector2D minCoords, Vector2D maxCoords, List<Transform2D> transforms) {
     this.minCoords = minCoords;
     this.maxCoords = maxCoords;
     this.transforms = transforms;
@@ -51,7 +52,7 @@ public class ChaosGameDescription {
    *
    * @return List of Vector2D representing the transformations
    */
-  public List<Vector2D> getTransforms() {
+  public List<Transform2D> getTransforms() {
     return transforms;
   }
 

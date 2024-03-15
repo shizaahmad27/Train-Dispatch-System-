@@ -4,6 +4,11 @@ import edu.ntnu.stud.model.AffineTransform2D;
 import edu.ntnu.stud.model.Matrix2x2;
 import edu.ntnu.stud.model.Vector2D;
 
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+
 /**
  * The class ChaosGameCanvas represents a canvas for the chaos game.
  * The canvas iss represented by a two-dimensional array of pixels.
@@ -135,4 +140,30 @@ public class ChaosGameCanvas {
     }
 
 
+    /**
+     * Saves the canvas to a PNG file.
+     * @param filename The name of the file to save.
+     */
+    public void saveToFile(String filename) {
+        // Create a BufferedImage of type INT_RGB with the same width and height as the canvas
+        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+
+        // Iterate over the canvas array to set the pixels of the image
+        for (int i = 0; i < width; i++) {
+            for (int j = 0; j < height; j++) {
+                // Assuming canvas[i][j] holds a color value, adjust this based on your color storage
+                // Here, we use a simple condition to set white for pixels with color value 1, and black otherwise
+                int colorValue = canvas[i][j] == 1 ? 0xFFFFFF : 0x000000;
+                image.setRGB(i, j, colorValue);
+            }
+        }
+
+        // Write the image to file
+        File file = new File(filename);
+        try {
+            ImageIO.write(image, "PNG", file);
+        } catch (IOException e) {
+            System.err.println("Error saving the file: " + e.getMessage());
+        }
+    }
 }
