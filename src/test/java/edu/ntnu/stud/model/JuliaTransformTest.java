@@ -1,8 +1,4 @@
-package edu.ntnu.stud.modelTests;
-import edu.ntnu.stud.model.Complex;
-import edu.ntnu.stud.model.JuliaTransform;
-import edu.ntnu.stud.model.Vector2D;
-import org.junit.jupiter.api.Assertions;
+package edu.ntnu.stud.model;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;

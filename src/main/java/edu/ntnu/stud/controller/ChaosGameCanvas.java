@@ -100,7 +100,7 @@ public class ChaosGameCanvas {
      * @return Vector2D The resulting point.
      */
 
-    private Vector2D transformCoordsToIndices(Vector2D point) {
+    Vector2D transformCoordsToIndices(Vector2D point) {
         Matrix2x2 matrix = new Matrix2x2(
                 (width - 1) / (maxCoords.getX0() - minCoords.getX0()),
                 0,

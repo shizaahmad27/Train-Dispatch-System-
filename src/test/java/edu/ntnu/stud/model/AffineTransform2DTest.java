@@ -1,8 +1,5 @@
-package edu.ntnu.stud.modelTests;
+package edu.ntnu.stud.model;
 
-import edu.ntnu.stud.model.AffineTransform2D;
-import edu.ntnu.stud.model.Matrix2x2;
-import edu.ntnu.stud.model.Vector2D;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;

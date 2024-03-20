@@ -1,6 +1,5 @@
-package edu.ntnu.stud.modelTests;
+package edu.ntnu.stud.model;
 
-import edu.ntnu.stud.model.Complex;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
