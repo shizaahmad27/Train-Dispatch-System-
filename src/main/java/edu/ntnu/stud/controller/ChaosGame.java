@@ -18,6 +18,7 @@ public class ChaosGame {
     private Vector2D currentPosition;
     private final Random random;
 
+
     /**
      * Constructs a ChaosGame with a given description and canvas.
      * Initializes the current position at (0,0) by default.
@@ -51,5 +52,15 @@ public class ChaosGame {
             canvas.putPixel(currentPosition, 1); // Draw the pixel (assuming color 1 represents a pixel).
         }
     }
+
+    /**
+     * Returns the ChaosGameDescription associated with this ChaosGame instance.
+     *
+     * @return The current game's description.
+     */
+    public ChaosGameDescription getDescription() {
+        return this.description;
+    }
+
 
 }
