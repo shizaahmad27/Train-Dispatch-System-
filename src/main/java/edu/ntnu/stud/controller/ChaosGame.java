@@ -25,10 +25,13 @@ public class ChaosGame {
      * @param description The game's rules and transformations.
      * @param canvas The canvas to draw the fractal on.
      */
-    public ChaosGame(ChaosGameDescription description, ChaosGameCanvas canvas) {
+    public ChaosGame(ChaosGameDescription description, ChaosGameCanvas canvas) throws IllegalArgumentException {
+        if (description == null) {
+            throw new IllegalArgumentException("Description cannot be null");
+        }
         this.description = description;
         this.canvas = canvas;
-        this.currentPosition = new Vector2D(0, 0); // Initialize at (0,0) as specified.
+        this.currentPosition = new Vector2D(0, 0);
         this.random = new Random();
     }
 
@@ -48,4 +51,5 @@ public class ChaosGame {
             canvas.putPixel(currentPosition, 1); // Draw the pixel (assuming color 1 represents a pixel).
         }
     }
+
 }
