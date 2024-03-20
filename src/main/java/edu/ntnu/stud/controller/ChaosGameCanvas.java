@@ -25,6 +25,8 @@ public class ChaosGameCanvas {
     private Vector2D maxCoords;
 
     private AffineTransform2D transformCoordsToIndices;
+    private int[][] grid; // The grid where the fractal is drawn
+
 
     /**
      * Constructor for the ChaosGameCanvas class.
@@ -164,6 +166,21 @@ public class ChaosGameCanvas {
             ImageIO.write(image, "PNG", file);
         } catch (IOException e) {
             System.err.println("Error saving the file: " + e.getMessage());
+        }
+    }
+
+    public void printAsciiFractal() {
+        if (grid == null) {
+            System.out.println("The fractal grid has not been initialized.");
+            return;
+        }
+
+        // ASCII art assumes 0 is empty space and any non-zero value is a filled pixel.
+        for (int i = 0; i < grid.length; i++) { // Loop through rows
+            for (int j = 0; j < grid[i].length; j++) { // Loop through columns
+                System.out.print(grid[i][j] == 0 ? " " : "*"); // Print a space for 0, and an asterisk for any non-zero value
+            }
+            System.out.println(); // Newline after each row
         }
     }
 }
