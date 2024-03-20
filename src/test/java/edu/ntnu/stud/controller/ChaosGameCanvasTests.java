@@ -1,6 +1,7 @@
 package edu.ntnu.stud.controller;
 
 import edu.ntnu.stud.model.Vector2D;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import javax.imageio.ImageIO;
@@ -18,6 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 public class ChaosGameCanvasTests {
 
     @Test
+    @DisplayName("Test ChaosGameCanvas constructor")
     public void testChaosGameCanvasConstructor() {
         // Arrange
         Vector2D minCoords = new Vector2D(0, 0);
@@ -31,6 +33,7 @@ public class ChaosGameCanvasTests {
         assertThrows(IllegalArgumentException.class, () -> new ChaosGameCanvas(10, 10, new Vector2D(1, 0), new Vector2D(0, 1)), "MinCoords must be less than maxCoords");
     }
     @Test
+    @DisplayName("Test getPixel method")
     public void testGetPixel() {
         // Arrange
         int width = 10;
@@ -51,6 +54,7 @@ public class ChaosGameCanvasTests {
     }
 
     @Test
+    @DisplayName("Test getPixel method throws when point is outside canvas bounds")
     public void testGetPixelThrow() {
         // Arrange
         int width = 10;
@@ -66,6 +70,7 @@ public class ChaosGameCanvasTests {
     }
 
     @Test
+    @DisplayName("Test putPixel method")
     public void testPutPixel() {
         // Arrange
         int width = 10;
@@ -86,6 +91,7 @@ public class ChaosGameCanvasTests {
     }
 
     @Test
+    @DisplayName("Test putPixel throws when point is outside canvas bounds")
     public void testPutPixelThrows() {
         // Arrange
         int width = 10;
@@ -103,6 +109,7 @@ public class ChaosGameCanvasTests {
 
 
     @Test
+    @DisplayName("Test getCanvas method")
     public void testGetCanvas() {
         // Arrange
         int width = 10;
@@ -120,6 +127,7 @@ public class ChaosGameCanvasTests {
         assertEquals(height, resultCanvas[0].length, "The height of the returned canvas should match the height of the ChaosGameCanvas");
     }
     @Test
+    @DisplayName("Test transformCoordsToIndices method")
     public void testTransformCoordsToIndices() {
         // Arrange
         int width = 10;
@@ -141,6 +149,7 @@ public class ChaosGameCanvasTests {
 
 
     @Test
+    @DisplayName("Test clearCanvas method")
     public void testClearCanvas() {
         // Arrange
         int width = 10;
@@ -162,6 +171,7 @@ public class ChaosGameCanvasTests {
     }
 
     @Test
+    @DisplayName("Test saveToFile method")
     public void testSaveToFile() {
         // Arrange
         int width = 10;
