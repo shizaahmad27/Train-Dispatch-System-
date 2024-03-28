@@ -17,7 +17,7 @@ class ChaosGameDescriptionTest {
 
   @Test
   @DisplayName("Test that the ChaosGameDescription returns the right minimum coordinates.")
-  void getMinCoords() {
+  void getMinCoordsTest() {
     Vector2D minCoords = new Vector2D(10,10);
     Vector2D maxCoords = new Vector2D(20,20);
 
@@ -30,7 +30,7 @@ class ChaosGameDescriptionTest {
 
   @Test
   @DisplayName("Test that the ChaosGameDescription returns the right maximum coordinates.")
-  void getMaxCoords() {
+  void getMaxCoordsTest() {
     Vector2D minCoords = new Vector2D(10,10);
     Vector2D maxCoords = new Vector2D(20,20);
 
@@ -43,7 +43,7 @@ class ChaosGameDescriptionTest {
 
   @Test
   @DisplayName("Test that the ChaosGameDescription returns the right affine-transformations.")
-  void getTransformsAffine() {
+  void getTransformsAffineTest() {
     Vector2D minCoords = new Vector2D(10,10);
     Vector2D maxCoords = new Vector2D(20,20);
 
@@ -66,7 +66,7 @@ class ChaosGameDescriptionTest {
 
   @Test
   @DisplayName("Test that the ChaosGameDescription returns the right Julia-transformations.")
-  void getTransformsJulia() {
+  void getTransformsJuliaTest() {
     Vector2D minCoords = new Vector2D(10,10);
     Vector2D maxCoords = new Vector2D(20,20);
 
