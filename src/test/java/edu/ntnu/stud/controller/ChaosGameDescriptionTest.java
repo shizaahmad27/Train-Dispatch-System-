@@ -1,9 +1,6 @@
 package edu.ntnu.stud.controller;
 
-import edu.ntnu.stud.model.AffineTransform2D;
-import edu.ntnu.stud.model.Matrix2x2;
-import edu.ntnu.stud.model.Transform2D;
-import edu.ntnu.stud.model.Vector2D;
+import edu.ntnu.stud.model.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -53,6 +50,26 @@ class ChaosGameDescriptionTest {
     Vector2D vector2  = new Vector2D(2, 2);
     AffineTransform2D affineTransform2 = new AffineTransform2D(matrix2, vector2);
     transformations.add(affineTransform2);
+
+    ChaosGameDescription description = new ChaosGameDescription(minCoords, maxCoords, transformations);
+
+    assertEquals(transformations, description.getTransforms());
+  }
+
+  @Test
+  void getTransformsJulia() {
+    Vector2D minCoords = new Vector2D(10,10);
+    Vector2D maxCoords = new Vector2D(20,20);
+
+    List<Transform2D> transformations = new ArrayList<>();
+
+    Complex point1 = new Complex(1, 1);
+    JuliaTransform transformation1 = new JuliaTransform(point1, 1);
+    transformations.add(transformation1);
+
+    Complex point2 = new Complex(2, 2);
+    JuliaTransform transformation2 = new JuliaTransform(point2, -1);
+    transformations.add(transformation2);
 
     ChaosGameDescription description = new ChaosGameDescription(minCoords, maxCoords, transformations);
 
