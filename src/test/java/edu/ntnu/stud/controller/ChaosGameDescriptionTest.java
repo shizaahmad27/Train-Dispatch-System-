@@ -1,6 +1,7 @@
 package edu.ntnu.stud.controller;
 
 import edu.ntnu.stud.model.*;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -8,9 +9,14 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * The class ChaosGameDescriptionTest represents a test class for the ChaosGameDescription.
+ * Responsibility: Represent a test class for the ChaosGameDescription.
+ */
 class ChaosGameDescriptionTest {
 
   @Test
+  @DisplayName("Test that the ChaosGameDescription returns the right minimum coordinates.")
   void getMinCoords() {
     Vector2D minCoords = new Vector2D(10,10);
     Vector2D maxCoords = new Vector2D(20,20);
@@ -23,6 +29,7 @@ class ChaosGameDescriptionTest {
   }
 
   @Test
+  @DisplayName("Test that the ChaosGameDescription returns the right maximum coordinates.")
   void getMaxCoords() {
     Vector2D minCoords = new Vector2D(10,10);
     Vector2D maxCoords = new Vector2D(20,20);
@@ -35,6 +42,7 @@ class ChaosGameDescriptionTest {
   }
 
   @Test
+  @DisplayName("Test that the ChaosGameDescription returns the right affine-transformations.")
   void getTransformsAffine() {
     Vector2D minCoords = new Vector2D(10,10);
     Vector2D maxCoords = new Vector2D(20,20);
@@ -57,6 +65,7 @@ class ChaosGameDescriptionTest {
   }
 
   @Test
+  @DisplayName("Test that the ChaosGameDescription returns the right Julia-transformations.")
   void getTransformsJulia() {
     Vector2D minCoords = new Vector2D(10,10);
     Vector2D maxCoords = new Vector2D(20,20);
