@@ -3,10 +3,7 @@ package edu.ntnu.stud.model.math;
 /** The class Complex represents a complex number with a real and an imaginary part. */
 public class Complex extends Vector2D {
 
-  private final double imaginaryPart;
-  private final double realPart;
-
-  /**
+    /**
    * The constructor initializes the complex number with the given real and imaginary parts.
    *
    * @param realPart the real part
@@ -14,8 +11,6 @@ public class Complex extends Vector2D {
    */
   public Complex(double realPart, double imaginaryPart) {
     super(realPart, imaginaryPart);
-    this.realPart = realPart;
-    this.imaginaryPart = imaginaryPart;
   }
 
   /**
@@ -63,7 +58,7 @@ public class Complex extends Vector2D {
    * @return Complex The sum of the two complex numbers.
    */
   public Complex subtract(Complex other) {
-    if (!(other instanceof Complex)) {
+    if (other == null) {
       throw new ClassCastException("Complex number expected");
     }
     double real = getX0() - other.getX0();

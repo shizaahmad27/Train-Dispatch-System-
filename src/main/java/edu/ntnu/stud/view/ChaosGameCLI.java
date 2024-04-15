@@ -63,7 +63,9 @@ public class ChaosGameCLI {
                     break;
                 case 4:
                     if (description != null) {
-                        canvas.printAsciiFractal();
+                        if (canvas != null) {
+                            canvas.printAsciiFractal();
+                        }
                     } else {
                         System.out.println("No description available to print ASCII fractal.");
                     }

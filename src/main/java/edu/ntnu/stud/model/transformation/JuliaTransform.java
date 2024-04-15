@@ -1,8 +1,7 @@
-package edu.ntnu.stud.model;
+package edu.ntnu.stud.model.transformation;
 
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Vector2D;
-import edu.ntnu.stud.model.transformation.Transform2D;
 
 /**
  * The class JuliaTransform represents a transformation in 2D space. The transformation is a square

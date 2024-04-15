@@ -12,7 +12,6 @@ import java.util.Scanner;
 
 public class ChaosGameFileHandler {
 
-   private ChaosGameDescription description;
     public ChaosGameDescription readFromFile(String path) throws FileNotFoundException {
         try (Scanner scanner = new Scanner(new File(path))) {
             scanner.useDelimiter(",|\\s+");
@@ -81,8 +80,7 @@ public class ChaosGameFileHandler {
 
             // Write the transformations
             for (Transform2D transform : description.getTransforms()) {
-                if (transform instanceof AffineTransform2D) {
-                    AffineTransform2D affine = (AffineTransform2D) transform;
+                if (transform instanceof AffineTransform2D affine) {
                     Matrix2x2 matrix = affine.getMatrix();
                     Vector2D vector = affine.getVector();
                     writer.write(matrix.getA00() + "," +

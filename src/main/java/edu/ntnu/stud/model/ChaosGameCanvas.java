@@ -20,13 +20,11 @@ public class ChaosGameCanvas {
     private final int height;
     private final int[][] canvas;
 
-    private Vector2D minCoords;
+    private final Vector2D minCoords;
 
-    private Vector2D maxCoords;
+    private final Vector2D maxCoords;
 
-    private AffineTransform2D transformCoordsToIndices;
-    private int[][] grid; // The grid where the fractal is drawn
-
+    private final AffineTransform2D transformCoordsToIndices;
 
     /**
      * Constructor for the ChaosGameCanvas class.
@@ -90,11 +88,12 @@ public class ChaosGameCanvas {
         int j = (int) transformedPoint.getX1();
 
         canvas[i][j] = 1;
-        /*if (i >= 0 && i < height && j >= 0 && j < width) {
+        /**
+        if (i < height && j < width) {
             canvas[i][j] = color;
         } else {
             throw new IllegalArgumentException("Point is outside canvas bounds");
-        }*/
+        }**/
     }
 
 
@@ -115,8 +114,7 @@ public class ChaosGameCanvas {
                 (height - 1) * maxCoords.getX1() / (maxCoords.getX1() - minCoords.getX1())
         );
 
-        AffineTransform2D transform = new AffineTransform2D(matrix, vector);
-        return transform;
+        return new AffineTransform2D(matrix, vector);
     }
 
     /**
@@ -171,7 +169,8 @@ public class ChaosGameCanvas {
     }
 
     public void printAsciiFractal() {
-        grid = getCanvas();
+        // The grid where the fractal is drawn
+        int[][] grid = getCanvas();
 
         if (grid == null) {
             System.out.println("The fractal grid has not been initialized.");
