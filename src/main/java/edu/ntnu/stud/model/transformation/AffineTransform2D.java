@@ -1,4 +1,7 @@
-package edu.ntnu.stud.model;
+package edu.ntnu.stud.model.transformation;
+
+import edu.ntnu.stud.model.math.Matrix2x2;
+import edu.ntnu.stud.model.math.Vector2D;
 
 /**
  * The class AffineTransform2D represents an affine transformation in 2D space. Responsibility:

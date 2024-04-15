@@ -1,6 +1,8 @@
 package edu.ntnu.stud.controller;
 
 import edu.ntnu.stud.model.*;
+import edu.ntnu.stud.model.math.Vector2D;
+import edu.ntnu.stud.model.transformation.Transform2D;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

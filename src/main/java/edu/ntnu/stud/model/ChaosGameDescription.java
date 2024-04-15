@@ -1,7 +1,8 @@
 package edu.ntnu.stud.model;
 
-import edu.ntnu.stud.model.Transform2D;
-import edu.ntnu.stud.model.Vector2D;
+import edu.ntnu.stud.model.math.Vector2D;
+import edu.ntnu.stud.model.transformation.Transform2D;
+
 import java.util.List;
 
 /**

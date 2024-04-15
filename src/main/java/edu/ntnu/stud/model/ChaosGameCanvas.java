@@ -1,8 +1,8 @@
 package edu.ntnu.stud.model;
 
-import edu.ntnu.stud.model.AffineTransform2D;
-import edu.ntnu.stud.model.Matrix2x2;
-import edu.ntnu.stud.model.Vector2D;
+import edu.ntnu.stud.model.math.Matrix2x2;
+import edu.ntnu.stud.model.math.Vector2D;
+import edu.ntnu.stud.model.transformation.AffineTransform2D;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -85,12 +85,10 @@ public class ChaosGameCanvas {
      * @param color The color of the pixel.
      */
     public void putPixel(Vector2D point, int color) {
-        //Vector2D transformedPoint = transformCoordsToIndices(point);
         Vector2D transformedPoint = transformCoordsToIndices.transform(point);
         int i = (int) transformedPoint.getX0();
         int j = (int) transformedPoint.getX1();
 
-        System.out.println("i: " + i + " j: " + j);
         canvas[i][j] = 1;
         /*if (i >= 0 && i < height && j >= 0 && j < width) {
             canvas[i][j] = color;

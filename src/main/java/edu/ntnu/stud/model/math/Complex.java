@@ -1,4 +1,4 @@
-package edu.ntnu.stud.model;
+package edu.ntnu.stud.model.math;
 
 /** The class Complex represents a complex number with a real and an imaginary part. */
 public class Complex extends Vector2D {
