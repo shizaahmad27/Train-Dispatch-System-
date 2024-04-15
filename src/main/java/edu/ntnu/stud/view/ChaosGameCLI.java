@@ -48,11 +48,15 @@ public class ChaosGameCLI {
     }
 
     private static void printMenu() {
+        System.out.println("-----------------------------");
+        System.out.println("Chaos Game Application");
+        System.out.println("-----------------------------\n");
         System.out.println("1. Read description from file");
         System.out.println("2. Write description to file");
         System.out.println("3. Run iterations");
         System.out.println("4. Print ASCII fractal");
         System.out.println("5. Exit");
+        System.out.println("\n-----------------------------\n");
         System.out.print("Enter your choice: ");
     }
 
