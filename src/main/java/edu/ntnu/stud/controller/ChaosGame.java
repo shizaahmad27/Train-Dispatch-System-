@@ -44,13 +44,12 @@ public class ChaosGame {
      * @param steps The number of steps to run.
      */
     public void runSteps(int steps) {
-        List<Transform2D> transforms = description.getTransforms();
-        for (int i = 0; i < steps; i++) {
-            int index = random.nextInt(transforms.size()); // Randomly choose a transformation.
-            Transform2D transformation = (Transform2D) transforms.get(index);
-            currentPosition = transformation.transform(currentPosition); // Apply the transformation.
-            canvas.putPixel(currentPosition, 1); // Draw the pixel (assuming color 1 represents a pixel).
-        }
+            for (int i = 0; i < steps; i++) {
+                int randomIndex = random.nextInt(description.getTransforms().size());
+                Vector2D newPoint = description.getTransforms().get(randomIndex).transform(currentPosition);
+                canvas.putPixel(newPoint, 1);
+                currentPosition = newPoint;
+            }
     }
 
     /**
