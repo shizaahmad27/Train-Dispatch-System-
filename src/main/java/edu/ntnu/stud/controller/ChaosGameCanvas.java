@@ -54,6 +54,7 @@ public class ChaosGameCanvas {
         this.minCoords = minCoords;
         this.maxCoords = maxCoords;
         this.canvas = new int[width][height];
+        this.transformCoordsToIndices = transformCoordsToIndices();
         }
 
 
@@ -64,9 +65,10 @@ public class ChaosGameCanvas {
      * @return int The color of the pixel.
      */
     public int getPixel(Vector2D point) {
-        Vector2D transformedPoint = transformCoordsToIndices(point);
-        int i = (int) transformedPoint.getX1();
-        int j = (int) transformedPoint.getX0();
+        //Vector2D transformedPoint = transformCoordsToIndices(point);
+        Vector2D transformedPoint = transformCoordsToIndices.transform(point);
+        int i = (int) transformedPoint.getX0();
+        int j = (int) transformedPoint.getX1();
 
         if (i >= 0 && i < height && j >= 0 && j < width) {
             return canvas[i][j];
@@ -83,26 +85,27 @@ public class ChaosGameCanvas {
      * @param color The color of the pixel.
      */
     public void putPixel(Vector2D point, int color) {
+        //Vector2D transformedPoint = transformCoordsToIndices(point);
+        Vector2D transformedPoint = transformCoordsToIndices.transform(point);
+        int i = (int) transformedPoint.getX0();
+        int j = (int) transformedPoint.getX1();
 
-        Vector2D transformedPoint = transformCoordsToIndices(point);
-        int i = (int) transformedPoint.getX1();
-        int j = (int) transformedPoint.getX0();
-
-        if (i >= 0 && i < height && j >= 0 && j < width) {
+        System.out.println("i: " + i + " j: " + j);
+        canvas[i][j] = 1;
+        /*if (i >= 0 && i < height && j >= 0 && j < width) {
             canvas[i][j] = color;
         } else {
             throw new IllegalArgumentException("Point is outside canvas bounds");
-        }
+        }*/
     }
 
 
     /**
      * Method to transform the coordinates from game coordinates to canvas coordinates.
-     * @param point The point to be transformed.
      * @return Vector2D The resulting point.
      */
 
-    Vector2D transformCoordsToIndices(Vector2D point) {
+    private AffineTransform2D transformCoordsToIndices() {
         Matrix2x2 matrix = new Matrix2x2(
                 (width - 1) / (maxCoords.getX0() - minCoords.getX0()),
                 0,
@@ -115,7 +118,7 @@ public class ChaosGameCanvas {
         );
 
         AffineTransform2D transform = new AffineTransform2D(matrix, vector);
-        return transform.transform(point);
+        return transform;
     }
 
     /**
@@ -170,15 +173,17 @@ public class ChaosGameCanvas {
     }
 
     public void printAsciiFractal() {
+        grid = getCanvas();
+
         if (grid == null) {
             System.out.println("The fractal grid has not been initialized.");
             return;
         }
 
         // ASCII art assumes 0 is empty space and any non-zero value is a filled pixel.
-        for (int i = 0; i < grid.length; i++) { // Loop through rows
-            for (int j = 0; j < grid[i].length; j++) { // Loop through columns
-                System.out.print(grid[i][j] == 0 ? " " : "*"); // Print a space for 0, and an asterisk for any non-zero value
+        for (int[] ints : grid) { // Loop through rows
+            for (int anInt : ints) { // Loop through columns
+                System.out.print(anInt == 0 ? " " : "*"); // Print a space for 0, and an asterisk for any non-zero value
             }
             System.out.println(); // Newline after each row
         }

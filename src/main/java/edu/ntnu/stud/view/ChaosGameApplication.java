@@ -24,7 +24,7 @@ public class ChaosGameApplication {
         new ChaosGameCanvas(800, 800, minCoords, maxCoords); // Adjust the size as needed.
 
     ChaosGame game = new ChaosGame(description, canvas);
-    game.runSteps(100000);
+    game.runSteps(1000);
 
     canvas.saveToFile("sierpinski.png");
 }

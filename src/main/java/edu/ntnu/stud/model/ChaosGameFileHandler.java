@@ -10,9 +10,9 @@ import edu.ntnu.stud.controller.ChaosGameDescription;
 public class ChaosGameFileHandler {
 
    private ChaosGameDescription description;
-   public ChaosGameDescription readFromFile(String path) throws FileNotFoundException {
-            try (Scanner scanner = new Scanner(new File(path))) {
-                scanner.useDelimiter(",|\\s+");
+    public ChaosGameDescription readFromFile(String path) throws FileNotFoundException {
+        try (Scanner scanner = new Scanner(new File(path))) {
+            scanner.useDelimiter(",|\\s+");
 
             // Skip over any comments and identify type of transformation
             String transformType = "";
@@ -25,14 +25,14 @@ public class ChaosGameFileHandler {
             }
 
             // Read lower left corner coordinates
-            String[] lowerLeft = scanner.nextLine().split(",");
+            String[] lowerLeft = scanner.nextLine().split("#")[0].split(",");
             Vector2D minCoords = new Vector2D(
                     Double.parseDouble(lowerLeft[0].trim()),
                     Double.parseDouble(lowerLeft[1].trim())
             );
 
             // Read upper right corner coordinates
-            String[] upperRight = scanner.nextLine().split(",");
+            String[] upperRight = scanner.nextLine().split("#")[0].split(",");
             Vector2D maxCoords = new Vector2D(
                     Double.parseDouble(upperRight[0].trim()),
                     Double.parseDouble(upperRight[1].trim())
@@ -44,7 +44,7 @@ public class ChaosGameFileHandler {
                 String line = scanner.nextLine().trim();
                 if (line.startsWith("#") || line.isEmpty()) continue;
 
-                String[] parts = line.split(",");
+                String[] parts = line.split("#")[0].split(",");
                 if (transformType.equals("Affine2D")) {
                     Matrix2x2 matrix = new Matrix2x2(
                             Double.parseDouble(parts[0].trim()), Double.parseDouble(parts[1].trim()),
@@ -63,8 +63,8 @@ public class ChaosGameFileHandler {
             return new ChaosGameDescription(minCoords, maxCoords, transforms);
         } catch (FileNotFoundException e) {
             throw new FileNotFoundException("File not found");
-            }
         }
+    }
    public void writeToFile(ChaosGameDescription description, String path) {
         try {
             BufferedWriter writer = new BufferedWriter(new FileWriter(path));

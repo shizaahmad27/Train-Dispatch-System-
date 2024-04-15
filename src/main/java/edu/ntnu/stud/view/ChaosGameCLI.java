@@ -12,8 +12,11 @@ import java.util.Scanner;
 public class ChaosGameCLI {
     public static void main(String[] args) {
         ChaosGameFileHandler fileHandler = new ChaosGameFileHandler();
-        ChaosGameDescription description = null;
         Scanner scanner = new Scanner(System.in);
+        ChaosGameDescription description = null;
+        ChaosGame game;
+        ChaosGameCanvas canvas = null;
+
 
         while (true) {
             System.out.println("1. Read description from file");
@@ -29,7 +32,8 @@ public class ChaosGameCLI {
                     System.out.print("Enter file path: ");
                     String filePath = scanner.next();
                     try {
-                        description = fileHandler.readFromFile(filePath);
+                        String filepaths = "src/main/java/edu/ntnu/stud/resources/";
+                        description = fileHandler.readFromFile(filepaths + filePath);
                         System.out.println("Description read from file successfully.");
                     } catch (FileNotFoundException e) {
                         System.out.println("File not found.");
@@ -49,8 +53,8 @@ public class ChaosGameCLI {
                     if (description != null) {
                         System.out.print("Enter the number of iterations: ");
                         int iterations = scanner.nextInt();
-                        ChaosGameCanvas canvas = new ChaosGameCanvas(500, 500, description.getMinCoords(), description.getMaxCoords());
-                        ChaosGame game = new ChaosGame(description, canvas);
+                        canvas = new ChaosGameCanvas(60, 20, description.getMinCoords(), description.getMaxCoords());
+                        game = new ChaosGame(description, canvas);
                         game.runSteps(iterations);
                         System.out.println("Iterations completed successfully.");
                     } else {
@@ -59,7 +63,6 @@ public class ChaosGameCLI {
                     break;
                 case 4:
                     if (description != null) {
-                        ChaosGameCanvas canvas = new ChaosGameCanvas(500, 500, description.getMinCoords(), description.getMaxCoords());
                         canvas.printAsciiFractal();
                     } else {
                         System.out.println("No description available to print ASCII fractal.");
