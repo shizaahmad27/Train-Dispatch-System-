@@ -1,4 +1,4 @@
-package edu.ntnu.stud.controller;
+package edu.ntnu.stud.model;
 
 import edu.ntnu.stud.model.AffineTransform2D;
 import edu.ntnu.stud.model.Matrix2x2;

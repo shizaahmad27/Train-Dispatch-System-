@@ -1,8 +1,8 @@
 package edu.ntnu.stud.view;
 
-import edu.ntnu.stud.controller.ChaosGame;
-import edu.ntnu.stud.controller.ChaosGameCanvas;
-import edu.ntnu.stud.controller.ChaosGameDescription;
+import edu.ntnu.stud.model.ChaosGame;
+import edu.ntnu.stud.model.ChaosGameCanvas;
+import edu.ntnu.stud.model.ChaosGameDescription;
 import edu.ntnu.stud.model.ChaosGameFileHandler;
 
 

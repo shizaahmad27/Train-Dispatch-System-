@@ -5,8 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-import edu.ntnu.stud.controller.ChaosGameDescription;
-
 public class ChaosGameFileHandler {
 
    private ChaosGameDescription description;

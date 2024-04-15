@@ -1,6 +1,6 @@
 package edu.ntnu.stud.view;
 import edu.ntnu.stud.model.*;
-import edu.ntnu.stud.controller.*;
+
 import java.util.Arrays;
 import java.util.List;
 
