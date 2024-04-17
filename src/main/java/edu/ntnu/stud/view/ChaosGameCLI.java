@@ -107,6 +107,20 @@ public class ChaosGameCLI {
                     double imaginaryPart = scanner.nextDouble();
                     description.updateJuliaConstant(realPart, imaginaryPart);
                     break;
+                case 4:
+                    System.out.print("Enter new matrix values (a,b,c,d): ");
+                    double a = scanner.nextDouble();
+                    double b = scanner.nextDouble();
+                    double c = scanner.nextDouble();
+                    double d = scanner.nextDouble();
+                    description.updateMatrix(a, b, c, d);
+                    break;
+                case 5:
+                    System.out.print("Enter new vector values (x,y): ");
+                    double x = scanner.nextDouble();
+                    double y = scanner.nextDouble();
+                    description.updateVector(x, y);
+                    break;
                 default:
                     System.out.println("Invalid choice. Please enter a number between 1 and 2.");
                     return;

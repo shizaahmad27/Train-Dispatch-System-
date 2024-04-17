@@ -88,12 +88,6 @@ public class ChaosGameCanvas {
         int j = (int) transformedPoint.getX1();
 
         canvas[i][j] = 1;
-        /**
-        if (i < height && j < width) {
-            canvas[i][j] = color;
-        } else {
-            throw new IllegalArgumentException("Point is outside canvas bounds");
-        }**/
     }
 
 
