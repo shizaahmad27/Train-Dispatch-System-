@@ -51,4 +51,8 @@ public class JuliaTransform implements Transform2D {
 
     return new Vector2D(result.getRealPart(), result.getImaginaryPart());
   }
+
+    public Complex getComplex() {
+        return point;
+    }
 }

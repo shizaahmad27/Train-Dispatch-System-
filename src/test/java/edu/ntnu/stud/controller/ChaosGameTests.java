@@ -1,6 +1,8 @@
 package edu.ntnu.stud.controller;
 
-import edu.ntnu.stud.model.*;
+import edu.ntnu.stud.model.chaosGame.ChaosGame;
+import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
+import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.model.transformation.Transform2D;
 import org.junit.jupiter.api.BeforeEach;

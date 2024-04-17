@@ -1,6 +1,6 @@
 package edu.ntnu.stud.controller;
 
-import edu.ntnu.stud.model.*;
+import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;

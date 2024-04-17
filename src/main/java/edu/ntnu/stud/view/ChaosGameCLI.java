@@ -1,9 +1,10 @@
 package edu.ntnu.stud.view;
 
-import edu.ntnu.stud.model.ChaosGame;
-import edu.ntnu.stud.model.ChaosGameCanvas;
-import edu.ntnu.stud.model.ChaosGameDescription;
-import edu.ntnu.stud.model.ChaosGameFileHandler;
+import edu.ntnu.stud.model.chaosGame.ChaosGame;
+import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
+import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
+import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
+import edu.ntnu.stud.model.math.Vector2D;
 
 import java.io.FileNotFoundException;
 import java.util.Scanner;
@@ -73,10 +74,34 @@ public class ChaosGameCLI {
 
     private static void writeDescriptionToFile(ChaosGameDescription description, ChaosGameFileHandler fileHandler) {
         if (description != null) {
-            System.out.print(ENTER_FILE_PATH);
-            String filePath = scanner.next();
-            fileHandler.writeToFile(description, filePath);
-            System.out.println("Description written to file successfully.");
+            System.out.print("Enter new file name: ");
+            String newFileName = scanner.next();
+
+            System.out.println("1. Change minimum coordinates");
+            System.out.println("2. Change maximum coordinates");
+            System.out.print("Choose an option: ");
+            int changeChoice = scanner.nextInt();
+            switch (changeChoice) {
+                case 1:
+                    System.out.print("Enter new minimum X coordinate: ");
+                    double minX = scanner.nextDouble();
+                    System.out.print("Enter new minimum Y coordinate: ");
+                    double minY = scanner.nextDouble();
+                    description.setMinCoords(new Vector2D(minX, minY));
+                    break;
+                case 2:
+                    System.out.print("Enter new maximum X coordinate: ");
+                    double maxX = scanner.nextDouble();
+                    System.out.print("Enter new maximum Y coordinate: ");
+                    double maxY = scanner.nextDouble();
+                    description.setMaxCoords(new Vector2D(maxX, maxY));
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please enter a number between 1 and 2.");
+                    return;
+            }
+
+            fileHandler.writeToFile(description, FILE_PATH_PREFIX + newFileName + ".txt");
         } else {
             System.out.println(NO_DESCRIPTION);
         }

@@ -65,4 +65,5 @@ public class Complex extends Vector2D {
     double imag = getX1() - other.getX1();
     return new Complex(real, imag);
   }
+
 }

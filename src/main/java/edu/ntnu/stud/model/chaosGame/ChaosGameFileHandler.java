@@ -1,4 +1,4 @@
-package edu.ntnu.stud.model;
+package edu.ntnu.stud.model.chaosGame;
 
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;
@@ -76,13 +76,24 @@ public class ChaosGameFileHandler {
             throw new FileNotFoundException("File not found");
         }
     }
-   public void writeToFile(ChaosGameDescription description, String path) {
+    public void writeToFile(ChaosGameDescription description, String path) {
         try {
-            BufferedWriter writer = new BufferedWriter(new FileWriter(path));
+            File file = new File(path);
+            // If file doesn't exist, create it
+            if (!file.exists()) {
+                file.createNewFile();
+            }
 
-            // Write type of transform
-            writer.write("Affine2D\n"); // or the appropriate type
+            BufferedWriter writer = new BufferedWriter(new FileWriter(file));
 
+
+            for (Transform2D transform : description.getTransforms()) {
+                if (transform instanceof AffineTransform2D) {
+                    writer.write("Affine2D\n");
+                } else if (transform instanceof JuliaTransform) {
+                    writer.write("Julia2D\n");
+                }
+            }
             // Write the coordinates
             writer.write(description.getMinCoords().getX0() + "," + description.getMinCoords().getX1() + "\n");
             writer.write(description.getMaxCoords().getX0() + "," + description.getMaxCoords().getX1() + "\n");
@@ -99,6 +110,10 @@ public class ChaosGameFileHandler {
                             vector.getX0() + "," +
                             vector.getX1() + "\n"
                     );
+                }
+                else if (transform instanceof JuliaTransform julia) {
+                    Complex c = julia.getComplex();
+                    writer.write(c.getRealPart() + "," + c.getImaginaryPart() + "\n");
                 }
             }
             writer.flush();
