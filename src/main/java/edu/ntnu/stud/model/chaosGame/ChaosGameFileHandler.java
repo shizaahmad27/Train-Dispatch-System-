@@ -8,9 +8,7 @@ import edu.ntnu.stud.model.transformation.JuliaTransform;
 import edu.ntnu.stud.model.transformation.Transform2D;
 
 import java.io.*;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 public class ChaosGameFileHandler {
 
@@ -86,19 +84,28 @@ public class ChaosGameFileHandler {
 
             BufferedWriter writer = new BufferedWriter(new FileWriter(file));
 
+            // Use a Set to store the types of transformations
+            Set<String> transformTypes = new HashSet<>();
 
+            // Write the transformations
             for (Transform2D transform : description.getTransforms()) {
                 if (transform instanceof AffineTransform2D) {
-                    writer.write("Affine2D\n");
+                    transformTypes.add("Affine2D");
                 } else if (transform instanceof JuliaTransform) {
-                    writer.write("Julia2D\n");
+                    transformTypes.add("Julia2D");
                 }
+            }
+
+            // Write the types of transformations to the file
+            for (String transformType : transformTypes) {
+                writer.write(transformType + "\n");
             }
             // Write the coordinates
             writer.write(description.getMinCoords().getX0() + "," + description.getMinCoords().getX1() + "\n");
             writer.write(description.getMaxCoords().getX0() + "," + description.getMaxCoords().getX1() + "\n");
 
             // Write the transformations
+            boolean hasWrittenJulia = false;
             for (Transform2D transform : description.getTransforms()) {
                 if (transform instanceof AffineTransform2D affine) {
                     Matrix2x2 matrix = affine.getMatrix();
@@ -111,9 +118,10 @@ public class ChaosGameFileHandler {
                             vector.getX1() + "\n"
                     );
                 }
-                else if (transform instanceof JuliaTransform julia) {
+                else if (transform instanceof JuliaTransform julia && !hasWrittenJulia) {
                     Complex c = julia.getComplex();
                     writer.write(c.getRealPart() + "," + c.getImaginaryPart() + "\n");
+                    hasWrittenJulia = true;
                 }
             }
             writer.flush();
