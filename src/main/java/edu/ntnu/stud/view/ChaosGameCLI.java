@@ -5,7 +5,6 @@ import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
 import edu.ntnu.stud.model.math.Vector2D;
-
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
@@ -77,8 +76,13 @@ public class ChaosGameCLI {
             System.out.print("Enter new file name: ");
             String newFileName = scanner.next();
 
+            System.out.println("-----------------------------");
             System.out.println("1. Change minimum coordinates");
             System.out.println("2. Change maximum coordinates");
+            System.out.println("3. Change the constant c in the Julia set");
+            System.out.println("4. Change the matrix in the Affine set");
+            System.out.println("5. Change the vector in the Affine set");
+            System.out.println("-----------------------------\n");
             System.out.print("Choose an option: ");
             int changeChoice = scanner.nextInt();
             switch (changeChoice) {
@@ -95,6 +99,13 @@ public class ChaosGameCLI {
                     System.out.print("Enter new maximum Y coordinate: ");
                     double maxY = scanner.nextDouble();
                     description.setMaxCoords(new Vector2D(maxX, maxY));
+                    break;
+                case 3:
+                    System.out.print("Enter new real part of c: ");
+                    double realPart = scanner.nextDouble();
+                    System.out.print("Enter new imaginary part of c: ");
+                    double imaginaryPart = scanner.nextDouble();
+                    description.updateJuliaConstant(realPart, imaginaryPart);
                     break;
                 default:
                     System.out.println("Invalid choice. Please enter a number between 1 and 2.");

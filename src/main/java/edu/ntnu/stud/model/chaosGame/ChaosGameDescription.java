@@ -1,6 +1,8 @@
 package edu.ntnu.stud.model.chaosGame;
 
+import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Vector2D;
+import edu.ntnu.stud.model.transformation.JuliaTransform;
 import edu.ntnu.stud.model.transformation.Transform2D;
 
 import java.util.List;
@@ -76,4 +78,11 @@ public class ChaosGameDescription {
         this.maxCoords = maxCoords;
     }
 
+  public void updateJuliaConstant(double realPart, double imaginaryPart) {
+    for (Transform2D transform : this.transforms) {
+      if (transform instanceof JuliaTransform julia) {
+        julia.setComplex(new Complex(realPart, imaginaryPart));
+      }
+    }
+  }
 }

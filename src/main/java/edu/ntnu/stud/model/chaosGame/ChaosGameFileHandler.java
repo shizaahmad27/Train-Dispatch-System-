@@ -75,59 +75,64 @@ public class ChaosGameFileHandler {
         }
     }
     public void writeToFile(ChaosGameDescription description, String path) {
-        try {
-            File file = new File(path);
-            // If file doesn't exist, create it
-            if (!file.exists()) {
-                file.createNewFile();
+        File file = new File(path);
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) { // false to overwrite
+            if (!file.exists() && !file.createNewFile()) {
+                System.out.println("Failed to create file: " + path);
+                return;
             }
 
-            BufferedWriter writer = new BufferedWriter(new FileWriter(file));
-
-            // Use a Set to store the types of transformations
-            Set<String> transformTypes = new HashSet<>();
-
-            // Write the transformations
-            for (Transform2D transform : description.getTransforms()) {
-                if (transform instanceof AffineTransform2D) {
-                    transformTypes.add("Affine2D");
-                } else if (transform instanceof JuliaTransform) {
-                    transformTypes.add("Julia2D");
-                }
-            }
-
-            // Write the types of transformations to the file
+            Set<String> transformTypes = extractTransformTypes(description);
             for (String transformType : transformTypes) {
                 writer.write(transformType + "\n");
             }
-            // Write the coordinates
-            writer.write(description.getMinCoords().getX0() + "," + description.getMinCoords().getX1() + "\n");
-            writer.write(description.getMaxCoords().getX0() + "," + description.getMaxCoords().getX1() + "\n");
 
-            // Write the transformations
-            boolean hasWrittenJulia = false;
-            for (Transform2D transform : description.getTransforms()) {
-                if (transform instanceof AffineTransform2D affine) {
-                    Matrix2x2 matrix = affine.getMatrix();
-                    Vector2D vector = affine.getVector();
-                    writer.write(matrix.getA00() + "," +
-                            matrix.getA01() + "," +
-                            matrix.getA10() + "," +
-                            matrix.getA11() + "," +
-                            vector.getX0() + "," +
-                            vector.getX1() + "\n"
-                    );
-                }
-                else if (transform instanceof JuliaTransform julia && !hasWrittenJulia) {
-                    Complex c = julia.getComplex();
-                    writer.write(c.getRealPart() + "," + c.getImaginaryPart() + "\n");
-                    hasWrittenJulia = true;
-                }
-            }
-            writer.flush();
-            writer.close();
+            writeCoordinates(writer, description);
+            writeTransformations(writer, description);
+
+            writer.flush(); // Optional here because closing will flush automatically
         } catch (IOException e) {
+            System.out.println("An error occurred while writing to the file: " + e.getMessage());
             e.printStackTrace();
+        }
+    }
+
+    private Set<String> extractTransformTypes(ChaosGameDescription description) {
+        Set<String> transformTypes = new HashSet<>();
+        for (Transform2D transform : description.getTransforms()) {
+            if (transform instanceof AffineTransform2D) {
+                transformTypes.add("Affine2D");
+            } else if (transform instanceof JuliaTransform) {
+                transformTypes.add("Julia2D");
+            }
+        }
+        return transformTypes;
+    }
+
+    private void writeCoordinates(BufferedWriter writer, ChaosGameDescription description) throws IOException {
+        writer.write(description.getMinCoords().getX0() + "," + description.getMinCoords().getX1() + "\n");
+        writer.write(description.getMaxCoords().getX0() + "," + description.getMaxCoords().getX1() + "\n");
+    }
+
+    private void writeTransformations(BufferedWriter writer, ChaosGameDescription description) throws IOException {
+        boolean hasWrittenJulia = false;
+        for (Transform2D transform : description.getTransforms()) {
+            if (transform instanceof AffineTransform2D affine) {
+                Matrix2x2 matrix = affine.getMatrix();
+                Vector2D vector = affine.getVector();
+                writer.write(matrix.getA00() + "," +
+                        matrix.getA01() + "," +
+                        matrix.getA10() + "," +
+                        matrix.getA11() + "," +
+                        vector.getX0() + "," +
+                        vector.getX1() + "\n"
+                );
+            } else if (transform instanceof JuliaTransform julia && !hasWrittenJulia) {
+                Complex c = julia.getComplex();
+                writer.write(c.getRealPart() + "," + c.getImaginaryPart() + "\n");
+                hasWrittenJulia = true;
+            }
         }
     }
 

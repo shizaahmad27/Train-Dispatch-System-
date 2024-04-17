@@ -8,7 +8,7 @@ import edu.ntnu.stud.model.math.Vector2D;
  * root transformation of a complex number. Responsibility: Represent a transformation in 2D space.
  */
 public class JuliaTransform implements Transform2D {
-  private final Complex point;
+  private Complex point;
   private final int sign;
 
   /**
@@ -52,7 +52,15 @@ public class JuliaTransform implements Transform2D {
     return new Vector2D(result.getRealPart(), result.getImaginaryPart());
   }
 
-    public Complex getComplex() {
-        return point;
+  public Complex getComplex() {
+    return point;
+  }
+
+  public void setComplex(Complex complex) {
+    if (complex == null) {
+      throw new IllegalArgumentException("Complex cannot be null");
     }
-}
+    this.point = complex;
+  }
+  }
+
