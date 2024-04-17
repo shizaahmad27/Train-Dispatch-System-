@@ -1,4 +1,4 @@
-Julia
+Julia2D
 -1.5,-1.5  # Lower left corner of the canvas
 1.5,1.5  # Upper right corner of the canvas
 -0.8,0.156  # The complex constant c (real part, imaginary part)

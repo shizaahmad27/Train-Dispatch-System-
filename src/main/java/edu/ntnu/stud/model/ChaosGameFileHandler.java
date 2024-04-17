@@ -1,8 +1,10 @@
 package edu.ntnu.stud.model;
 
+import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.model.transformation.AffineTransform2D;
+import edu.ntnu.stud.model.transformation.JuliaTransform;
 import edu.ntnu.stud.model.transformation.Transform2D;
 
 import java.io.*;
@@ -58,7 +60,14 @@ public class ChaosGameFileHandler {
                     );
                     transforms.add(new AffineTransform2D(matrix, vector));
                 }
-                // Other types of transformations can be added here in a similar manner.
+                if (transformType.equals("Julia2D")){
+                        Complex c = new Complex(
+                                Double.parseDouble(parts[0].trim()),
+                                Double.parseDouble(parts[1].trim())
+                        );
+                        transforms.add(new JuliaTransform(c, 1));
+                        transforms.add(new JuliaTransform(c, -1));
+                }
             }
 
             scanner.close();
