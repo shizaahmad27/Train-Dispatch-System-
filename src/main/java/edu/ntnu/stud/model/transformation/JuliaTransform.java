@@ -1,5 +1,6 @@
 package edu.ntnu.stud.model.transformation;
 
+import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Vector2D;
 
