@@ -14,7 +14,7 @@ public class ChaosGameCLI {
     private static final String SUCCESSFUL_ITERATIONS = "Iterations completed successfully.";
     private static final String ENTER_FILE_PATH = "Enter file path: ";
     private static final String ENTER_ITERATIONS = "Enter the number of iterations: ";
-    private static final String FILE_PATH_PREFIX = "src/main/java/edu/ntnu/stud/resources/";
+    private static final String FILE_PATH_PREFIX = "src/Main/java/edu/ntnu/stud/resources/";
 
     private static final Scanner scanner = new Scanner(System.in);
 
