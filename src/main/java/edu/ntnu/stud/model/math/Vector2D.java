@@ -1,4 +1,4 @@
-package edu.ntnu.stud.model;
+package edu.ntnu.stud.model.math;
 
 /** The class Vector2D represents a 2D vector with x and y components. */
 public class Vector2D {

@@ -1,6 +1,6 @@
-package edu.ntnu.stud.model;
+package edu.ntnu.stud.model.transformation;
 
-import edu.ntnu.stud.model.Vector2D;
+import edu.ntnu.stud.model.math.Vector2D;
 
 /**
  * The interface Transform2D represents a 2D transformation. Responsibility: Represent a 2D

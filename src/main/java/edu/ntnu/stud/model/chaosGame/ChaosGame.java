@@ -1,10 +1,7 @@
-package edu.ntnu.stud.controller;
+package edu.ntnu.stud.model.chaosGame;
 
-import edu.ntnu.stud.model.Transform2D;
-import edu.ntnu.stud.model.Vector2D;
+import edu.ntnu.stud.model.math.Vector2D;
 
-import java.util.Arrays;
-import java.util.List;
 import java.util.Random;
 
 /**
@@ -45,6 +42,7 @@ public class ChaosGame {
      */
     public void runSteps(int steps) {
             for (int i = 0; i < steps; i++) {
+               // System.out.println("Number of transformations: " + description.getTransforms().size());
                 int randomIndex = random.nextInt(description.getTransforms().size());
                 Vector2D newPoint = description.getTransforms().get(randomIndex).transform(currentPosition);
                 canvas.putPixel(newPoint, 1);
@@ -60,6 +58,5 @@ public class ChaosGame {
     public ChaosGameDescription getDescription() {
         return this.description;
     }
-
 
 }

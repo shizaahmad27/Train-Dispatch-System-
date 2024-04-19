@@ -1,78 +1,157 @@
 package edu.ntnu.stud.view;
 
-import edu.ntnu.stud.controller.ChaosGame;
-import edu.ntnu.stud.controller.ChaosGameCanvas;
-import edu.ntnu.stud.controller.ChaosGameDescription;
-import edu.ntnu.stud.model.ChaosGameFileHandler;
-
-
+import edu.ntnu.stud.model.chaosGame.ChaosGame;
+import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
+import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
+import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
+import edu.ntnu.stud.model.math.Vector2D;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 public class ChaosGameCLI {
+    private static final String FILE_NOT_FOUND = "File not found.";
+    private static final String NO_DESCRIPTION = "No description available to write.";
+    private static final String SUCCESSFUL_ITERATIONS = "Iterations completed successfully.";
+    private static final String ENTER_FILE_PATH = "Enter file path: ";
+    private static final String ENTER_ITERATIONS = "Enter the number of iterations: ";
+    private static final String FILE_PATH_PREFIX = "src/main/java/edu/ntnu/stud/resources/";
+
+    private static final Scanner scanner = new Scanner(System.in);
+
     public static void main(String[] args) {
         ChaosGameFileHandler fileHandler = new ChaosGameFileHandler();
-        Scanner scanner = new Scanner(System.in);
         ChaosGameDescription description = null;
-        ChaosGame game;
         ChaosGameCanvas canvas = null;
 
-
         while (true) {
-            System.out.println("1. Read description from file");
-            System.out.println("2. Write description to file");
-            System.out.println("3. Run iterations");
-            System.out.println("4. Print ASCII fractal");
-            System.out.println("5. Exit");
-            System.out.print("Enter your choice: ");
+            printMenu();
             int choice = scanner.nextInt();
-
             switch (choice) {
                 case 1:
-                    System.out.print("Enter file path: ");
-                    String filePath = scanner.next();
-                    try {
-                        String filepaths = "src/main/java/edu/ntnu/stud/resources/";
-                        description = fileHandler.readFromFile(filepaths + filePath);
-                        System.out.println("Description read from file successfully.");
-                    } catch (FileNotFoundException e) {
-                        System.out.println("File not found.");
-                    }
+                    description = readDescriptionFromFile(fileHandler);
                     break;
                 case 2:
-                    if (description != null) {
-                        System.out.print("Enter file path: ");
-                        filePath = scanner.next();
-                        fileHandler.writeToFile(description, filePath);
-                        System.out.println("Description written to file successfully.");
-                    } else {
-                        System.out.println("No description available to write.");
-                    }
+                    writeDescriptionToFile(description, fileHandler);
                     break;
                 case 3:
-                    if (description != null) {
-                        System.out.print("Enter the number of iterations: ");
-                        int iterations = scanner.nextInt();
-                        canvas = new ChaosGameCanvas(60, 20, description.getMinCoords(), description.getMaxCoords());
-                        game = new ChaosGame(description, canvas);
-                        game.runSteps(iterations);
-                        System.out.println("Iterations completed successfully.");
-                    } else {
-                        System.out.println("No description available to run iterations.");
-                    }
+                    canvas = runIterations(description);
                     break;
                 case 4:
-                    if (description != null) {
-                        canvas.printAsciiFractal();
-                    } else {
-                        System.out.println("No description available to print ASCII fractal.");
-                    }
+                    printAsciiFractal(description, canvas);
                     break;
                 case 5:
                     System.exit(0);
                 default:
                     System.out.println("Invalid choice. Please enter a number between 1 and 5.");
             }
+        }
+    }
+
+    private static void printMenu() {
+        System.out.println("-----------------------------");
+        System.out.println("Chaos Game Application");
+        System.out.println("-----------------------------\n");
+        System.out.println("1. Read description from file");
+        System.out.println("2. Write description to file");
+        System.out.println("3. Run iterations");
+        System.out.println("4. Print ASCII fractal");
+        System.out.println("5. Exit");
+        System.out.println("\n-----------------------------\n");
+        System.out.print("Enter your choice: ");
+    }
+
+    private static ChaosGameDescription readDescriptionFromFile(ChaosGameFileHandler fileHandler) {
+        System.out.print(ENTER_FILE_PATH);
+        String filePath = scanner.next();
+        try {
+            return fileHandler.readFromFile(FILE_PATH_PREFIX + filePath);
+        } catch (FileNotFoundException e) {
+            System.out.println(FILE_NOT_FOUND);
+            return null;
+        }
+    }
+
+    private static void writeDescriptionToFile(ChaosGameDescription description, ChaosGameFileHandler fileHandler) {
+        if (description != null) {
+            System.out.print("Enter new file name: ");
+            String newFileName = scanner.next();
+
+            System.out.println("-----------------------------");
+            System.out.println("1. Change minimum coordinates");
+            System.out.println("2. Change maximum coordinates");
+            System.out.println("3. Change the constant c in the Julia set");
+            System.out.println("4. Change the matrix in the Affine set");
+            System.out.println("5. Change the vector in the Affine set");
+            System.out.println("-----------------------------\n");
+            System.out.print("Choose an option: ");
+            int changeChoice = scanner.nextInt();
+            switch (changeChoice) {
+                case 1:
+                    System.out.print("Enter new minimum X coordinate: ");
+                    double minX = scanner.nextDouble();
+                    System.out.print("Enter new minimum Y coordinate: ");
+                    double minY = scanner.nextDouble();
+                    description.setMinCoords(new Vector2D(minX, minY));
+                    break;
+                case 2:
+                    System.out.print("Enter new maximum X coordinate: ");
+                    double maxX = scanner.nextDouble();
+                    System.out.print("Enter new maximum Y coordinate: ");
+                    double maxY = scanner.nextDouble();
+                    description.setMaxCoords(new Vector2D(maxX, maxY));
+                    break;
+                case 3:
+                    System.out.print("Enter new real part of c: ");
+                    double realPart = scanner.nextDouble();
+                    System.out.print("Enter new imaginary part of c: ");
+                    double imaginaryPart = scanner.nextDouble();
+                    description.updateJuliaConstant(realPart, imaginaryPart);
+                    break;
+                case 4:
+                    System.out.print("Enter new matrix values (a,b,c,d): ");
+                    double a = scanner.nextDouble();
+                    double b = scanner.nextDouble();
+                    double c = scanner.nextDouble();
+                    double d = scanner.nextDouble();
+                    description.updateMatrix(a, b, c, d);
+                    break;
+                case 5:
+                    System.out.print("Enter new vector values (x,y): ");
+                    double x = scanner.nextDouble();
+                    double y = scanner.nextDouble();
+                    description.updateVector(x, y);
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please enter a number between 1 and 2.");
+                    return;
+            }
+
+            fileHandler.writeToFile(description, FILE_PATH_PREFIX + newFileName + ".txt");
+        } else {
+            System.out.println(NO_DESCRIPTION);
+        }
+    }
+
+    private static ChaosGameCanvas runIterations(ChaosGameDescription description) {
+        if (description != null) {
+            System.out.print(ENTER_ITERATIONS);
+            int iterations = scanner.nextInt();
+            ChaosGameCanvas canvas = new ChaosGameCanvas(60, 20, description.getMinCoords(), description.getMaxCoords());
+            ChaosGame game = new ChaosGame(description, canvas);
+            game.runSteps(iterations);
+            System.out.println(SUCCESSFUL_ITERATIONS);
+            return canvas;
+        } else {
+            System.out.println("No description available to run iterations.");
+            return null;
+        }
+    }
+
+    private static void printAsciiFractal(ChaosGameDescription description, ChaosGameCanvas canvas) {
+        if (description != null && canvas != null) {
+            canvas.printAsciiFractal();
+        } else {
+            System.out.println("No description available to print ASCII fractal.");
         }
     }
 }

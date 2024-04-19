@@ -1,5 +1,6 @@
 package edu.ntnu.stud.model;
 
+import edu.ntnu.stud.model.math.Vector2D;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
