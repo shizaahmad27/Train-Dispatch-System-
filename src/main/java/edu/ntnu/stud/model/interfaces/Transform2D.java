@@ -1,4 +1,4 @@
-package edu.ntnu.stud.model.transformation;
+package edu.ntnu.stud.model.interfaces;
 
 import edu.ntnu.stud.model.math.Vector2D;
 
