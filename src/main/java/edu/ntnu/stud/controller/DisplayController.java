@@ -1,16 +1,16 @@
 package edu.ntnu.stud.controller;
 
-import edu.ntnu.stud.view.DisplayPage;
+import edu.ntnu.stud.view.ChaosGameDisplay;
 import javafx.collections.FXCollections;
 import javafx.scene.control.ComboBox;
 
-public class mainController {
-    private DisplayPage view;
+public class DisplayController {
+    private ChaosGameDisplay view;
 
 
     private ComboBox<String> myComboBox;
 
-    public mainController(DisplayPage view) {
+    public DisplayController(ChaosGameDisplay view) {
         this.view = view;
         initialize();
     }
