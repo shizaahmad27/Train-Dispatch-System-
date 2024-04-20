@@ -1,11 +1,15 @@
 package edu.ntnu.stud.view;
 
 import edu.ntnu.stud.controller.DisplayController;
+import edu.ntnu.stud.controller.FractalController;
+import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
+import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
@@ -89,14 +93,19 @@ public class ChaosGameDisplay {
         displayFractalsCombo.setPrefSize(245, 27);
         displayFractalsCombo.setPromptText("Display predefined fractals");
 
-
         //add items to the combo box
         displayFractalsCombo.getItems().addAll(
                "Sierpinski Triangle",
-                    "Barnsley Fern",
-                    "Julia Set",
-                "Reset canvas"
+                    "BARNSLEY",
+                    "JULIA",
+                    "Reset canvas"
         );
+
+        displayFractalsCombo.setOnAction(e -> {
+            String selectedFractal = displayFractalsCombo.getValue();
+            Image fractalImage = FractalController.drawFractal(selectedFractal);
+            imageView.setImage(fractalImage);
+        });
 
         ComboBox<String> createFractalCombo = new ComboBox<>();
         createFractalCombo.setPrefSize(245, 27);
@@ -118,6 +127,8 @@ public class ChaosGameDisplay {
 
         // Set the position of the main content HBox
         AnchorPane.setTopAnchor(contentHBox, 100.0); // 100 is the height of the title HBox
+
+
     }
 
     public AnchorPane getLayout() {
