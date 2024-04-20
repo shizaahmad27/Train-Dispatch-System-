@@ -1,7 +1,0 @@
-KochSnowflake2D
-0,0   # Lower left corner of the canvas
-1,1   # Upper right corner of the canvas
-0.333,0,0,0.333,0,0  # First segment
-0.1665,-0.28875,0.28875,0.1665,0.333,0  # Second segment
-0.1665,0.28875,-0.28875,0.1665,0.5,0.28875  # Third segment
-0.333,0,0,0.333,0.666,0  # Fourth segment
