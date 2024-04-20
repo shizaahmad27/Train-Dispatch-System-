@@ -4,13 +4,13 @@ import edu.ntnu.stud.view.DisplayPage;
 import javafx.collections.FXCollections;
 import javafx.scene.control.ComboBox;
 
-public class mainController {
+public class MainController {
     private DisplayPage view;
 
 
     private ComboBox<String> myComboBox;
 
-    public mainController(DisplayPage view) {
+    public MainController(DisplayPage view) {
         this.view = view;
         initialize();
     }
