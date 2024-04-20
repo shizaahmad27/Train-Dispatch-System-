@@ -9,9 +9,7 @@ import edu.ntnu.stud.model.transformation.AffineTransform2D;
 import edu.ntnu.stud.model.transformation.JuliaTransform;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Vector;
 
 /**
  * A factory for creating ChaosGameDescription objects.
@@ -22,22 +20,23 @@ import java.util.Vector;
 
 public class ChaosGameDescriptionFactory {
 
-    private static ChaosGameDescription description;
-
     private static FractalType fractalType;
 
     public enum FractalType {
-        JULIA, BARNESLEY_FERN, SIERPINSKI_TRIANGLE
+        JULIA, BARNESLEY_FERN, SIERPINSKI_TRIANGLE, RESET_CANVAS
     }
+
     /**
      * Switch method for choosing the fractal to be generated.
      */
 
     public static ChaosGameDescription createFractal(String fractalTpe) {
+        ChaosGameDescription description;
         switch (fractalType) {
             case JULIA -> description = createJulia();
             case BARNESLEY_FERN -> description = createBarnsleyFern();
             case SIERPINSKI_TRIANGLE -> description = createSierpinskiTriangle();
+            case RESET_CANVAS -> description = null;
             default -> throw new IllegalArgumentException("Invalid fractal type: " + fractalType);
         }
         return description;
@@ -50,7 +49,7 @@ public class ChaosGameDescriptionFactory {
         public static ChaosGameDescription createSierpinskiTriangle() {
             Vector2D minCoords = new Vector2D(0, 0);
             Vector2D maxCoords = new Vector2D(1, 1);
-            List<Transform2D> transformations = new ArrayList<Transform2D>();
+            List<Transform2D> transformations = new ArrayList<>();
             transformations.add(new AffineTransform2D(new Matrix2x2(0.5, 0, 0, 0.5), new Vector2D(0, 0)));
             transformations.add(new AffineTransform2D(new Matrix2x2(0.5, 0, 0, 0.5), new Vector2D(0.5, 0)));
             transformations.add(new AffineTransform2D(new Matrix2x2(0.5, 0, 0, 0.5), new Vector2D(0.25, Math.sqrt(3) / 4)));
@@ -65,7 +64,7 @@ public class ChaosGameDescriptionFactory {
         private static ChaosGameDescription createBarnsleyFern(){
             Vector2D minCoords = new Vector2D(-2.65, 0);
             Vector2D maxCoords = new Vector2D(2.65, 9.9983);
-            List<Transform2D> transformations = new ArrayList<Transform2D>();
+            List<Transform2D> transformations = new ArrayList<>();
 
           /*TODO: er det greit å lage sånne nøstede linjer? eller burde man skrive det i flere linjer*/
             transformations.add(new AffineTransform2D(new Matrix2x2(0, 0, 0, 0.16), new Vector2D(0, 0)));
@@ -83,7 +82,7 @@ public class ChaosGameDescriptionFactory {
         private static ChaosGameDescription createJulia(){
             Vector2D minCoords = new Vector2D(-1.6, -1);
             Vector2D maxCoords = new Vector2D(1.6, 1);
-            List<Transform2D> transformations = new ArrayList<Transform2D>();
+            List<Transform2D> transformations = new ArrayList<>();
             Complex point = new Complex(-0.74543, 0.11301);
             transformations.add(new JuliaTransform(point, 1));
             transformations.add(new JuliaTransform(point, -1));

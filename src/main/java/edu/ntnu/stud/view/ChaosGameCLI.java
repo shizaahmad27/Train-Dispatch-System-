@@ -40,14 +40,14 @@ public class ChaosGameCLI {
                     printAsciiFractal(description, canvas);
                     break;
                 case 5:
-                    description = ChaosGameDescriptionFactory.createBarnsleyFern();
+                   // description = ChaosGameDescriptionFactory.createBarnsleyFern();
                     canvas = new ChaosGameCanvas(40, 100, description.getMinCoords(), description.getMaxCoords());
                     ChaosGame game = new ChaosGame(description, canvas);
                     game.runSteps(1000000);
                     canvas.printAsciiFractal();
                     break;
                 case 6:
-                    description = ChaosGameDescriptionFactory.createBarnsleyFern();
+                 //   description = ChaosGameDescriptionFactory.createBarnsleyFern();
                     break;
                 case 7:
                     System.exit(0);
