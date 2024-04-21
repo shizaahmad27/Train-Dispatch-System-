@@ -29,8 +29,8 @@ public class ChaosGameDescriptionFactory {
         switch (fractalType) {
             case "JULIA" -> description = createJulia();
             case "BARNSLEY" -> description = createBarnsleyFern();
-            case "f"-> description = createSierpinskiTriangle();
-            case "Reset Canvas" -> description = null;
+            case "SIERPINSKI"-> description = createSierpinskiTriangle();
+            case "RESET CANVAS" -> description = resetCanvas();
             default -> throw new IllegalArgumentException("Invalid fractal type: " + fractalType);
         }
         return description;
@@ -83,4 +83,17 @@ public class ChaosGameDescriptionFactory {
             return new ChaosGameDescription(minCoords, maxCoords, transformations);
         }
 
+
+        /**
+         * Method that resets the canvas.
+         * @return a new ChaosGameDescription object for the reset canvas.
+         */
+
+        private static ChaosGameDescription resetCanvas(){
+            Vector2D minCoords = new Vector2D(0, 0);
+            Vector2D maxCoords = new Vector2D(1, 1);
+            List<Transform2D> transformations = new ArrayList<>();
+            transformations.add(new AffineTransform2D(new Matrix2x2(1, 0, 0, 1), new Vector2D(0, 0)));
+            return new ChaosGameDescription(minCoords, maxCoords, transformations);
+            }
 }

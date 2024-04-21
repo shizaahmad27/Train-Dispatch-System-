@@ -194,7 +194,7 @@ public class ChaosGameCanvas {
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 // Determine the color of the pixel based on the fractal
-                Color color = canvas[x][y] == 1 ? Color.BLACK : Color.WHITE;
+                Color color = canvas[x][y] == 1 ? Color.BLACK : Color.GREY;
 
                 pixelWriter.setColor(x, y, color);
             }

@@ -23,7 +23,7 @@
                 System.out.println("ChaosGame or ChaosGameCanvas is not initialized");
                 return null;
             }
-            chaosGame.runSteps(100000);
+            chaosGame.runSteps(10000);
             return chaosGameCanvas.generateFractalImage();
         }
 

@@ -95,17 +95,13 @@ public class ChaosGameDisplay {
 
         //add items to the combo box
         displayFractalsCombo.getItems().addAll(
-               "Sierpinski Triangle",
+               "SIERPINSKI",
                     "BARNSLEY",
                     "JULIA",
-                    "Reset canvas"
+                    "RESET CANVAS"
         );
 
-        displayFractalsCombo.setOnAction(e -> {
-            String selectedFractal = displayFractalsCombo.getValue();
-            Image fractalImage = FractalController.drawFractal(selectedFractal);
-            imageView.setImage(fractalImage);
-        });
+
 
         ComboBox<String> createFractalCombo = new ComboBox<>();
         createFractalCombo.setPrefSize(245, 27);
@@ -117,6 +113,19 @@ public class ChaosGameDisplay {
 
         Button exitButton = new Button("Exit application");
         exitButton.setPrefWidth(245);
+
+
+        //SET ON ACTIONS (extract?)
+        exitButton.setOnAction(e -> {
+            Stage stage = (Stage) layout.getScene().getWindow();
+            stage.close();
+        });
+
+        displayFractalsCombo.setOnAction(e -> {
+            String selectedFractal = displayFractalsCombo.getValue();
+            Image fractalImage = FractalController.drawFractal(selectedFractal);
+            imageView.setImage(fractalImage);
+        });
 
         // Add controls to VBox
         controlVBox.getChildren().addAll(displayFractalsCombo, createFractalCombo, changeParamsCombo, exitButton);
