@@ -8,13 +8,17 @@ import edu.ntnu.stud.model.math.Vector2D;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
 
+/**
+ * A command line interface for the Chaos Game application.
+ * Class to be deleted in the final version. Only used for testing purposes.
+ */
 public class ChaosGameCLI {
     private static final String FILE_NOT_FOUND = "File not found.";
     private static final String NO_DESCRIPTION = "No description available to write.";
     private static final String SUCCESSFUL_ITERATIONS = "Iterations completed successfully.";
     private static final String ENTER_FILE_PATH = "Enter file path: ";
     private static final String ENTER_ITERATIONS = "Enter the number of iterations: ";
-    private static final String FILE_PATH_PREFIX = "src/main/java/edu/ntnu/stud/TextFiles/";
+    private static final String FILE_PATH_PREFIX = "src/main/resources/textFiles/";
 
     private static final Scanner scanner = new Scanner(System.in);
 

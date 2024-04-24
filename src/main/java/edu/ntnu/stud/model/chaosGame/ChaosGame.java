@@ -49,7 +49,6 @@ public class ChaosGame {
      */
     public void runSteps(int steps) {
             for (int i = 0; i < steps; i++) {
-               // System.out.println("Number of transformations: " + description.getTransforms().size());
                 int randomIndex = random.nextInt(description.getTransforms().size());
                 Vector2D newPoint = description.getTransforms().get(randomIndex).transform(currentPosition);
                 canvas.putPixel(newPoint, 1);
