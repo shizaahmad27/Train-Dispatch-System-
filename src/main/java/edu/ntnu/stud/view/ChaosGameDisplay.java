@@ -6,10 +6,12 @@ import edu.ntnu.stud.model.chaosGame.ChaosGame;
 import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
+import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
@@ -84,12 +86,12 @@ public class ChaosGameDisplay {
         imagePane.getChildren().add(imageView);
 
         VBox controlVBox1 = new VBox(20);
-        controlVBox1.setStyle("-fx-background-color: #96b755;");
+        //controlVBox1.setStyle("-fx-background-color: #96b755;");
         controlVBox1.setAlignment(Pos.TOP_CENTER);
         controlVBox1.setPrefSize(220, 470);
 
       VBox controlVBox2 = new VBox(20); // Second VBox
-    controlVBox2.setStyle("-fx-background-color: #7655b7;");
+    //controlVBox2.setStyle("-fx-background-color: #7655b7;");
     controlVBox2.setAlignment(Pos.TOP_CENTER);
       controlVBox2.setPrefSize(220, 470); // Adjusted size
 
@@ -130,7 +132,7 @@ panelItemsBox.getChildren().addAll(controlHBox, feedbackTextArea);
 
         // ComboBoxes and Button
         ComboBox<String> displayFractalsCombo = new ComboBox<>();
-        displayFractalsCombo.setPrefSize(145, 25);
+        displayFractalsCombo.setPrefSize(210, 25);
         displayFractalsCombo.setPromptText("Display predefined fractals");
 
         //add items to the combo box
@@ -171,16 +173,16 @@ panelItemsBox.getChildren().addAll(controlHBox, feedbackTextArea);
       }
 
       Button confirmButton = new Button("Confirm text file");
-      confirmButton.setPrefWidth(145);
+      confirmButton.setPrefWidth(210);
 
       Button confirmIterationsButton = new Button("Confirm Iterations");
-      confirmIterationsButton.setPrefWidth(145);
+      confirmIterationsButton.setPrefWidth(210);
 
       Button printAsciiButton = new Button("Print ASCII fractal");
-      printAsciiButton.setPrefWidth(145);
+      printAsciiButton.setPrefWidth(210);
 
       ComboBox<String> createEmptyFractalCombo = new ComboBox<>();
-      createEmptyFractalCombo.setPrefSize(145, 25);
+      createEmptyFractalCombo.setPrefSize(210, 25);
       createEmptyFractalCombo.setPromptText("Create empty fractal");
       createEmptyFractalCombo.getItems().addAll("Julia", "Affine");
 
@@ -188,16 +190,16 @@ panelItemsBox.getChildren().addAll(controlHBox, feedbackTextArea);
       emptyFractalName.setPromptText("Enter the name of the empty fractal file");
 
       Button confirmNameButton = new Button("Confirm new fractal file");
-      confirmNameButton.setPrefWidth(145);
+      confirmNameButton.setPrefWidth(210);
 
       Button clearCanvasButton = new Button("Clear canvas");
-      clearCanvasButton.setPrefWidth(145);
+      clearCanvasButton.setPrefWidth(210);
 
       Button exitButton = new Button("Exit application");
-      exitButton.setPrefWidth(145);
+      exitButton.setPrefWidth(210);
 
-      Button exitButton6 = new Button("Exit application");
-      exitButton6.setPrefWidth(145);
+      Button changeMatrix = new Button("Change matrix values");
+      changeMatrix.setPrefWidth(210);
 
     confirmButton.setOnAction(
         e -> {
@@ -282,11 +284,59 @@ panelItemsBox.getChildren().addAll(controlHBox, feedbackTextArea);
           System.out.println("No fractal type selected or no file name entered.");
         }
       });
-        // Add controls to VBox
 
+        changeMatrix.setOnAction(e -> {
+          // Create a new Stage for the pop-up window
+          Stage matrixEditorStage = new Stage();
+          matrixEditorStage.setTitle("Edit Matrix Values");
+
+          // Create a GridPane for the 2x2 matrix layout
+          GridPane matrixGrid = new GridPane();
+          matrixGrid.setHgap(10);
+          matrixGrid.setVgap(10);
+          matrixGrid.setPadding(new Insets(10, 10, 10, 10));
+
+          Matrix2x2 matrix = description.getMatrix().get(0);
+
+          // Create four TextField objects, one for each cell in the matrix
+          TextField cell00 = new TextField(String.valueOf(matrix.getA00()));
+          TextField cell01 = new TextField(String.valueOf(matrix.getA01()));
+          TextField cell10 = new TextField(String.valueOf(matrix.getA10()));
+          TextField cell11 = new TextField(String.valueOf(matrix.getA11()));
+
+          // Add each TextField to the GridPane at the appropriate position
+          matrixGrid.add(cell00, 0, 0);
+          matrixGrid.add(cell01, 1, 0);
+          matrixGrid.add(cell10, 0, 1);
+          matrixGrid.add(cell11, 1, 1);
+
+          // Create a Button for the user to submit their changes
+          Button submitButton = new Button("Submit Changes");
+          submitButton.setOnAction(l -> {
+            // Update the matrix values in the description
+            description.updateMatrix(
+                    Double.parseDouble(cell00.getText()),
+                    Double.parseDouble(cell01.getText()),
+                    Double.parseDouble(cell10.getText()),
+                    Double.parseDouble(cell11.getText())
+            );
+            // Close the matrix editor stage
+            matrixEditorStage.close();
+          });
+
+          // Add the GridPane and the submit button to a VBox
+          VBox vbox = new VBox(10, matrixGrid, submitButton);
+          vbox.setAlignment(Pos.CENTER);
+
+          // Add the VBox to the Stage
+          matrixEditorStage.setScene(new Scene(vbox));
+
+          // Show the Stage
+          matrixEditorStage.show();
+        });
       controlVBox1.getChildren().addAll(displayFractalsCombo, fileComboBox, confirmButton, iterationsField, confirmIterationsButton, printAsciiButton,  createEmptyFractalCombo, emptyFractalName, confirmNameButton, clearCanvasButton, exitButton);
 
-      controlVBox2.getChildren().addAll(exitButton6);
+      controlVBox2.getChildren().addAll(changeMatrix);
         // Add title and content to the root layout
       layout.getChildren().addAll(titleHBox, contentHBox);
 

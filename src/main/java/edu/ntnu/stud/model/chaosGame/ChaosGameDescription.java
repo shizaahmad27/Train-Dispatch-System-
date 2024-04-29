@@ -7,6 +7,7 @@ import edu.ntnu.stud.model.transformation.AffineTransform2D;
 import edu.ntnu.stud.model.transformation.JuliaTransform;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -78,6 +79,18 @@ public class ChaosGameDescription {
 
     public void setMaxCoords(Vector2D maxCoords) {
         this.maxCoords = maxCoords;
+    }
+
+
+    public List<Matrix2x2> getMatrix() {
+      List<Matrix2x2> matrices = new ArrayList<>();
+        for (Transform2D transform : this.transforms) {
+            if (transform instanceof AffineTransform2D affine) {
+                matrices.add(affine.getMatrix());
+
+            }
+        }
+        return matrices;
     }
 
   public void updateJuliaConstant(double realPart, double imaginaryPart) {
