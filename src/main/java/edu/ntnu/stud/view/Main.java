@@ -15,6 +15,7 @@ public class Main extends Application {
 
             primaryStage.setTitle("Chaos Game");
             primaryStage.setScene(scene);
+            primaryStage.setFullScreen(true);
             primaryStage.show();
         } catch (Exception e) {
             e.printStackTrace();

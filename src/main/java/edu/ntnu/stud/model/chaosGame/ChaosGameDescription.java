@@ -7,7 +7,9 @@ import edu.ntnu.stud.model.transformation.AffineTransform2D;
 import edu.ntnu.stud.model.transformation.JuliaTransform;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Vector;
 
 /**
  * The class ChaosGameDescription represents a description of everything needed
@@ -18,6 +20,7 @@ import java.util.List;
 public class ChaosGameDescription {
   private Vector2D minCoords;
   private Vector2D maxCoords;
+
   private final List<Transform2D> transforms;
 
   /**
@@ -80,6 +83,18 @@ public class ChaosGameDescription {
         this.maxCoords = maxCoords;
     }
 
+
+    public List<Matrix2x2> getMatrix() {
+      List<Matrix2x2> matrices = new ArrayList<>();
+        for (Transform2D transform : this.transforms) {
+            if (transform instanceof AffineTransform2D affine) {
+                matrices.add(affine.getMatrix());
+
+            }
+        }
+        return matrices;
+    }
+
   public void updateJuliaConstant(double realPart, double imaginaryPart) {
     for (Transform2D transform : this.transforms) {
       if (transform instanceof JuliaTransform julia) {
@@ -103,4 +118,14 @@ public class ChaosGameDescription {
       }
     }
   }
+
+  public Vector2D getVector(){
+      for(Transform2D transform : this.transforms){
+          if(transform instanceof AffineTransform2D affine){
+              return affine.getVector();
+          }
+      }
+      return null;
+  }
 }
+

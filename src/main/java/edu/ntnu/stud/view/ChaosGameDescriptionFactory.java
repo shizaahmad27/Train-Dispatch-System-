@@ -20,23 +20,16 @@ import java.util.List;
 
 public class ChaosGameDescriptionFactory {
 
-    private static FractalType fractalType;
-
-    public enum FractalType {
-        JULIA, BARNESLEY_FERN, SIERPINSKI_TRIANGLE, RESET_CANVAS
-    }
-
     /**
      * Switch method for choosing the fractal to be generated.
      */
 
-    public static ChaosGameDescription createFractal(String fractalTpe) {
+    public static ChaosGameDescription createFractal(String fractalType) {
         ChaosGameDescription description;
         switch (fractalType) {
-            case JULIA -> description = createJulia();
-            case BARNESLEY_FERN -> description = createBarnsleyFern();
-            case SIERPINSKI_TRIANGLE -> description = createSierpinskiTriangle();
-            case RESET_CANVAS -> description = null;
+            case "JULIA" -> description = createJulia();
+            case "BARNSLEY" -> description = createBarnsleyFern();
+            case "SIERPINSKI"-> description = createSierpinskiTriangle();
             default -> throw new IllegalArgumentException("Invalid fractal type: " + fractalType);
         }
         return description;

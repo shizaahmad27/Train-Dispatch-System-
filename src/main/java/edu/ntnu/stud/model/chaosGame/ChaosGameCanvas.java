@@ -1,8 +1,12 @@
 package edu.ntnu.stud.model.chaosGame;
 
+import javafx.scene.paint.Color;
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.model.transformation.AffineTransform2D;
+import javafx.scene.image.Image;
+import javafx.scene.image.PixelWriter;
+import javafx.scene.image.WritableImage;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -162,13 +166,13 @@ public class ChaosGameCanvas {
         }
     }
 
-    public void printAsciiFractal() {
+    public Image printAsciiFractal() {
         // The grid where the fractal is drawn
         int[][] grid = getCanvas();
 
         if (grid == null) {
             System.out.println("The fractal grid has not been initialized.");
-            return;
+            return null;
         }
 
         // ASCII art assumes 0 is empty space and any non-zero value is a filled pixel.
@@ -178,5 +182,25 @@ public class ChaosGameCanvas {
             }
             System.out.println(); // Newline after each row
         }
+        return null;
     }
+
+
+    public Image generateFractalImage() {
+        WritableImage fractalImage = new WritableImage(width, height);
+        PixelWriter pixelWriter = fractalImage.getPixelWriter();
+
+        // Iterate over each pixel in the image
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                // Determine the color of the pixel based on the fractal
+                Color color = canvas[x][y] == 1 ? Color.BLACK : Color.GREY;
+
+                pixelWriter.setColor(x, y, color);
+            }
+        }
+
+        return fractalImage;
+    }
+
 }
