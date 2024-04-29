@@ -43,26 +43,25 @@ public class ChaosGameDisplay {
     }
 
     private void createDisplayLayout() {
-      // Root pane
-        layout = new AnchorPane();
-        layout.setPrefSize(1200, 800);
-        layout.setStyle("-fx-background-color: #2E2F2C;");
+
+    layout = new AnchorPane();
+    layout.setStyle("-fx-background-color: #2E2F2C;");
 
         // Title HBox
-        HBox titleHBox = new HBox();
-        titleHBox.setAlignment(Pos.CENTER);
-        titleHBox.setPrefHeight(100);
-        AnchorPane.setLeftAnchor(titleHBox, 0.0);
-        AnchorPane.setRightAnchor(titleHBox, 0.0);
+    HBox titleHBox = new HBox();
+    titleHBox.setAlignment(Pos.CENTER);
+    titleHBox.setPrefHeight(100);
+    AnchorPane.setLeftAnchor(titleHBox, 0.0);
+    AnchorPane.setRightAnchor(titleHBox, 0.0);
 
         // Text for the title
-        Text titleText = new Text("CHAOS GAME");
-        titleText.setFill(javafx.scene.paint.Color.WHITE);
+      Text titleText = new Text("CHAOS GAME");
+      titleText.setFill(javafx.scene.paint.Color.WHITE);
         // Initial font size
-        titleText.setFont(new Font(75));
+      titleText.setFont(new Font(75));
 
         // Bind the font size to the width of the titleHBox
-        titleHBox.widthProperty().addListener((observable, oldValue, newValue) -> {
+      titleHBox.widthProperty().addListener((observable, oldValue, newValue) -> {
             double width = newValue.doubleValue();
             // Adjust the font size based on the width of the HBox
             // The value '75' is the initial font size, and '1200' is the initial width
@@ -88,7 +87,7 @@ public class ChaosGameDisplay {
         VBox controlVBox = new VBox(20);
         controlVBox.setPadding(new Insets(20));
         controlVBox.setAlignment(Pos.TOP_CENTER);
-        controlVBox.setPrefSize(370, 670);
+        controlVBox.setPrefSize(700, 670);
 
         // Add panes to main content HBox
         contentHBox.getChildren().addAll(imagePane, controlVBox);
@@ -132,8 +131,6 @@ public class ChaosGameDisplay {
       TextField iterationsField = new TextField();
       iterationsField.setPromptText("Enter number of iterations");
 
-
-
       ComboBox<String> fileComboBox = new ComboBox<>();
       fileComboBox.setPromptText("Select a file");
 
@@ -158,11 +155,24 @@ public class ChaosGameDisplay {
       Button printAsciiButton = new Button("Print ASCII fractal");
       printAsciiButton.setPrefWidth(245);
 
+      ComboBox<String> createEmptyFractalCombo = new ComboBox<>();
+      createEmptyFractalCombo.setPrefSize(245, 25);
+      createEmptyFractalCombo.setPromptText("Create empty fractal");
+      createEmptyFractalCombo.getItems().addAll("Julia", "Affine");
+
+      TextField emptyFractalName = new TextField();
+      emptyFractalName.setPromptText("Enter the name of the empty fractal file");
+
+      Button confirmNameButton = new Button("Confirm new fractal file");
+      confirmNameButton.setPrefWidth(245);
+
       Button clearCanvasButton = new Button("Clear canvas");
       clearCanvasButton.setPrefWidth(245);
 
       Button exitButton = new Button("Exit application");
       exitButton.setPrefWidth(245);
+
+
       
       confirmButton.setOnAction(e -> {
         String selectedFileName = fileComboBox.getValue();
@@ -204,41 +214,56 @@ public class ChaosGameDisplay {
         }
       });
 
-      // Set on action for the confirmIterationsButton
-
       clearCanvasButton.setOnAction(e -> {
           imageView.setImage(null);
           System.out.println("Canvas cleared.");
         });
-      //SET ON ACTIONS (extract?)
-        exitButton.setOnAction(e -> {
+
+      exitButton.setOnAction(e -> {
             Stage stage = (Stage) layout.getScene().getWindow();
             stage.close();
         });
 
-       displayFractalsCombo.setOnAction(e -> {
+      displayFractalsCombo.setOnAction(e -> {
         String selectedFractal = displayFractalsCombo.getValue();
         Image fractalImage = FractalController.drawFractal(selectedFractal);
         imageView.setImage(fractalImage);
       });
 
-
+      confirmNameButton.setOnAction(e -> {
+        String selectedFractalType = createEmptyFractalCombo.getValue();
+        String newFileName = emptyFractalName.getText();
+        if (selectedFractalType != null && newFileName != null && !newFileName.isEmpty()) {
+          String fractalFilePath = "src/main/resources/textFiles/" + selectedFractalType.toLowerCase() + ".txt";
+          try {
+            ChaosGameDescription description = chaosGameFileHandler.readFromFile(fractalFilePath);
+            // Update the values in the description to 0
+            description.updateMatrix(0, 0, 0, 0);
+            description.updateVector(0, 0);
+            description.updateJuliaConstant(0, 0);
+            description.setMinCoords(new Vector2D(0, 0));
+            description.setMaxCoords(new Vector2D(0, 0));
+            // Write the updated description to a new file
+            chaosGameFileHandler.writeToFile(description, "src/main/resources/textFiles/" + newFileName + ".txt");
+            System.out.println("New fractal file created successfully: " + newFileName + ".txt");
+          } catch (FileNotFoundException ex) {
+            System.out.println("Fractal file not found: " + fractalFilePath);
+            ex.printStackTrace();
+          }
+        } else {
+          System.out.println("No fractal type selected or no file name entered.");
+        }
+      });
         // Add controls to VBox
-        controlVBox.getChildren().addAll(displayFractalsCombo, createFractalCombo, changeParamsCombo, fileComboBox, confirmButton, iterationsField, confirmIterationsButton, printAsciiButton, clearCanvasButton, exitButton);
 
+      controlVBox.getChildren().addAll(displayFractalsCombo, fileComboBox, confirmButton, iterationsField, confirmIterationsButton, printAsciiButton,  createEmptyFractalCombo, emptyFractalName, confirmNameButton, clearCanvasButton, exitButton);
 
         // Add title and content to the root layout
-        layout.getChildren().addAll(titleHBox, contentHBox);
+      layout.getChildren().addAll(titleHBox, contentHBox);
 
         // Set the position of the main content HBox
-        AnchorPane.setTopAnchor(contentHBox, 100.0);
-
-
+      AnchorPane.setTopAnchor(contentHBox, 100.0);
     }
-
-  private void performIterations(ChaosGameDescription description, int iterations) {
-
-  }
 
   public AnchorPane getLayout() {
         return layout;
