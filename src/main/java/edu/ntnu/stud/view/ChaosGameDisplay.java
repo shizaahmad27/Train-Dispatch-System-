@@ -130,6 +130,7 @@ public class ChaosGameDisplay {
       HBox.setHgrow(controlVBox1, Priority.NEVER);
       controlVBox1.setMaxWidth(350); // Max width for the controls VBox
 
+
         // ComboBoxes and Button
         ComboBox<String> displayFractalsCombo = new ComboBox<>();
         displayFractalsCombo.setPrefSize(210, 25);
@@ -157,6 +158,7 @@ public class ChaosGameDisplay {
       TextField iterationsField = new TextField();
       iterationsField.setPromptText("Enter number of iterations");
 
+
       ComboBox<String> fileComboBox = new ComboBox<>();
       fileComboBox.setPromptText("Select a file");
 
@@ -173,10 +175,12 @@ public class ChaosGameDisplay {
       }
 
       Button confirmButton = new Button("Confirm text file");
-      confirmButton.setPrefWidth(210);
+      confirmButton.setStyle("-fx-text-fill: white; -fx-background-color: rgba(20,56,22,0.9);");
+      confirmButton.setPrefWidth(120);
 
       Button confirmIterationsButton = new Button("Confirm Iterations");
-      confirmIterationsButton.setPrefWidth(210);
+      confirmIterationsButton.setStyle("-fx-background-color: rgba(20,56,22,0.9); -fx-text-fill: white;");
+     confirmIterationsButton.setPrefWidth(120);
 
       Button printAsciiButton = new Button("Print ASCII fractal");
       printAsciiButton.setPrefWidth(210);
@@ -190,12 +194,14 @@ public class ChaosGameDisplay {
       emptyFractalName.setPromptText("Enter the name of the empty fractal file");
 
       Button confirmNameButton = new Button("Confirm new fractal file");
-      confirmNameButton.setPrefWidth(210);
+    confirmNameButton.setStyle("-fx-background-color: rgba(20,56,22,0.9); -fx-text-fill: white;");
+    confirmNameButton.setPrefWidth(210);
 
       Button clearCanvasButton = new Button("Clear canvas");
       clearCanvasButton.setPrefWidth(210);
 
       Button exitButton = new Button("Exit application");
+      exitButton.setStyle("-fx-background-color: rgba(56, 20, 20, 0.9); -fx-text-fill: white;");
       exitButton.setPrefWidth(210);
 
       Button changeMatrix = new Button("Change matrix A values");
@@ -212,6 +218,14 @@ public class ChaosGameDisplay {
 
     Button changeMaxCoords = new Button("Change max coordinates");
     changeMatrix.setPrefWidth(210);
+
+    HBox displayFractalBox = new HBox(20);
+    displayFractalBox.setAlignment(Pos.CENTER);
+    displayFractalBox.getChildren().addAll(fileComboBox, confirmButton);
+
+    HBox iterationButtonBox = new HBox(20);
+    iterationButtonBox.setAlignment(Pos.CENTER);
+    iterationButtonBox.getChildren().addAll(iterationsField, confirmIterationsButton);
 
     confirmButton.setOnAction(
         e -> {
@@ -541,7 +555,7 @@ public class ChaosGameDisplay {
 
       });
 
-      controlVBox1.getChildren().addAll(displayFractalsCombo, fileComboBox, confirmButton, iterationsField, confirmIterationsButton, printAsciiButton,  createEmptyFractalCombo, emptyFractalName, confirmNameButton, clearCanvasButton, exitButton);
+      controlVBox1.getChildren().addAll(displayFractalsCombo, displayFractalBox, iterationButtonBox, printAsciiButton,  createEmptyFractalCombo, emptyFractalName, confirmNameButton, clearCanvasButton, exitButton);
 
       controlVBox2.getChildren().addAll(changeMatrix, changeVector, changeConstantC, changeMinCoords, changeMaxCoords);
         // Add title and content to the root layout
