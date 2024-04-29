@@ -59,14 +59,14 @@ public class ChaosGameDisplay {
       Text titleText = new Text("CHAOS GAME");
       titleText.setFill(Color.WHITE);
         // Initial font size
-      titleText.setFont(new Font(75));
+      titleText.setFont(new Font(70));
 
         // Bind the font size to the width of the titleHBox
       titleHBox.widthProperty().addListener((observable, oldValue, newValue) -> {
             double width = newValue.doubleValue();
             // Adjust the font size based on the width of the HBox
             // The value '75' is the initial font size, and '1200' is the initial width
-            double fontSize = 75 * (width / 1200);
+            double fontSize = 70 * (width / 1200);
             titleText.setFont(new Font(fontSize > 10 ? fontSize : 10)); // Prevent font size from becoming too small
         });
 
@@ -74,7 +74,7 @@ public class ChaosGameDisplay {
 
         // Main content HBox
         HBox contentHBox = new HBox(10);
-        contentHBox.setPadding(new Insets(20, 10, 20, 10));
+        contentHBox.setPadding(new Insets(40, 30, 40, 30));
 
         // ImageView Pane
         Pane imagePane = new Pane();
@@ -88,17 +88,17 @@ public class ChaosGameDisplay {
         VBox controlVBox1 = new VBox(20);
         //controlVBox1.setStyle("-fx-background-color: #96b755;");
         controlVBox1.setAlignment(Pos.TOP_CENTER);
-        controlVBox1.setPrefSize(220, 470);
+        controlVBox1.setPrefSize(300, 470);
 
       VBox controlVBox2 = new VBox(20); // Second VBox
     //controlVBox2.setStyle("-fx-background-color: #7655b7;");
-    controlVBox2.setAlignment(Pos.TOP_CENTER);
-      controlVBox2.setPrefSize(220, 470); // Adjusted size
+      controlVBox2.setAlignment(Pos.TOP_CENTER);
+      controlVBox2.setPrefSize(300, 470); // Adjusted size
 
 
     // Create a TextArea
     TextArea feedbackTextArea = new TextArea();
-    feedbackTextArea.setPrefSize(220, 200);
+    feedbackTextArea.setPrefSize(200, 150);
     feedbackTextArea.setEditable(false);
     feedbackTextArea.setStyle("-fx-background-color: #f0f0f0;");
     feedbackTextArea.setPadding(new Insets(10, 10, 10, 10)); // top, right, bottom, left padding
@@ -108,14 +108,14 @@ public class ChaosGameDisplay {
 
     VBox panelItemsBox = new VBox(20);
     panelItemsBox.setAlignment(Pos.TOP_CENTER);
-    panelItemsBox.setPrefSize(420, 670);
+    panelItemsBox.setPrefSize(600, 670);
 
     HBox controlHBox = new HBox(20);
 
     controlHBox.setPrefSize(440, 470);
 
     controlHBox.getChildren().addAll(controlVBox1, controlVBox2);
-panelItemsBox.getChildren().addAll(controlHBox, feedbackTextArea);
+  panelItemsBox.getChildren().addAll(controlHBox, feedbackTextArea);
       // Add panes to main content HBox
       contentHBox.getChildren().addAll(imagePane, panelItemsBox);
 
