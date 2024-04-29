@@ -310,6 +310,10 @@ panelItemsBox.getChildren().addAll(controlHBox, feedbackTextArea);
           matrixGrid.add(cell10, 0, 1);
           matrixGrid.add(cell11, 1, 1);
 
+          // Create a TextField for the user to enter a file name
+          TextField fileNameField = new TextField();
+          fileNameField.setPromptText("Enter file name");
+
           // Create a Button for the user to submit their changes
           Button submitButton = new Button("Submit Changes");
           submitButton.setOnAction(l -> {
@@ -320,12 +324,22 @@ panelItemsBox.getChildren().addAll(controlHBox, feedbackTextArea);
                     Double.parseDouble(cell10.getText()),
                     Double.parseDouble(cell11.getText())
             );
+
+            // Get the file name from the TextField
+            String fileName = fileNameField.getText();
+
+            // If the file name is not empty, write the updated description to a new file
+            if (!fileName.isEmpty()) {
+              chaosGameFileHandler.writeToFile(description, "src/main/resources/textFiles/" + fileName + ".txt");
+              System.out.println("Changes saved to new file: " + fileName + ".txt");
+            }
+
             // Close the matrix editor stage
             matrixEditorStage.close();
           });
 
           // Add the GridPane and the submit button to a VBox
-          VBox vbox = new VBox(10, matrixGrid, submitButton);
+          VBox vbox = new VBox(10, matrixGrid, fileNameField,submitButton);
           vbox.setAlignment(Pos.CENTER);
 
           // Add the VBox to the Stage
