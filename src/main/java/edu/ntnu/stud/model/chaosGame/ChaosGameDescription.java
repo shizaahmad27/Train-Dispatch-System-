@@ -9,6 +9,7 @@ import edu.ntnu.stud.model.interfaces.Transform2D;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Vector;
 
 /**
  * The class ChaosGameDescription represents a description of everything needed
@@ -19,6 +20,7 @@ import java.util.List;
 public class ChaosGameDescription {
   private Vector2D minCoords;
   private Vector2D maxCoords;
+
   private final List<Transform2D> transforms;
 
   /**
@@ -116,4 +118,14 @@ public class ChaosGameDescription {
       }
     }
   }
+
+  public Vector2D getVector(){
+      for(Transform2D transform : this.transforms){
+          if(transform instanceof AffineTransform2D affine){
+              return affine.getVector();
+          }
+      }
+      return null;
+  }
 }
+

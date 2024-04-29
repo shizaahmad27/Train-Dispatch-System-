@@ -198,8 +198,20 @@ panelItemsBox.getChildren().addAll(controlHBox, feedbackTextArea);
       Button exitButton = new Button("Exit application");
       exitButton.setPrefWidth(210);
 
-      Button changeMatrix = new Button("Change matrix values");
+      Button changeMatrix = new Button("Change matrix A values");
       changeMatrix.setPrefWidth(210);
+
+    Button changeVector = new Button("Change vector B values");
+    changeMatrix.setPrefWidth(210);
+
+    Button changeConstantC = new Button("Change constant C value");
+    changeMatrix.setPrefWidth(210);
+
+    Button changeMinCoords = new Button("Change min coordinates");
+    changeMatrix.setPrefWidth(210);
+
+    Button changeMaxCoords = new Button("Change max coordinates");
+    changeMatrix.setPrefWidth(210);
 
     confirmButton.setOnAction(
         e -> {
@@ -285,7 +297,7 @@ panelItemsBox.getChildren().addAll(controlHBox, feedbackTextArea);
         }
       });
 
-        changeMatrix.setOnAction(e -> {
+      changeMatrix.setOnAction(e -> {
           // Create a new Stage for the pop-up window
           Stage matrixEditorStage = new Stage();
           matrixEditorStage.setTitle("Edit Matrix Values");
@@ -348,9 +360,190 @@ panelItemsBox.getChildren().addAll(controlHBox, feedbackTextArea);
           // Show the Stage
           matrixEditorStage.show();
         });
+
+      changeVector.setOnAction(e -> {
+            // Create a new Stage for the pop-up window
+            Stage vectorEditorStage = new Stage();
+            vectorEditorStage.setTitle("Edit Vector Values");
+
+            GridPane vectorGrid = new GridPane();
+            vectorGrid.setHgap(10);
+            vectorGrid.setVgap(10);
+            vectorGrid.setPadding(new Insets(10, 10, 10, 10));
+
+            Vector2D vector = description.getVector();
+
+            TextField cell0 = new TextField(String.valueOf(vector.getX0()));
+            TextField cell1 = new TextField(String.valueOf(vector.getX1()));
+
+            vectorGrid.add(cell0, 0, 0);
+            vectorGrid.add(cell1, 1, 0);
+
+            TextField fileNameField = new TextField();
+            fileNameField.setPromptText("Enter file name");
+
+            Button submitButton = new Button("Submit Changes");
+            submitButton.setOnAction(l -> {
+                description.updateVector(
+                        Double.parseDouble(cell0.getText()),
+                        Double.parseDouble(cell1.getText())
+                );
+
+                String fileName = fileNameField.getText();
+
+                if (!fileName.isEmpty()) {
+                    chaosGameFileHandler.writeToFile(description, "src/main/resources/textFiles/" + fileName + ".txt");
+                    System.out.println("Changes saved to new file: " + fileName + ".txt");
+                }
+
+                vectorEditorStage.close();
+              });
+
+            VBox vbox = new VBox(10, vectorGrid, fileNameField, submitButton);
+            vbox.setAlignment(Pos.CENTER);
+
+            vectorEditorStage.setScene(new Scene(vbox));
+
+            vectorEditorStage.show();
+
+
+      });
+
+      changeMaxCoords.setOnAction(e ->{
+
+        Stage maxCoordsEditorStage = new Stage();
+        maxCoordsEditorStage.setTitle("Edit Max Coordinates");
+
+        GridPane maxCoordsGrid = new GridPane();
+        maxCoordsGrid.setHgap(10);
+        maxCoordsGrid.setVgap(10);
+        maxCoordsGrid.setPadding(new Insets(10, 10, 10, 10));
+
+        Vector2D maxCoords = description.getMaxCoords();
+
+        TextField cell0 = new TextField(String.valueOf(maxCoords.getX0()));
+        TextField cell1 = new TextField(String.valueOf(maxCoords.getX1()));
+
+        maxCoordsGrid.add(cell0, 0, 0);
+        maxCoordsGrid.add(cell1, 1, 0);
+
+        TextField fileNameField = new TextField();
+        fileNameField.setPromptText("Enter file name");
+
+        Button submitButton = new Button("Submit Changes");
+        submitButton.setOnAction(l -> {
+            description.setMaxCoords(
+                new Vector2D(
+                Double.parseDouble(cell0.getText()),
+                Double.parseDouble(cell1.getText())
+                )
+            );
+
+            String fileName = fileNameField.getText();
+
+            if (!fileName.isEmpty()) {
+                chaosGameFileHandler.writeToFile(description, "src/main/resources/textFiles/" + fileName + ".txt");
+                System.out.println("Changes saved to new file: " + fileName + ".txt");
+            }
+
+            maxCoordsEditorStage.close();
+            });
+
+        VBox vbox = new VBox(10, maxCoordsGrid, fileNameField, submitButton);
+        vbox.setAlignment(Pos.CENTER);
+
+        maxCoordsEditorStage.setScene(new Scene(vbox));
+
+        maxCoordsEditorStage.show();
+
+        });
+
+      changeMinCoords.setOnAction(e ->{
+                  Stage minCoordsEditorStage = new Stage();
+                  minCoordsEditorStage.setTitle("Edit Min Coordinates");
+
+                  GridPane minCoordsGrid = new GridPane();
+                  minCoordsGrid.setHgap(10);
+                  minCoordsGrid.setVgap(10);
+                  minCoordsGrid.setPadding(new Insets(10, 10, 10, 10));
+
+                  Vector2D minCoords = description.getMinCoords();
+
+                  TextField cell0 = new TextField(String.valueOf(minCoords.getX0()));
+                  TextField cell1 = new TextField(String.valueOf(minCoords.getX1()));
+
+                  minCoordsGrid.add(cell0, 0, 0);
+                  minCoordsGrid.add(cell1, 1, 0);
+
+                  TextField fileNameField = new TextField();
+                  fileNameField.setPromptText("Enter file name");
+
+                  Button submitButton = new Button("Submit Changes");
+                  submitButton.setOnAction(l -> {
+                    description.setMinCoords(
+                            new Vector2D(
+                                    Double.parseDouble(cell0.getText()),
+                                    Double.parseDouble(cell1.getText())
+                            )
+                    );
+
+                    String fileName = fileNameField.getText();
+
+                    if (!fileName.isEmpty()) {
+                      chaosGameFileHandler.writeToFile(description, "src/main/resources/textFiles/" + fileName + ".txt");
+                      System.out.println("Changes saved to new file: " + fileName + ".txt");
+                    }
+
+                    minCoordsEditorStage.close();
+                  });
+
+                  VBox vbox = new VBox(10, minCoordsGrid, fileNameField, submitButton);
+                  vbox.setAlignment(Pos.CENTER);
+
+                  minCoordsEditorStage.setScene(new Scene(vbox));
+
+                  minCoordsEditorStage.show();
+                });
+
+      changeConstantC.setOnAction(e -> {
+        Stage constantCEditorStage = new Stage();
+        constantCEditorStage.setTitle("Edit Constant C Value");
+
+        TextField realPartField = new TextField();
+        realPartField.setPromptText("Enter the real part of the constant C");
+        TextField imaginaryPartField = new TextField();
+        imaginaryPartField.setPromptText("Enter the imaginary part of the constant C");
+
+        TextField fileNameField = new TextField();
+        fileNameField.setPromptText("Enter file name");
+
+        Button submitButton = new Button("Submit Changes");
+        submitButton.setOnAction(l -> {
+          description.updateJuliaConstant(
+              Double.parseDouble(realPartField.getText()),
+              Double.parseDouble(imaginaryPartField.getText())
+          );
+
+          String fileName = fileNameField.getText();
+          if(!fileName.isEmpty()){
+            chaosGameFileHandler.writeToFile(description, "src/main/resources/textFiles/" + fileName + ".txt");
+            System.out.println("Changes saved to new file: " + fileName + ".txt");
+          }
+          constantCEditorStage.close();
+        });
+
+        VBox vbox = new VBox(10, realPartField, imaginaryPartField, fileNameField, submitButton);
+        vbox.setAlignment(Pos.CENTER);
+
+        constantCEditorStage.setScene(new Scene(vbox));
+
+        constantCEditorStage.show();
+
+      });
+
       controlVBox1.getChildren().addAll(displayFractalsCombo, fileComboBox, confirmButton, iterationsField, confirmIterationsButton, printAsciiButton,  createEmptyFractalCombo, emptyFractalName, confirmNameButton, clearCanvasButton, exitButton);
 
-      controlVBox2.getChildren().addAll(changeMatrix);
+      controlVBox2.getChildren().addAll(changeMatrix, changeVector, changeConstantC, changeMinCoords, changeMaxCoords);
         // Add title and content to the root layout
       layout.getChildren().addAll(titleHBox, contentHBox);
 
