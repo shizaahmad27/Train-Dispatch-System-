@@ -1,20 +1,15 @@
 package edu.ntnu.stud.view;
 
 import edu.ntnu.stud.controller.DisplayController;
-import edu.ntnu.stud.controller.FractalController;
-import edu.ntnu.stud.model.chaosGame.ChaosGame;
-import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
-import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
+
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
-import edu.ntnu.stud.model.math.Matrix2x2;
-import edu.ntnu.stud.model.math.Vector2D;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
+
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
+
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
@@ -23,7 +18,7 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 import java.io.File;
-import java.io.FileNotFoundException;
+
 
 public class ChaosGameDisplay {
 
