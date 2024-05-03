@@ -123,15 +123,22 @@ public class ChaosGameDisplay {
     }
 
     private VBox createControlVBox1() {
-    VBox controlVBox1 = new VBox(40);
+    VBox controlVBox1 = new VBox(20);
     controlVBox1.setAlignment(Pos.TOP_CENTER);
     controlVBox1.setPrefSize(300, 470);
+
+    Separator divider1 = createDivider();
+    Separator divider2 = createDivider();
+
+    Text text = new Text("Create empty fractal file:");
+    text.setFill(Color.WHITE);
+    text.setFont(new Font(15));
 
     VBox generateFractalBox = createGenerateFractalBox();
     VBox createEmptyFractalBox = createEmptyFractalBox();
     VBox predifinedBox = createPredifinedBox();
 
-    controlVBox1.getChildren().addAll(predifinedBox, generateFractalBox, createEmptyFractalBox);
+    controlVBox1.getChildren().addAll(predifinedBox, generateFractalBox,divider1, text, divider2, createEmptyFractalBox);
 
     return controlVBox1;
     }
@@ -178,7 +185,7 @@ public class ChaosGameDisplay {
     folder = controller.getFiles(fileComboBox);
 
     confirmButton = new Button("Confirm text file");
-    confirmButton.setStyle("-fx-text-fill: white; -fx-background-color: rgba(20,56,22,0.9);");
+    confirmButton.setStyle("-fx-text-fill: white; -fx-background-color: rgba(20,56,22,0.9); -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 0);");
     confirmButton.setPrefWidth(120);
 
     HBox displayFractalBox = new HBox(20);
@@ -187,6 +194,7 @@ public class ChaosGameDisplay {
 
     VBox predifinedBox = new VBox(20);
     predifinedBox.setAlignment(Pos.CENTER);
+    predifinedBox.setPadding(new Insets(0, 0, 20, 0)); // Add top paddin
     predifinedBox.getChildren().addAll(displayFractalsCombo, displayFractalBox);
 
     return predifinedBox;
@@ -205,7 +213,8 @@ public class ChaosGameDisplay {
     iterationsField.setPrefWidth(110);
 
     confirmIterationsButton = new Button("Confirm Iterations");
-    confirmIterationsButton.setStyle("-fx-background-color: rgba(20,56,22,0.9); -fx-text-fill: white;");
+    confirmIterationsButton.setStyle(
+        "-fx-background-color: rgba(20,56,22,0.9); -fx-text-fill: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 0);");
     confirmIterationsButton.setPrefWidth(120);
 
     printAsciiButton = new Button("Print ASCII fractal");
@@ -217,6 +226,7 @@ public class ChaosGameDisplay {
 
     VBox generateFractalBox = new VBox(20);
     generateFractalBox.setAlignment(Pos.CENTER);
+    generateFractalBox.setPadding(new Insets(0, 0, 20, 0)); // Add top padding
     generateFractalBox.getChildren().addAll(divider4, generateText, divider1, iterationButtonBox, printAsciiButton);
 
     return generateFractalBox;
@@ -240,7 +250,7 @@ public class ChaosGameDisplay {
     emptyFractalName.setPromptText("Enter the name of the empty fractal file");
 
     confirmNameButton = new Button("Confirm new fractal file");
-    confirmNameButton.setStyle("-fx-background-color: rgba(20,56,22,0.9); -fx-text-fill: white;");
+    confirmNameButton.setStyle("-fx-background-color: rgba(20,56,22,0.9); -fx-text-fill: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 0);");
     confirmNameButton.setPrefWidth(220);
 
     VBox createEmptyFractalBox = new VBox(20);
@@ -264,7 +274,7 @@ public class ChaosGameDisplay {
     private HBox createBottomHBox() {
     clearCanvasButton = createButton("Clear canvas");
     exitButton = createButton("Exit application");
-    exitButton.setStyle("-fx-background-color: rgba(56, 20, 20, 0.9); -fx-text-fill: white;");
+    exitButton.setStyle("-fx-background-color: rgba(56, 20, 20, 0.9); -fx-text-fill: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 0);");
     exitButton.setPrefWidth(220);
 
     HBox bottomHBox = new HBox(160);
@@ -288,20 +298,16 @@ public class ChaosGameDisplay {
 
 
 private static HBox getTitleHBox() {
-  // Title HBox
   HBox titleHBox = new HBox();
   titleHBox.setAlignment(Pos.CENTER);
   titleHBox.setPrefHeight(120);
   AnchorPane.setLeftAnchor(titleHBox, 0.0);
   AnchorPane.setRightAnchor(titleHBox, 0.0);
 
-  // Text for the title
   Text titleText = new Text("CHAOS GAME");
   titleText.setFill(Color.WHITE);
-  // Initial font size
   titleText.setFont(new Font(70));
 
-  // Bind the font size to the width of the titleHBox
   titleHBox.widthProperty().addListener((observable, oldValue, newValue) -> {
     double width = newValue.doubleValue();
     // Adjust the font size based on the width of the HBox

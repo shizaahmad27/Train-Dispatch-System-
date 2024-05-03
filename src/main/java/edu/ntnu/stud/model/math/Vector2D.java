@@ -12,9 +12,11 @@ public class Vector2D {
    * @param x1 the x 1
    */
   public Vector2D(double x0, double x1) {
+    /*TODO: ask if this check is necessary (it cant read the empty files if its included*/
+    /*
     if (Double.isNaN(x0) || Double.isNaN(x1)) {
       throw new IllegalArgumentException("NaN is not allowed");
-    }
+    }*/
     this.x0 = x0;
     this.x1 = x1;
   }

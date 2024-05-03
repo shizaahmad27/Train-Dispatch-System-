@@ -3,7 +3,6 @@ import edu.ntnu.stud.model.chaosGame.ChaosGame;
 import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
-import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -17,7 +16,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import org.w3c.dom.Text;
 
 import java.io.*;
 import java.util.List;
@@ -31,8 +29,17 @@ public class DisplayController {
 
   private static final int CANVAS_SIZE = 1000;
 
+  private Stage editorStage = new Stage();
+
+  private ComboBox<String> fileComboBox;
+
+
   public void setChaosGameFileHandler(ChaosGameFileHandler chaosGameFileHandler) {
     this.chaosGameFileHandler = chaosGameFileHandler;
+  }
+
+  public void setFileComboBox(ComboBox<String> fileComboBox) {
+    this.fileComboBox = fileComboBox;
   }
   public void confirmButton(ComboBox<String> fileComboBox, File folder, TextArea feedbackTextArea, Button changeMatrix, Button changeVector, Button changeMaxCoords, Button changeMinCoords, Button changeConstantC) {
     String selectedFileName = fileComboBox.getValue();
@@ -42,6 +49,7 @@ public class DisplayController {
         this.description = readDescriptionFromFile(file);
         initializeCanvasAndGame();
         updateUI(feedbackTextArea, changeMatrix, changeVector, changeMaxCoords, changeMinCoords, changeConstantC);
+        setFileComboBox(fileComboBox); // Initialize the fileComboBox here
       } catch (FileNotFoundException ex) {
         feedbackTextArea.appendText("File not found: " + selectedFileName + "\n");
       }
@@ -60,11 +68,11 @@ public class DisplayController {
   }
 
   private void updateUI(TextArea feedbackTextArea, Button changeMatrix, Button changeVector, Button changeMaxCoords, Button changeMinCoords, Button changeConstantC) {
-        changeMatrix.setDisable(false);
-        changeVector.setDisable(false);
-        changeMaxCoords.setDisable(false);
-        changeMinCoords.setDisable(false);
-        changeConstantC.setDisable(false);
+        changeMatrix.setVisible(true);
+        changeVector.setVisible(true);
+        changeMaxCoords.setVisible(true);
+        changeMinCoords.setVisible(true);
+        changeConstantC.setVisible(true);
         feedbackTextArea.appendText("File loaded successfully.\n");
     }
 
@@ -87,7 +95,6 @@ public class DisplayController {
   }
 
   public void changeParameter(String title, List<TextField> textFields, TextArea feedbackTextArea,BiConsumer<List<TextField>, TextArea> action){
-    Stage editorStage = new Stage();
     editorStage.setTitle(title);
     editorStage.setAlwaysOnTop(true);
 
@@ -106,6 +113,8 @@ public class DisplayController {
     Button submitButton = new Button("Submit Changes");
     submitButton.setOnAction(l -> {
       action.accept(textFields, feedbackTextArea);
+      setFileComboBox(fileComboBox); // Initialize the fileComboBox
+      getFiles(fileComboBox);
       editorStage.close();
     });
 
@@ -113,11 +122,13 @@ public class DisplayController {
     vbox.setAlignment(Pos.CENTER);
 
     editorStage.setScene(new Scene(vbox));
+
     editorStage.show();
 }
 
   public void changeConstantC(TextArea feedbackTextArea) {
-    List<TextField> textFields = List.of(
+    try {
+      List<TextField> textFields = List.of(
             new TextField(String.valueOf(description.getJuliaConstant().getX0())),
             new TextField(String.valueOf(description.getJuliaConstant().getX1()))
     );
@@ -125,7 +136,7 @@ public class DisplayController {
     fileNameField.setPromptText("Enter file name");
     changeParameter(
         "Edit Constant C Value", textFields,feedbackTextArea, (fields, feedbackArea) -> {
-          try {
+
             description.updateJuliaConstant(
                 Double.parseDouble(fields.get(0).getText()),
                 Double.parseDouble(fields.get(1).getText()));
@@ -135,41 +146,44 @@ public class DisplayController {
                   description, "src/main/resources/textFiles/" + fileName + ".txt");
               feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
             }
-          } catch (Exception ex) {
-            feedbackTextArea.appendText("Julia txt does not include constant c \n");
-          }
-        });
+            });
+    } catch (Exception ex) {
+        feedbackTextArea.appendText("Affine txt does not include constant C value \n");
+        }
   }
+
   public void changeMinCoords(TextArea feedbackTextArea) {
-    List<TextField> textFields = List.of(
-            new TextField(String.valueOf(description.getMinCoords().getX0())),
-            new TextField(String.valueOf(description.getMinCoords().getX1()))
-    );
-    TextField fileNameField = new TextField();
-    fileNameField.setPromptText("Enter file name");
-    changeParameter(
-        "Edit Min Coordinates", textFields,feedbackTextArea, (fields, feedbackArea) -> {
-          try {
+    try {
+      List<TextField> textFields =
+          List.of(
+              new TextField(String.valueOf(description.getMinCoords().getX0())),
+              new TextField(String.valueOf(description.getMinCoords().getX1())));
+      TextField fileNameField = new TextField();
+      fileNameField.setPromptText("Enter file name");
+      changeParameter(
+          "Edit Min Coordinates",
+          textFields,
+          feedbackTextArea,
+          (fields, feedbackArea) -> {
             description.setMinCoords(
                 new Vector2D(
                     Double.parseDouble(fields.get(0).getText()),
-                    Double.parseDouble(fields.get(1).getText())
-                )
-            );
+                    Double.parseDouble(fields.get(1).getText())));
             String fileName = fileNameField.getText();
             if (!fileName.isEmpty()) {
               chaosGameFileHandler.writeToFile(
                   description, "src/main/resources/textFiles/" + fileName + ".txt");
               feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
             }
-          } catch (Exception ex) {
-            feedbackTextArea.appendText("Julia txt does not include min coordinates \n");
-          }
-        });
-  }
+          });
+    } catch (Exception ex) {
+      feedbackTextArea.appendText("Julia txt does not include min coordinates \n");
+    }
+    }
 
   public void changeMaxCoords(TextArea feedbackTextArea) {
-    List<TextField> textFields = List.of(
+    try {
+      List<TextField> textFields = List.of(
             new TextField(String.valueOf(description.getMaxCoords().getX0())),
             new TextField(String.valueOf(description.getMaxCoords().getX1()))
     );
@@ -177,7 +191,7 @@ public class DisplayController {
     fileNameField.setPromptText("Enter file name");
     changeParameter(
         "Edit Max Coordinates", textFields,feedbackTextArea, (fields, feedbackArea) -> {
-          try {
+
             description.setMaxCoords(
                 new Vector2D(
                     Double.parseDouble(fields.get(0).getText()),
@@ -190,14 +204,15 @@ public class DisplayController {
                   description, "src/main/resources/textFiles/" + fileName + ".txt");
               feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
             }
-          } catch (Exception ex) {
-            feedbackTextArea.appendText("Julia txt does not include max coordinates \n");
-          }
-        });
+            });
+    } catch (Exception ex) {
+        feedbackTextArea.appendText("Julia txt does not include max coordinates \n");
+    }
   }
 
   public void changeVector(TextArea feedbackTextArea) {
-    List<TextField> textFields = List.of(
+    try {
+      List<TextField> textFields = List.of(
             new TextField(String.valueOf(description.getVector().getX0())),
             new TextField(String.valueOf(description.getVector().getX1()))
     );
@@ -205,7 +220,7 @@ public class DisplayController {
     fileNameField.setPromptText("Enter file name");
     changeParameter(
         "Edit Vector Values", textFields,feedbackTextArea, (fields, feedbackArea) -> {
-          try {
+
             description.updateVector(
                 Double.parseDouble(fields.get(0).getText()),
                 Double.parseDouble(fields.get(1).getText()));
@@ -215,13 +230,15 @@ public class DisplayController {
                   description, "src/main/resources/textFiles/" + fileName + ".txt");
               feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
             }
-          } catch (Exception ex) {
+          });
+          }
+          catch (Exception ex) {
             feedbackTextArea.appendText("Julia txt does not include vector values \n");
           }
-        });
   }
   public void changeMatrix(TextArea feedbackTextArea) {
-    List<TextField> textFields = List.of(
+    try {
+      List<TextField> textFields = List.of(
             new TextField(String.valueOf(description.getMatrix().get(0).getA00())),
             new TextField(String.valueOf(description.getMatrix().get(0).getA01())),
             new TextField(String.valueOf(description.getMatrix().get(0).getA10())),
@@ -231,7 +248,6 @@ public class DisplayController {
     fileNameField.setPromptText("Enter file name");
     changeParameter(
         "Edit Matrix Values", textFields,feedbackTextArea, (fields, feedbackArea) -> {
-          try {
             description.updateMatrix(
                 Double.parseDouble(fields.get(0).getText()),
                 Double.parseDouble(fields.get(1).getText()),
@@ -244,10 +260,10 @@ public class DisplayController {
                   description, "src/main/resources/textFiles/" + fileName + ".txt");
               feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
             }
-          } catch (Exception ex) {
-            feedbackTextArea.appendText("Julia txt does not include matrix values \n");
-          }
-        });
+          } );
+        }catch (Exception ex) {
+      feedbackTextArea.appendText("Julia txt does not include matrix values \n");
+    }
   }
 
   public void confirmNameButton(
@@ -275,7 +291,7 @@ public class DisplayController {
         feedbackTextArea.appendText("File not found: " + fractalFilePath + "\n");
       }
     } else {
-      System.out.println("No fractal type selected or no file name entered.");
+      feedbackTextArea.appendText("No fractal type selected or no file name entered.");
     }
   }
 
@@ -287,7 +303,7 @@ public class DisplayController {
   }
 
   public void printAsciiButton(TextArea feedbackTextArea, ImageView imageView) {
-    if (this.canvas != null) {  // Check if the canvas has content
+    if (this.canvas != null) {
       Image fractalImage = this.canvas.generateFractalImage();
       imageView.setImage(fractalImage);
       feedbackTextArea.appendText("ASCII fractal printed.\n");
