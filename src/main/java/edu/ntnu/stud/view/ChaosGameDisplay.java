@@ -10,12 +10,10 @@ import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
 
 import javafx.geometry.Insets;
+import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -95,7 +93,11 @@ public class ChaosGameDisplay {
       controlVBox2.setAlignment(Pos.TOP_CENTER);
       controlVBox2.setPrefSize(300, 470); // Adjusted size
 
+    VBox generateFractalBox = new VBox(20);
+    generateFractalBox.setAlignment(Pos.CENTER);
 
+    VBox createEmptyFractalBox = new VBox(20);
+    createEmptyFractalBox.setAlignment(Pos.CENTER);
     // Create a TextArea
     TextArea feedbackTextArea = new TextArea();
     feedbackTextArea.setPrefSize(200, 150);
@@ -106,16 +108,22 @@ public class ChaosGameDisplay {
 // Enable text wrapping
     feedbackTextArea.setWrapText(true);
 
-    VBox panelItemsBox = new VBox(20);
+    Separator divider1 = createDivider();
+    Separator divider2 = createDivider();
+    Separator divider3 = createDivider();
+    Separator divider4 = createDivider();
+
+    VBox panelItemsBox = new VBox(35);
     panelItemsBox.setAlignment(Pos.TOP_CENTER);
     panelItemsBox.setPrefSize(600, 670);
 
     HBox controlHBox = new HBox(20);
 
     controlHBox.setPrefSize(440, 470);
+    HBox bottomHBox  = new HBox(160);
 
     controlHBox.getChildren().addAll(controlVBox1, controlVBox2);
-  panelItemsBox.getChildren().addAll(controlHBox, feedbackTextArea);
+    panelItemsBox.getChildren().addAll(controlHBox, feedbackTextArea, bottomHBox);
       // Add panes to main content HBox
       contentHBox.getChildren().addAll(imagePane, panelItemsBox);
 
@@ -133,7 +141,7 @@ public class ChaosGameDisplay {
 
         // ComboBoxes and Button
         ComboBox<String> displayFractalsCombo = new ComboBox<>();
-        displayFractalsCombo.setPrefSize(210, 25);
+        displayFractalsCombo.setPrefSize(245, 25);
         displayFractalsCombo.setPromptText("Display predefined fractals");
 
         //add items to the combo box
@@ -157,6 +165,16 @@ public class ChaosGameDisplay {
 
       TextField iterationsField = new TextField();
       iterationsField.setPromptText("Enter number of iterations");
+
+    Separator separator = new Separator();
+    separator.setOrientation(Orientation.HORIZONTAL);
+    separator.setStyle("-fx-background-color: white;");
+
+      Text generateText = new Text("Generate fractal from read file: ");
+      generateText.setFill(Color.WHITE);
+
+      Text createText = new Text("Create empty fractal file: ");
+      createText.setFill(Color.WHITE);
 
 
       ComboBox<String> fileComboBox = new ComboBox<>();
@@ -191,33 +209,34 @@ public class ChaosGameDisplay {
       createEmptyFractalCombo.getItems().addAll("Julia", "Affine");
 
       TextField emptyFractalName = new TextField();
+      emptyFractalName.setPrefWidth(100);
       emptyFractalName.setPromptText("Enter the name of the empty fractal file");
 
       Button confirmNameButton = new Button("Confirm new fractal file");
     confirmNameButton.setStyle("-fx-background-color: rgba(20,56,22,0.9); -fx-text-fill: white;");
-    confirmNameButton.setPrefWidth(210);
+    confirmNameButton.setPrefWidth(220);
 
       Button clearCanvasButton = new Button("Clear canvas");
-      clearCanvasButton.setPrefWidth(210);
+      clearCanvasButton.setPrefWidth(220);
 
       Button exitButton = new Button("Exit application");
       exitButton.setStyle("-fx-background-color: rgba(56, 20, 20, 0.9); -fx-text-fill: white;");
-      exitButton.setPrefWidth(210);
+      exitButton.setPrefWidth(220);
 
       Button changeMatrix = new Button("Change matrix A values");
-      changeMatrix.setPrefWidth(210);
+      changeMatrix.setPrefWidth(220);
 
     Button changeVector = new Button("Change vector B values");
-    changeMatrix.setPrefWidth(210);
+    changeVector.setPrefWidth(220);
 
     Button changeConstantC = new Button("Change constant C value");
-    changeMatrix.setPrefWidth(210);
+    changeConstantC.setPrefWidth(220);
 
     Button changeMinCoords = new Button("Change min coordinates");
-    changeMatrix.setPrefWidth(210);
+    changeMinCoords.setPrefWidth(220);
 
     Button changeMaxCoords = new Button("Change max coordinates");
-    changeMatrix.setPrefWidth(210);
+    changeMaxCoords.setPrefWidth(220);
 
     HBox displayFractalBox = new HBox(20);
     displayFractalBox.setAlignment(Pos.CENTER);
@@ -239,7 +258,7 @@ public class ChaosGameDisplay {
                   new ChaosGameCanvas(
                       1000, 1000, this.description.getMinCoords(), this.description.getMaxCoords());
               this.game = new ChaosGame(this.description, this.canvas);
-              feedbackTextArea.appendText("File read successfully\n");
+              feedbackTextArea.appendText("File read successfully" + file.getAbsolutePath() + "\n");
               System.out.println("File read successfully: " + file.getAbsolutePath());
             } catch (FileNotFoundException ex) {
               System.out.println("File not found: " + file.getAbsolutePath());
@@ -255,6 +274,7 @@ public class ChaosGameDisplay {
         if (!iterations.isEmpty() && this.description != null) {
           int iterationsInt = Integer.parseInt(iterations);
           game.runSteps(iterationsInt);
+          feedbackTextArea.appendText("Iterations completed successfully.\n");
           System.out.println("Iterations completed successfully.");
         } else {
           System.out.println("No iterations entered or no fractal data available.");
@@ -554,10 +574,16 @@ public class ChaosGameDisplay {
         constantCEditorStage.show();
 
       });
+    generateFractalBox.getChildren().addAll(divider4,generateText,divider1, iterationButtonBox, printAsciiButton);
+    createEmptyFractalBox.getChildren().addAll(divider3, createText, divider2, createEmptyFractalCombo, emptyFractalName, confirmNameButton);
 
-      controlVBox1.getChildren().addAll(displayFractalsCombo, displayFractalBox, iterationButtonBox, printAsciiButton,  createEmptyFractalCombo, emptyFractalName, confirmNameButton, clearCanvasButton, exitButton);
+
+    controlVBox1.getChildren().addAll(displayFractalsCombo, displayFractalBox, generateFractalBox, createEmptyFractalBox);
 
       controlVBox2.getChildren().addAll(changeMatrix, changeVector, changeConstantC, changeMinCoords, changeMaxCoords);
+
+    bottomHBox.getChildren().addAll(clearCanvasButton, exitButton);
+
         // Add title and content to the root layout
       layout.getChildren().addAll(titleHBox, contentHBox);
 
@@ -568,5 +594,12 @@ public class ChaosGameDisplay {
   public AnchorPane getLayout() {
         return layout;
     }
+  private Separator createDivider() {
+    Separator separator = new Separator();
+    separator.setOrientation(Orientation.HORIZONTAL);
+    separator.setStyle("-fx-background-color: white;");
+    return separator;
+  }
 
 }
+
