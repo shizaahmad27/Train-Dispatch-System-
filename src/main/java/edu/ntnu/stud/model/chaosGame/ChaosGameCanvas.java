@@ -125,19 +125,6 @@ public class ChaosGameCanvas {
         return canvas;
     }
 
-    /**
-     * Method to clear the canvas.
-     * Sets all pixels in the canvas to zero.
-     */
-
-    public void clearCanvas(){
-        for (int x = 0; x < width; x++){
-            for (int y = 0; y < height; y++){
-                canvas[x][y]=0;
-            }
-        }
-    }
-
 
     /**
      * Saves the canvas to a PNG file.
