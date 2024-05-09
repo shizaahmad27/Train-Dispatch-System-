@@ -86,6 +86,8 @@ public class ChaosGameCanvas {
      * @param point The point to put the pixel.
      * @param color The color of the pixel.
      */
+
+    //TODO: Kanskje gjøre om til observer
     public void putPixel(Vector2D point, int color) {
         Vector2D transformedPoint = transformCoordsToIndices.transform(point);
         int i = (int) transformedPoint.getX0();
@@ -93,7 +95,6 @@ public class ChaosGameCanvas {
 
         canvas[i][j] = 1;
     }
-
 
     /**
      * Method to transform the coordinates from game coordinates to canvas coordinates.
@@ -123,19 +124,6 @@ public class ChaosGameCanvas {
 
     public int[][] getCanvas(){
         return canvas;
-    }
-
-    /**
-     * Method to clear the canvas.
-     * Sets all pixels in the canvas to zero.
-     */
-
-    public void clearCanvas(){
-        for (int x = 0; x < width; x++){
-            for (int y = 0; y < height; y++){
-                canvas[x][y]=0;
-            }
-        }
     }
 
 

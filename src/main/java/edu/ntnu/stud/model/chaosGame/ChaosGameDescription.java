@@ -103,6 +103,14 @@ public class ChaosGameDescription {
     }
   }
 
+  public Complex getJuliaConstant() {
+    for (Transform2D transform : this.transforms) {
+      if (transform instanceof JuliaTransform julia) {
+        return julia.getComplex();
+      }
+    }
+    return null;
+  }
   public void updateMatrix(double a, double b, double c, double d) {
     for (Transform2D transform : this.transforms) {
       if (transform instanceof AffineTransform2D affine) {
@@ -110,6 +118,7 @@ public class ChaosGameDescription {
       }
     }
   }
+
 
   public void updateVector(double x, double y) {
     for (Transform2D transform : this.transforms) {

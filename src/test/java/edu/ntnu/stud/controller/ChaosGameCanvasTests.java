@@ -146,27 +146,6 @@ public class ChaosGameCanvasTests {
     }
 
 
-    @Test
-    @DisplayName("Test clearCanvas method")
-    public void testClearCanvas() {
-        // Arrange
-        int width = 10;
-        int height = 10;
-        Vector2D minCoords = new Vector2D(0, 0);
-        Vector2D maxCoords = new Vector2D(1, 1);
-        ChaosGameCanvas canvas = new ChaosGameCanvas(width, height, minCoords, maxCoords);
-
-        Vector2D point = new Vector2D(0.5, 0.5);
-        int color = 1;
-        canvas.putPixel(point, color);
-
-        // Act
-        canvas.clearCanvas();
-
-        // Assert
-        int resultColor = canvas.getPixel(point);
-        assertEquals(0, resultColor, "The color returned by getPixel should be 0 after clearCanvas is called");
-    }
 
     @Test
     @DisplayName("Test saveToFile method")
