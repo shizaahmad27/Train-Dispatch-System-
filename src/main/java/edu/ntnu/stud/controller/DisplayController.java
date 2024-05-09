@@ -31,16 +31,11 @@ public class DisplayController {
 
   private Stage editorStage = new Stage();
 
-  private ComboBox<String> fileComboBox;
-
 
   public void setChaosGameFileHandler(ChaosGameFileHandler chaosGameFileHandler) {
     this.chaosGameFileHandler = chaosGameFileHandler;
   }
 
-  public void setFileComboBox(ComboBox<String> fileComboBox) {
-    this.fileComboBox = fileComboBox;
-  }
   public void confirmButton(ComboBox<String> fileComboBox, File folder, TextArea feedbackTextArea, Button changeMatrix, Button changeVector, Button changeMaxCoords, Button changeMinCoords, Button changeConstantC) {
     String selectedFileName = fileComboBox.getValue();
     File file = new File(folder.getAbsolutePath() + "/" + selectedFileName);
@@ -49,12 +44,11 @@ public class DisplayController {
         this.description = readDescriptionFromFile(file);
         initializeCanvasAndGame();
         updateUI(feedbackTextArea, changeMatrix, changeVector, changeMaxCoords, changeMinCoords, changeConstantC);
-        setFileComboBox(fileComboBox); // Initialize the fileComboBox here
       } catch (FileNotFoundException ex) {
         feedbackTextArea.appendText("File not found: " + selectedFileName + "\n");
       }
     } else {
-      System.out.println("File does not exist: " + file.getAbsolutePath());
+      feedbackTextArea.appendText("File does not exist: " + file.getAbsolutePath());
     }
   }
 
@@ -113,8 +107,6 @@ public class DisplayController {
     Button submitButton = new Button("Submit Changes");
     submitButton.setOnAction(l -> {
       action.accept(textFields, feedbackTextArea);
-      setFileComboBox(fileComboBox); // Initialize the fileComboBox
-      getFiles(fileComboBox);
       editorStage.close();
     });
 
