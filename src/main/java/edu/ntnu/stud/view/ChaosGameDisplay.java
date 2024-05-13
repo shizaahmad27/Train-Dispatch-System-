@@ -7,7 +7,6 @@ import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
 import edu.ntnu.stud.model.interfaces.ChaosGameObserver;
-import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Vector2D;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
@@ -52,8 +51,6 @@ public class ChaosGameDisplay implements ChaosGameObserver{
   private ChaosGame chaosGame;
   private ChaosGameDescription description;
   private static final int CANVAS_SIZE = 1000;
-
-
 
   public ChaosGameDisplay(DisplayController controller) {
     this.controller = controller;
@@ -305,43 +302,42 @@ public class ChaosGameDisplay implements ChaosGameObserver{
     return button;
     }
 
+  private static HBox getTitleHBox() {
+    HBox titleHBox = new HBox();
+    titleHBox.setAlignment(Pos.CENTER);
+    titleHBox.setPrefHeight(120);
+    AnchorPane.setLeftAnchor(titleHBox, 0.0);
+    AnchorPane.setRightAnchor(titleHBox, 0.0);
 
-private static HBox getTitleHBox() {
-  HBox titleHBox = new HBox();
-  titleHBox.setAlignment(Pos.CENTER);
-  titleHBox.setPrefHeight(120);
-  AnchorPane.setLeftAnchor(titleHBox, 0.0);
-  AnchorPane.setRightAnchor(titleHBox, 0.0);
+    Text titleText = new Text("CHAOS GAME");
+    titleText.setFill(Color.WHITE);
+    titleText.setFont(new Font(70));
 
-  Text titleText = new Text("CHAOS GAME");
-  titleText.setFill(Color.WHITE);
-  titleText.setFont(new Font(70));
+    titleHBox.widthProperty().addListener((observable, oldValue, newValue) -> {
+      double width = newValue.doubleValue();
+      // Adjust the font size based on the width of the HBox
+      // The value '75' is the initial font size, and '1200' is the initial width
+      double fontSize = 70 * (width / 1200);
+      titleText.setFont(new Font(fontSize > 10 ? fontSize : 10)); // Prevent font size from becoming too small
+    });
 
-  titleHBox.widthProperty().addListener((observable, oldValue, newValue) -> {
-    double width = newValue.doubleValue();
-    // Adjust the font size based on the width of the HBox
-    // The value '75' is the initial font size, and '1200' is the initial width
-    double fontSize = 70 * (width / 1200);
-    titleText.setFont(new Font(fontSize > 10 ? fontSize : 10)); // Prevent font size from becoming too small
-  });
+    titleHBox.getChildren().add(titleText);
+    return titleHBox;
+  }
 
-  titleHBox.getChildren().add(titleText);
-  return titleHBox;
-}
-
-private void setOnActions(){
-  setFileActions();
-  setIterationActions();
-  setAsciiActions();
-  setClearExitActions();
-  setFractalActions();
-  setParameterActions();
-}
+  private void setOnActions(){
+    setFileActions();
+    setIterationActions();
+    setAsciiActions();
+    setClearExitActions();
+    setFractalActions();
+    setParameterActions();
+  }
 
   private void setFileActions(){
     confirmNameButton.setOnAction(e -> {
-           controller.confirmNameButton(fileComboBox, feedbackTextArea, createEmptyFractalCombo, emptyFractalName);
-        });
+        chaosGame.notifyObservers("CREATE_FILE");
+    });
 
     confirmButton.setOnAction(e -> {
         chaosGame.notifyObservers("READ_FILE");
@@ -349,19 +345,19 @@ private void setOnActions(){
 
   }
 
-    private void setIterationActions(){
+  private void setIterationActions(){
     confirmIterationsButton.setOnAction(e -> {
      chaosGame.notifyObservers("READ_ITERATIONS");
     });
     }
 
-    private void setAsciiActions(){
+  private void setAsciiActions(){
     printAsciiButton.setOnAction(e -> {
       chaosGame.notifyObservers("PRINT_ASCII");
     });
     }
 
-    private void setClearExitActions(){
+  private void setClearExitActions(){
     clearCanvasButton.setOnAction(e -> {
      chaosGame.notifyObservers("CLEAR_CANVAS");
     });
@@ -371,14 +367,14 @@ private void setOnActions(){
     });
     }
 
-    private void setFractalActions(){
+  private void setFractalActions(){
     displayFractalsCombo.setOnAction(e -> {
       chaosGame.notifyObservers("DISPLAY_FRACTALS");
     });
 
     }
 
-    private void setParameterActions(){
+  private void setParameterActions(){
     changeMatrix.setOnAction(e -> {
       chaosGame.notifyObservers("CHANGE_MATRIX");
     });
@@ -403,6 +399,9 @@ private void setOnActions(){
   @Override
   public void update(String action) {
     switch (action) {
+      case "CREATE_FILE":
+        controller.confirmNameButton(fileComboBox, feedbackTextArea, createEmptyFractalCombo, emptyFractalName);
+        break;
       case "READ_FILE":
         controller.confirmButton(fileComboBox, folder, feedbackTextArea, changeMatrix, changeVector, changeMaxCoords, changeMinCoords, changeConstantC);
         break;
@@ -434,13 +433,16 @@ private void setOnActions(){
       case "CHANGE_MIN_COORDS":
         controller.changeMinCoords(feedbackTextArea);
         break;
+      case "CHANGE_MAX_COORDS":
+        controller.changeMaxCoords(feedbackTextArea);
+        break;
       default:
         break;
     }
 }
 
-public AnchorPane getLayout() {
-    return layout;
-  }
+  public AnchorPane getLayout() {
+      return layout;
+    }
 }
 
