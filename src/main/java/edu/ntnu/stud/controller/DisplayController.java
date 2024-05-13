@@ -27,7 +27,8 @@ public class DisplayController {
   private ChaosGameCanvas canvas;
   private ChaosGame game;
 
-  private static final int CANVAS_SIZE = 1000;
+  public static final int HEIGHT = 1000;
+  public static final int WIDTH = 1070;
 
   private Stage editorStage = new Stage();
 
@@ -57,7 +58,7 @@ public class DisplayController {
   }
 
   private void initializeCanvasAndGame() {
-    this.canvas = new ChaosGameCanvas(CANVAS_SIZE, CANVAS_SIZE, this.description.getMinCoords(), this.description.getMaxCoords());
+    this.canvas = new ChaosGameCanvas(WIDTH, HEIGHT, this.description.getMinCoords(), this.description.getMaxCoords());
     this.game = new ChaosGame(description, canvas);
   }
 

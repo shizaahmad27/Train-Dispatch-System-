@@ -48,14 +48,16 @@ public class ChaosGameDisplay implements ChaosGameObserver{
   private ImageView imageView;
   private File folder;
   private final ChaosGame chaosGame;
-  private static final int CANVAS_SIZE = 1000;
+  public static final int HEIGHT = 1000;
+  public static final int WIDTH = 1070;
 
+  //todo: fix this controller somehow
   public ChaosGameDisplay(DisplayController controller) {
     this.controller = controller;
     ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
     this.controller.setChaosGameFileHandler(chaosGameFileHandler);
     ChaosGameDescription description = new ChaosGameDescription(new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<>());
-    this.chaosGame = new ChaosGame(description, new ChaosGameCanvas(CANVAS_SIZE, CANVAS_SIZE, new Vector2D(-1, -1), new Vector2D(1, 1) ));
+    this.chaosGame = new ChaosGame(description, new ChaosGameCanvas(WIDTH, HEIGHT, new Vector2D(-1, -1), new Vector2D(1, 1) ));
     this.chaosGame.addObserver(this);
     createDisplayLayout();
   }
@@ -237,9 +239,6 @@ public class ChaosGameDisplay implements ChaosGameObserver{
     }
 
   private VBox createEmptyFractalBox() {
-    Separator divider3 = createDivider();
-    Separator divider2 = createDivider();
-
     Text createText = new Text("Create empty fractal file: ");
     createText.setFill(Color.WHITE);
     createText.setFont(new Font(15));

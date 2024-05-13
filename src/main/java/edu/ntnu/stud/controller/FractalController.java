@@ -8,12 +8,14 @@
 
     public class FractalController {
 
+        public static final int HEIGHT = 1000;
+        public static final int WIDTH = 1070;
         public static ChaosGameCanvas chaosGameCanvas;
         public static ChaosGame chaosGame;
         public static Image drawFractal(String selectedFractal) {
             ChaosGameDescription chaosGameDescription = ChaosGameDescriptionFactory.createFractal(selectedFractal);
 
-            chaosGameCanvas = new ChaosGameCanvas(1000, 1000, chaosGameDescription.getMinCoords(), chaosGameDescription.getMaxCoords());
+            chaosGameCanvas = new ChaosGameCanvas(WIDTH, HEIGHT, chaosGameDescription.getMinCoords(), chaosGameDescription.getMaxCoords());
             chaosGame = new ChaosGame(chaosGameDescription, chaosGameCanvas);
 
             if (chaosGameCanvas == null) {
