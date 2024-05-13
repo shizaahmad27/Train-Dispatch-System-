@@ -2,8 +2,13 @@ package edu.ntnu.stud.view;
 
 import edu.ntnu.stud.controller.DisplayController;
 
+import edu.ntnu.stud.model.chaosGame.ChaosGame;
+import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
+import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
-
+import edu.ntnu.stud.model.interfaces.ChaosGameObserver;
+import edu.ntnu.stud.model.interfaces.Transform2D;
+import edu.ntnu.stud.model.math.Vector2D;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
@@ -18,18 +23,16 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.util.ArrayList;
 
-
-public class ChaosGameDisplay {
+public class ChaosGameDisplay implements ChaosGameObserver{
 
   private AnchorPane layout;
   private DisplayController controller;
   private ChaosGameFileHandler chaosGameFileHandler;
-
   private ComboBox<String> displayFractalsCombo;
   private ComboBox<String> fileComboBox;
   private ComboBox<String> createEmptyFractalCombo;
-
   private Button confirmButton;
   private Button confirmNameButton;
   private Button confirmIterationsButton;
@@ -41,18 +44,22 @@ public class ChaosGameDisplay {
   private Button changeConstantC;
   private Button changeMinCoords;
   private Button changeMaxCoords;
-
   private TextArea feedbackTextArea;
   private TextField iterationsField;
   private TextField emptyFractalName;
-
   private ImageView imageView;
   private File folder;
+  private ChaosGame chaosGame;
+  private ChaosGameDescription description;
+
 
   public ChaosGameDisplay(DisplayController controller) {
     this.controller = controller;
     this.chaosGameFileHandler = new ChaosGameFileHandler();
     this.controller.setChaosGameFileHandler(this.chaosGameFileHandler);
+    this.description = new ChaosGameDescription(new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<Transform2D>());
+    this.chaosGame = new ChaosGame(description, new ChaosGameCanvas(1000, 1000, new Vector2D(-1, -1), new Vector2D(1, 1) ));
+    this.chaosGame.addObserver(this);
     createDisplayLayout();
   }
 
@@ -72,7 +79,7 @@ public class ChaosGameDisplay {
     setOnActions();
     }
 
-    private HBox createContentHBox() {
+  private HBox createContentHBox() {
     HBox contentHBox = new HBox(10);
     contentHBox.setPadding(new Insets(40, 30, 40, 30));
 
@@ -85,7 +92,7 @@ public class ChaosGameDisplay {
     return contentHBox;
     }
 
-    private Pane createImagePane() {
+  private Pane createImagePane() {
     Pane imagePane = new Pane();
     imagePane.setStyle("-fx-background-color: grey;");
     imageView = new ImageView();
@@ -97,7 +104,7 @@ public class ChaosGameDisplay {
     return imagePane;
     }
 
-    private VBox createPanelItemsBox() {
+  private VBox createPanelItemsBox() {
     VBox panelItemsBox = new VBox(35);
     panelItemsBox.setAlignment(Pos.TOP_CENTER);
     panelItemsBox.setPrefSize(600, 670);
@@ -111,7 +118,7 @@ public class ChaosGameDisplay {
     return panelItemsBox;
     }
 
-    private HBox createControlHBox() {
+  private HBox createControlHBox() {
     HBox controlHBox = new HBox(20);
     controlHBox.setPrefSize(440, 470);
 
@@ -122,7 +129,7 @@ public class ChaosGameDisplay {
     return controlHBox;
     }
 
-    private VBox createControlVBox1() {
+  private VBox createControlVBox1() {
     VBox controlVBox1 = new VBox(20);
     controlVBox1.setAlignment(Pos.TOP_CENTER);
     controlVBox1.setPrefSize(300, 470);
@@ -143,7 +150,7 @@ public class ChaosGameDisplay {
     return controlVBox1;
     }
 
-    private VBox createControlVBox2() {
+  private VBox createControlVBox2() {
     VBox controlVBox2 = new VBox(20);
     controlVBox2.setAlignment(Pos.TOP_CENTER);
     controlVBox2.setPrefSize(300, 470);
@@ -172,7 +179,7 @@ public class ChaosGameDisplay {
     return controlVBox2;
     }
 
-    private VBox createPredifinedBox() {
+  private VBox createPredifinedBox() {
     displayFractalsCombo =new ComboBox<>();
     displayFractalsCombo.setPrefSize(245, 25);
     displayFractalsCombo.setPromptText("Display predefined fractals");
@@ -200,7 +207,7 @@ public class ChaosGameDisplay {
     return predifinedBox;
     }
 
-    private VBox createGenerateFractalBox() {
+  private VBox createGenerateFractalBox() {
     Separator divider4 = createDivider();
     Separator divider1 = createDivider();
 
@@ -232,7 +239,7 @@ public class ChaosGameDisplay {
     return generateFractalBox;
     }
 
-    private VBox createEmptyFractalBox() {
+  private VBox createEmptyFractalBox() {
     Separator divider3 = createDivider();
     Separator divider2 = createDivider();
 
@@ -260,7 +267,7 @@ public class ChaosGameDisplay {
     return createEmptyFractalBox;
     }
 
-    private TextArea createFeedbackTextArea() {
+  private TextArea createFeedbackTextArea() {
     feedbackTextArea = new TextArea();
     feedbackTextArea.setPrefSize(200, 150);
     feedbackTextArea.setEditable(false);
@@ -271,7 +278,7 @@ public class ChaosGameDisplay {
     return feedbackTextArea;
     }
 
-    private HBox createBottomHBox() {
+  private HBox createBottomHBox() {
     clearCanvasButton = createButton("Clear canvas");
     exitButton = createButton("Exit application");
     exitButton.setStyle("-fx-background-color: rgba(56, 20, 20, 0.9); -fx-text-fill: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 0);");
@@ -283,14 +290,14 @@ public class ChaosGameDisplay {
     return bottomHBox;
     }
 
-    private Separator createDivider() {
+  private Separator createDivider() {
     Separator separator = new Separator();
     separator.setOrientation(Orientation.HORIZONTAL);
     separator.setStyle("-fx-background-color: white;");
     return separator;
     }
 
-    private Button createButton(String text) {
+  private Button createButton(String text) {
     Button button = new Button(text);
     button.setPrefWidth(220);
     return button;
@@ -330,25 +337,25 @@ private void setOnActions(){
 }
 
   private void setFileActions(){
-  confirmButton.setOnAction(
-      e -> {
-        controller.confirmButton(fileComboBox, folder, feedbackTextArea, changeMatrix, changeVector, changeMaxCoords, changeMinCoords, changeConstantC);
-      });
+    confirmNameButton.setOnAction(e -> {
+           controller.confirmNameButton(fileComboBox, feedbackTextArea, createEmptyFractalCombo, emptyFractalName);
+        });
 
-  confirmNameButton.setOnAction(e -> {
-    controller.confirmNameButton(fileComboBox, feedbackTextArea, createEmptyFractalCombo, emptyFractalName);
-  });
+    confirmButton.setOnAction(e -> {
+        chaosGame.notifyObservers("READ_FILE");
+            });
+
   }
 
     private void setIterationActions(){
     confirmIterationsButton.setOnAction(e -> {
-      controller.confirmIterationsButton(feedbackTextArea, iterationsField);
+     chaosGame.notifyObservers("READ_ITERATIONS");
     });
     }
 
     private void setAsciiActions(){
     printAsciiButton.setOnAction(e -> {
-      controller.printAsciiButton(feedbackTextArea, imageView);
+      chaosGame.notifyObservers("PRINT_ASCII");
     });
     }
 
@@ -393,10 +400,27 @@ private void setOnActions(){
     });
     }
 
+  @Override
+  public void update(String action) {
+    switch (action) {
 
-  public AnchorPane getLayout() {
-        return layout;
+      case "READ_FILE":
+        controller.confirmButton(fileComboBox, folder, feedbackTextArea, changeMatrix, changeVector, changeMaxCoords, changeMinCoords, changeConstantC);
+        break;
+      case "READ_ITERATIONS":
+        controller.confirmIterationsButton(feedbackTextArea, iterationsField);
+        break;
+      case "PRINT_ASCII":
+        controller.printAsciiButton(feedbackTextArea, imageView);
+        break;
+
+        default:
+            break;
     }
+}
 
+public AnchorPane getLayout() {
+    return layout;
+  }
 }
 

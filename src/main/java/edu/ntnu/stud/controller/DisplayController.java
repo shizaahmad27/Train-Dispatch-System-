@@ -57,18 +57,18 @@ public class DisplayController {
   }
 
   private void initializeCanvasAndGame() {
-        this.canvas = new ChaosGameCanvas(CANVAS_SIZE, CANVAS_SIZE, this.description.getMinCoords(), this.description.getMaxCoords());
-        this.game = new ChaosGame(description, canvas);
+    this.canvas = new ChaosGameCanvas(CANVAS_SIZE, CANVAS_SIZE, this.description.getMinCoords(), this.description.getMaxCoords());
+    this.game = new ChaosGame(description, canvas);
   }
 
   private void updateUI(TextArea feedbackTextArea, Button changeMatrix, Button changeVector, Button changeMaxCoords, Button changeMinCoords, Button changeConstantC) {
-        changeMatrix.setVisible(true);
-        changeVector.setVisible(true);
-        changeMaxCoords.setVisible(true);
-        changeMinCoords.setVisible(true);
-        changeConstantC.setVisible(true);
-        feedbackTextArea.appendText("File loaded successfully.\n");
-    }
+    changeMatrix.setVisible(true);
+    changeVector.setVisible(true);
+    changeMaxCoords.setVisible(true);
+    changeMinCoords.setVisible(true);
+    changeConstantC.setVisible(true);
+    feedbackTextArea.appendText("File loaded successfully.\n");
+  }
 
   public static File getFiles(ComboBox<String> fileComboBox) {
     // TODO: ASK ABOUT THIS, IS THIS TOO SPECIFIC?
@@ -98,7 +98,7 @@ public class DisplayController {
     grid.setPadding(new Insets(10, 10, 10, 10));
 
     for (int i = 0; i < textFields.size(); i++) {
-        grid.add(textFields.get(i), i %2, i/2);
+      grid.add(textFields.get(i), i %2, i/2);
     }
 
     TextField fileNameField = new TextField();
@@ -116,153 +116,153 @@ public class DisplayController {
     editorStage.setScene(new Scene(vbox));
 
     editorStage.show();
-}
+  }
 
   public void changeConstantC(TextArea feedbackTextArea) {
     try {
       List<TextField> textFields = List.of(
-            new TextField(String.valueOf(description.getJuliaConstant().getX0())),
-            new TextField(String.valueOf(description.getJuliaConstant().getX1()))
-    );
-    TextField fileNameField = new TextField();
-    fileNameField.setPromptText("Enter file name");
-    changeParameter(
-        "Edit Constant C Value", textFields,feedbackTextArea, (fields, feedbackArea) -> {
+              new TextField(String.valueOf(description.getJuliaConstant().getX0())),
+              new TextField(String.valueOf(description.getJuliaConstant().getX1()))
+      );
+      TextField fileNameField = new TextField();
+      fileNameField.setPromptText("Enter file name");
+      changeParameter(
+              "Edit Constant C Value", textFields,feedbackTextArea, (fields, feedbackArea) -> {
 
-            description.updateJuliaConstant(
-                Double.parseDouble(fields.get(0).getText()),
-                Double.parseDouble(fields.get(1).getText()));
-            String fileName = fileNameField.getText();
-            if (!fileName.isEmpty()) {
-              chaosGameFileHandler.writeToFile(
-                  description, "src/main/resources/textFiles/" + fileName + ".txt");
-              feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
-            }
-            });
+                description.updateJuliaConstant(
+                        Double.parseDouble(fields.get(0).getText()),
+                        Double.parseDouble(fields.get(1).getText()));
+                String fileName = fileNameField.getText();
+                if (!fileName.isEmpty()) {
+                  chaosGameFileHandler.writeToFile(
+                          description, "src/main/resources/textFiles/" + fileName + ".txt");
+                  feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
+                }
+              });
     } catch (Exception ex) {
-        feedbackTextArea.appendText("Affine txt does not include constant C value \n");
-        }
+      feedbackTextArea.appendText("Affine txt does not include constant C value \n");
+    }
   }
 
   public void changeMinCoords(TextArea feedbackTextArea) {
     try {
       List<TextField> textFields =
-          List.of(
-              new TextField(String.valueOf(description.getMinCoords().getX0())),
-              new TextField(String.valueOf(description.getMinCoords().getX1())));
+              List.of(
+                      new TextField(String.valueOf(description.getMinCoords().getX0())),
+                      new TextField(String.valueOf(description.getMinCoords().getX1())));
       TextField fileNameField = new TextField();
       fileNameField.setPromptText("Enter file name");
       changeParameter(
-          "Edit Min Coordinates",
-          textFields,
-          feedbackTextArea,
-          (fields, feedbackArea) -> {
-            description.setMinCoords(
-                new Vector2D(
-                    Double.parseDouble(fields.get(0).getText()),
-                    Double.parseDouble(fields.get(1).getText())));
-            String fileName = fileNameField.getText();
-            if (!fileName.isEmpty()) {
-              chaosGameFileHandler.writeToFile(
-                  description, "src/main/resources/textFiles/" + fileName + ".txt");
-              feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
-            }
-          });
+              "Edit Min Coordinates",
+              textFields,
+              feedbackTextArea,
+              (fields, feedbackArea) -> {
+                description.setMinCoords(
+                        new Vector2D(
+                                Double.parseDouble(fields.get(0).getText()),
+                                Double.parseDouble(fields.get(1).getText())));
+                String fileName = fileNameField.getText();
+                if (!fileName.isEmpty()) {
+                  chaosGameFileHandler.writeToFile(
+                          description, "src/main/resources/textFiles/" + fileName + ".txt");
+                  feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
+                }
+              });
     } catch (Exception ex) {
       feedbackTextArea.appendText("Julia txt does not include min coordinates \n");
     }
-    }
+  }
 
   public void changeMaxCoords(TextArea feedbackTextArea) {
     try {
       List<TextField> textFields = List.of(
-            new TextField(String.valueOf(description.getMaxCoords().getX0())),
-            new TextField(String.valueOf(description.getMaxCoords().getX1()))
-    );
-    TextField fileNameField = new TextField();
-    fileNameField.setPromptText("Enter file name");
-    changeParameter(
-        "Edit Max Coordinates", textFields,feedbackTextArea, (fields, feedbackArea) -> {
+              new TextField(String.valueOf(description.getMaxCoords().getX0())),
+              new TextField(String.valueOf(description.getMaxCoords().getX1()))
+      );
+      TextField fileNameField = new TextField();
+      fileNameField.setPromptText("Enter file name");
+      changeParameter(
+              "Edit Max Coordinates", textFields,feedbackTextArea, (fields, feedbackArea) -> {
 
-            description.setMaxCoords(
-                new Vector2D(
-                    Double.parseDouble(fields.get(0).getText()),
-                    Double.parseDouble(fields.get(1).getText())
-                )
-            );
-            String fileName = fileNameField.getText();
-            if (!fileName.isEmpty()) {
-              chaosGameFileHandler.writeToFile(
-                  description, "src/main/resources/textFiles/" + fileName + ".txt");
-              feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
-            }
-            });
+                description.setMaxCoords(
+                        new Vector2D(
+                                Double.parseDouble(fields.get(0).getText()),
+                                Double.parseDouble(fields.get(1).getText())
+                        )
+                );
+                String fileName = fileNameField.getText();
+                if (!fileName.isEmpty()) {
+                  chaosGameFileHandler.writeToFile(
+                          description, "src/main/resources/textFiles/" + fileName + ".txt");
+                  feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
+                }
+              });
     } catch (Exception ex) {
-        feedbackTextArea.appendText("Julia txt does not include max coordinates \n");
+      feedbackTextArea.appendText("Julia txt does not include max coordinates \n");
     }
   }
 
   public void changeVector(TextArea feedbackTextArea) {
     try {
       List<TextField> textFields = List.of(
-            new TextField(String.valueOf(description.getVector().getX0())),
-            new TextField(String.valueOf(description.getVector().getX1()))
-    );
-    TextField fileNameField = new TextField();
-    fileNameField.setPromptText("Enter file name");
-    changeParameter(
-        "Edit Vector Values", textFields,feedbackTextArea, (fields, feedbackArea) -> {
+              new TextField(String.valueOf(description.getVector().getX0())),
+              new TextField(String.valueOf(description.getVector().getX1()))
+      );
+      TextField fileNameField = new TextField();
+      fileNameField.setPromptText("Enter file name");
+      changeParameter(
+              "Edit Vector Values", textFields,feedbackTextArea, (fields, feedbackArea) -> {
 
-            description.updateVector(
-                Double.parseDouble(fields.get(0).getText()),
-                Double.parseDouble(fields.get(1).getText()));
-            String fileName = fileNameField.getText();
-            if (!fileName.isEmpty()) {
-              chaosGameFileHandler.writeToFile(
-                  description, "src/main/resources/textFiles/" + fileName + ".txt");
-              feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
-            }
-          });
-          }
-          catch (Exception ex) {
-            feedbackTextArea.appendText("Julia txt does not include vector values \n");
-          }
+                description.updateVector(
+                        Double.parseDouble(fields.get(0).getText()),
+                        Double.parseDouble(fields.get(1).getText()));
+                String fileName = fileNameField.getText();
+                if (!fileName.isEmpty()) {
+                  chaosGameFileHandler.writeToFile(
+                          description, "src/main/resources/textFiles/" + fileName + ".txt");
+                  feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
+                }
+              });
+    }
+    catch (Exception ex) {
+      feedbackTextArea.appendText("Julia txt does not include vector values \n");
+    }
   }
   public void changeMatrix(TextArea feedbackTextArea) {
     try {
       List<TextField> textFields = List.of(
-            new TextField(String.valueOf(description.getMatrix().get(0).getA00())),
-            new TextField(String.valueOf(description.getMatrix().get(0).getA01())),
-            new TextField(String.valueOf(description.getMatrix().get(0).getA10())),
-            new TextField(String.valueOf(description.getMatrix().get(0).getA11())
-            ));
-    TextField fileNameField = new TextField();
-    fileNameField.setPromptText("Enter file name");
-    changeParameter(
-        "Edit Matrix Values", textFields,feedbackTextArea, (fields, feedbackArea) -> {
-            description.updateMatrix(
-                Double.parseDouble(fields.get(0).getText()),
-                Double.parseDouble(fields.get(1).getText()),
-                Double.parseDouble(fields.get(2).getText()),
-                Double.parseDouble(fields.get(3).getText()));
+              new TextField(String.valueOf(description.getMatrix().get(0).getA00())),
+              new TextField(String.valueOf(description.getMatrix().get(0).getA01())),
+              new TextField(String.valueOf(description.getMatrix().get(0).getA10())),
+              new TextField(String.valueOf(description.getMatrix().get(0).getA11())
+              ));
+      TextField fileNameField = new TextField();
+      fileNameField.setPromptText("Enter file name");
+      changeParameter(
+              "Edit Matrix Values", textFields,feedbackTextArea, (fields, feedbackArea) -> {
+                description.updateMatrix(
+                        Double.parseDouble(fields.get(0).getText()),
+                        Double.parseDouble(fields.get(1).getText()),
+                        Double.parseDouble(fields.get(2).getText()),
+                        Double.parseDouble(fields.get(3).getText()));
 
-            String fileName = fileNameField.getText();
-            if (!fileName.isEmpty()) {
-              chaosGameFileHandler.writeToFile(
-                  description, "src/main/resources/textFiles/" + fileName + ".txt");
-              feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
-            }
-          } );
-        }catch (Exception ex) {
+                String fileName = fileNameField.getText();
+                if (!fileName.isEmpty()) {
+                  chaosGameFileHandler.writeToFile(
+                          description, "src/main/resources/textFiles/" + fileName + ".txt");
+                  feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
+                }
+              } );
+    }catch (Exception ex) {
       feedbackTextArea.appendText("Julia txt does not include matrix values \n");
     }
   }
 
   public void confirmNameButton(
-      ComboBox<String> fileComboBox,
-      TextArea feedbackTextArea,
-      ComboBox<String> createEmptyFractalCombo,
-      TextField emptyFractalName) {
+          ComboBox<String> fileComboBox,
+          TextArea feedbackTextArea,
+          ComboBox<String> createEmptyFractalCombo,
+          TextField emptyFractalName) {
     String selectedFractalType = createEmptyFractalCombo.getValue();
     String newFileName = emptyFractalName.getText();
     if (selectedFractalType != null && newFileName != null && !newFileName.isEmpty()) {
@@ -310,7 +310,6 @@ public class DisplayController {
       int iterationsInt = Integer.parseInt(iterations);
       game.runSteps(iterationsInt);
       feedbackTextArea.appendText("Iterations completed successfully.\n");
-      System.out.println("Iterations completed successfully.");
     } else {
       feedbackTextArea.appendText("No iterations entered or no fractal data available.\n");
     }

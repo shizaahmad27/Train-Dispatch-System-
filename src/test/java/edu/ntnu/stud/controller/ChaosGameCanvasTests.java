@@ -5,6 +5,8 @@ import edu.ntnu.stud.model.math.Vector2D;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import javafx.scene.paint.Color; // Make sure to import this at the top of your file
+
 import java.io.File;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -41,7 +43,7 @@ public class ChaosGameCanvasTests {
         ChaosGameCanvas canvas = new ChaosGameCanvas(width, height, minCoords, maxCoords);
 
         Vector2D point = new Vector2D(0.5, 0.5);
-        int color = 1;
+    Color color = Color.BLACK;
         canvas.putPixel(point, color);
 
         // Act
@@ -78,7 +80,7 @@ public class ChaosGameCanvasTests {
         ChaosGameCanvas canvas = new ChaosGameCanvas(width, height, minCoords, maxCoords);
 
         Vector2D point = new Vector2D(0.5, 0.5);
-        int color = 1;
+      Color color = Color.BLACK;
         canvas.putPixel(point, color);
 
         // Act
@@ -99,7 +101,7 @@ public class ChaosGameCanvasTests {
         ChaosGameCanvas canvas = new ChaosGameCanvas(width, height, minCoords, maxCoords);
 
         Vector2D pointOutsideBounds = new Vector2D(2, 2);
-        int color = 1;
+        Color color = Color.BLACK;
 
         // Act and Assert
         assertThrows(IllegalArgumentException.class, () -> canvas.putPixel(pointOutsideBounds, color), "Point is outside canvas bounds");
@@ -158,7 +160,7 @@ public class ChaosGameCanvasTests {
         ChaosGameCanvas canvas = new ChaosGameCanvas(width, height, minCoords, maxCoords);
 
         Vector2D point = new Vector2D(0.5, 0.5);
-        int color = 1;
+        Color color = Color.BLACK;
         canvas.putPixel(point, color);
 
         String filename = "test.png";
