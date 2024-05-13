@@ -133,35 +133,6 @@ public class ChaosGameCanvas {
         return canvas;
     }
 
-
-    /**
-     * Saves the canvas to a PNG file.
-     * @param filename The name of the file to save.
-     */
-    public void saveToFile(String filename) {
-        // Create a BufferedImage of type INT_RGB with the same width and height as the canvas
-        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
-
-        // Iterate over the canvas array to set the pixels of the image
-        for (int i = 0; i < width; i++) {
-            for (int j = 0; j < height; j++) {
-                // Assuming canvas[i][j] holds a color value, adjust this based on your color storage
-                // Here, we use a simple condition to set white for pixels with color value 1, and black otherwise
-                int colorValue = canvas[i][j] == 1 ? 0xFFFFFF : 0x000000;
-                image.setRGB(i, j, colorValue);
-            }
-        }
-
-        // Write the image to file
-        File file = new File(filename);
-        try {
-            ImageIO.write(image, "PNG", file);
-        } catch (IOException e) {
-            System.err.println("Error saving the file: " + e.getMessage());
-        }
-    }
-
-
     public Image generateFractalImage() {
         WritableImage fractalImage = new WritableImage(width, height);
         PixelWriter pixelWriter = fractalImage.getPixelWriter();

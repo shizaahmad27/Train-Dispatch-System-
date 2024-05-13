@@ -149,33 +149,5 @@ public class ChaosGameCanvasTests {
 
 
 
-    @Test
-    @DisplayName("Test saveToFile method")
-    public void testSaveToFile() {
-        // Arrange
-        int width = 10;
-        int height = 10;
-        Vector2D minCoords = new Vector2D(0, 0);
-        Vector2D maxCoords = new Vector2D(1, 1);
-        ChaosGameCanvas canvas = new ChaosGameCanvas(width, height, minCoords, maxCoords);
-
-        Vector2D point = new Vector2D(0.5, 0.5);
-        Color color = Color.BLACK;
-        canvas.putPixel(point, color);
-
-        String filename = "test.png";
-
-        // Act
-        canvas.saveToFile(filename);
-
-        // Assert
-        File file = new File(filename);
-        assertTrue(file.exists(), "File should be created");
-
-        // Clean up
-        file.delete();
-    }
-
-
 
 }
