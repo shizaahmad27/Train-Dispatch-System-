@@ -374,37 +374,35 @@ private void setOnActions(){
     private void setFractalActions(){
     displayFractalsCombo.setOnAction(e -> {
       chaosGame.notifyObservers("DISPLAY_FRACTALS");
-      controller.displayFractalsCombo(feedbackTextArea, imageView, displayFractalsCombo);
     });
 
     }
 
     private void setParameterActions(){
     changeMatrix.setOnAction(e -> {
-      controller.changeMatrix(feedbackTextArea);
+      chaosGame.notifyObservers("CHANGE_MATRIX");
     });
 
     changeVector.setOnAction(e -> {
-      controller.changeVector(feedbackTextArea);
+       chaosGame.notifyObservers("CHANGE_VECTOR");
     });
 
     changeConstantC.setOnAction(e -> {
-      controller.changeConstantC(feedbackTextArea);
+      chaosGame.notifyObservers("CHANGE_CONSTANT_C");
     });
 
     changeMinCoords.setOnAction(e -> {
-      controller.changeMinCoords(feedbackTextArea);
+      chaosGame.notifyObservers("CHANGE_MIN_COORDS");
     });
 
     changeMaxCoords.setOnAction(e -> {
-      controller.changeMaxCoords(feedbackTextArea);
+      chaosGame.notifyObservers("CHANGE_MAX_COORDS");
     });
     }
 
   @Override
   public void update(String action) {
     switch (action) {
-
       case "READ_FILE":
         controller.confirmButton(fileComboBox, folder, feedbackTextArea, changeMatrix, changeVector, changeMaxCoords, changeMinCoords, changeConstantC);
         break;
@@ -420,8 +418,24 @@ private void setOnActions(){
       case "EXIT":
         Stage stage = (Stage) layout.getScene().getWindow();
         stage.close();
-        default:
-            break;
+        break;
+      case "DISPLAY_FRACTALS":
+        controller.displayFractalsCombo(feedbackTextArea, imageView, displayFractalsCombo);
+        break;
+      case "CHANGE_MATRIX":
+        controller.changeMatrix(feedbackTextArea);
+        break;
+      case "CHANGE_VECTOR":
+        controller.changeVector(feedbackTextArea);
+        break;
+      case "CHANGE_CONSTANT_C":
+        controller.changeConstantC(feedbackTextArea);
+        break;
+      case "CHANGE_MIN_COORDS":
+        controller.changeMinCoords(feedbackTextArea);
+        break;
+      default:
+        break;
     }
 }
 
