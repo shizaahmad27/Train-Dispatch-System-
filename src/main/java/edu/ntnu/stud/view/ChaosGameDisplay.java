@@ -27,8 +27,7 @@ import java.util.ArrayList;
 public class ChaosGameDisplay implements ChaosGameObserver{
 
   private AnchorPane layout;
-  private DisplayController controller;
-  private ChaosGameFileHandler chaosGameFileHandler;
+  private final DisplayController controller;
   private ComboBox<String> displayFractalsCombo;
   private ComboBox<String> fileComboBox;
   private ComboBox<String> createEmptyFractalCombo;
@@ -48,15 +47,14 @@ public class ChaosGameDisplay implements ChaosGameObserver{
   private TextField emptyFractalName;
   private ImageView imageView;
   private File folder;
-  private ChaosGame chaosGame;
-  private ChaosGameDescription description;
+  private final ChaosGame chaosGame;
   private static final int CANVAS_SIZE = 1000;
 
   public ChaosGameDisplay(DisplayController controller) {
     this.controller = controller;
-    this.chaosGameFileHandler = new ChaosGameFileHandler();
-    this.controller.setChaosGameFileHandler(this.chaosGameFileHandler);
-    this.description = new ChaosGameDescription(new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<>());
+    ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
+    this.controller.setChaosGameFileHandler(chaosGameFileHandler);
+    ChaosGameDescription description = new ChaosGameDescription(new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<>());
     this.chaosGame = new ChaosGame(description, new ChaosGameCanvas(CANVAS_SIZE, CANVAS_SIZE, new Vector2D(-1, -1), new Vector2D(1, 1) ));
     this.chaosGame.addObserver(this);
     createDisplayLayout();

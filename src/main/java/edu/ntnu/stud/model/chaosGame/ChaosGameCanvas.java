@@ -161,24 +161,6 @@ public class ChaosGameCanvas {
         }
     }
 
-    public Image printAsciiFractal() {
-        // The grid where the fractal is drawn
-        int[][] grid = getCanvas();
-
-        if (grid == null) {
-            System.out.println("The fractal grid has not been initialized.");
-            return null;
-        }
-
-        // ASCII art assumes 0 is empty space and any non-zero value is a filled pixel.
-        for (int[] ints : grid) { // Loop through rows
-            for (int anInt : ints) { // Loop through columns
-                System.out.print(anInt == 0 ? " " : "*"); // Print a space for 0, and an asterisk for any non-zero value
-            }
-            System.out.println(); // Newline after each row
-        }
-        return null;
-    }
 
     public Image generateFractalImage() {
         WritableImage fractalImage = new WritableImage(width, height);
