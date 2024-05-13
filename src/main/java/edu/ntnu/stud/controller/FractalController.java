@@ -3,7 +3,7 @@
     import edu.ntnu.stud.model.chaosGame.ChaosGame;
     import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
     import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
-    import edu.ntnu.stud.view.ChaosGameDescriptionFactory;
+    import edu.ntnu.stud.model.chaosGame.ChaosGameDescriptionFactory;
     import javafx.scene.image.Image;
 
     public class FractalController {

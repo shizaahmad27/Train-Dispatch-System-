@@ -1,6 +1,5 @@
-package edu.ntnu.stud.view;
+package edu.ntnu.stud.model.chaosGame;
 
-import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;
@@ -14,7 +13,6 @@ import java.util.List;
 /**
  * A factory for creating ChaosGameDescription objects.
  * The class can create a few predefined fractals.
- *
  * author: Shiza Ahmad
  */
 
