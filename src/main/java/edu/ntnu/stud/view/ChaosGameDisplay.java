@@ -59,7 +59,7 @@ public class ChaosGameDisplay implements ChaosGameObserver{
     this.controller = controller;
     this.chaosGameFileHandler = new ChaosGameFileHandler();
     this.controller.setChaosGameFileHandler(this.chaosGameFileHandler);
-    this.description = new ChaosGameDescription(new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<Transform2D>());
+    this.description = new ChaosGameDescription(new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<>());
     this.chaosGame = new ChaosGame(description, new ChaosGameCanvas(CANVAS_SIZE, CANVAS_SIZE, new Vector2D(-1, -1), new Vector2D(1, 1) ));
     this.chaosGame.addObserver(this);
     createDisplayLayout();
@@ -363,18 +363,17 @@ private void setOnActions(){
 
     private void setClearExitActions(){
     clearCanvasButton.setOnAction(e -> {
-      imageView.setImage(null);
-      feedbackTextArea.appendText("Canvas cleared. \n");
+     chaosGame.notifyObservers("CLEAR_CANVAS");
     });
 
     exitButton.setOnAction(e -> {
-      Stage stage = (Stage) layout.getScene().getWindow();
-      stage.close();
+      chaosGame.notifyObservers("EXIT");
     });
     }
 
     private void setFractalActions(){
     displayFractalsCombo.setOnAction(e -> {
+      chaosGame.notifyObservers("DISPLAY_FRACTALS");
       controller.displayFractalsCombo(feedbackTextArea, imageView, displayFractalsCombo);
     });
 
@@ -415,7 +414,12 @@ private void setOnActions(){
       case "PRINT_ASCII":
         controller.printAsciiButton(feedbackTextArea, imageView);
         break;
-
+      case "CLEAR_CANVAS":
+        imageView.setImage(null);
+        feedbackTextArea.appendText("Canvas cleared. \n");
+      case "EXIT":
+        Stage stage = (Stage) layout.getScene().getWindow();
+        stage.close();
         default:
             break;
     }

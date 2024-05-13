@@ -287,7 +287,7 @@ public class DisplayController {
     }
   }
 
-  public static void displayFractalsCombo(TextArea feedbackTextArea, ImageView imageView, ComboBox<String> displayFractalsCombo) {
+  public void displayFractalsCombo(TextArea feedbackTextArea, ImageView imageView, ComboBox<String> displayFractalsCombo) {
     String selectedFractal = displayFractalsCombo.getValue();
     Image fractalImage = FractalController.drawFractal(selectedFractal);
     imageView.setImage(fractalImage);
