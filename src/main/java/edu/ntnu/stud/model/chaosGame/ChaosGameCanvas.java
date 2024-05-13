@@ -1,5 +1,6 @@
 package edu.ntnu.stud.model.chaosGame;
 
+import edu.ntnu.stud.model.interfaces.ChaosGameObserver;
 import javafx.scene.paint.Color;
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
@@ -12,6 +13,8 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * The class ChaosGameCanvas represents a canvas for the chaos game.
@@ -29,6 +32,9 @@ public class ChaosGameCanvas {
     private final Vector2D maxCoords;
 
     private final AffineTransform2D transformCoordsToIndices;
+
+    private final List<ChaosGameObserver> observers;
+
 
     /**
      * Constructor for the ChaosGameCanvas class.
@@ -57,6 +63,8 @@ public class ChaosGameCanvas {
         this.maxCoords = maxCoords;
         this.canvas = new int[width][height];
         this.transformCoordsToIndices = transformCoordsToIndices();
+        this.observers = new ArrayList<>();
+
         }
 
 
@@ -67,7 +75,6 @@ public class ChaosGameCanvas {
      * @return int The color of the pixel.
      */
     public int getPixel(Vector2D point) {
-        //Vector2D transformedPoint = transformCoordsToIndices(point);
         Vector2D transformedPoint = transformCoordsToIndices.transform(point);
         int i = (int) transformedPoint.getX0();
         int j = (int) transformedPoint.getX1();
@@ -87,14 +94,14 @@ public class ChaosGameCanvas {
      * @param color The color of the pixel.
      */
 
-    //TODO: Kanskje gjøre om til observer
-    public void putPixel(Vector2D point, int color) {
+    public void putPixel(Vector2D point, Color color) {
         Vector2D transformedPoint = transformCoordsToIndices.transform(point);
         int i = (int) transformedPoint.getX0();
         int j = (int) transformedPoint.getX1();
 
         canvas[i][j] = 1;
     }
+
 
     /**
      * Method to transform the coordinates from game coordinates to canvas coordinates.
@@ -126,62 +133,13 @@ public class ChaosGameCanvas {
         return canvas;
     }
 
-
-    /**
-     * Saves the canvas to a PNG file.
-     * @param filename The name of the file to save.
-     */
-    public void saveToFile(String filename) {
-        // Create a BufferedImage of type INT_RGB with the same width and height as the canvas
-        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
-
-        // Iterate over the canvas array to set the pixels of the image
-        for (int i = 0; i < width; i++) {
-            for (int j = 0; j < height; j++) {
-                // Assuming canvas[i][j] holds a color value, adjust this based on your color storage
-                // Here, we use a simple condition to set white for pixels with color value 1, and black otherwise
-                int colorValue = canvas[i][j] == 1 ? 0xFFFFFF : 0x000000;
-                image.setRGB(i, j, colorValue);
-            }
-        }
-
-        // Write the image to file
-        File file = new File(filename);
-        try {
-            ImageIO.write(image, "PNG", file);
-        } catch (IOException e) {
-            System.err.println("Error saving the file: " + e.getMessage());
-        }
-    }
-
-    public Image printAsciiFractal() {
-        // The grid where the fractal is drawn
-        int[][] grid = getCanvas();
-
-        if (grid == null) {
-            System.out.println("The fractal grid has not been initialized.");
-            return null;
-        }
-
-        // ASCII art assumes 0 is empty space and any non-zero value is a filled pixel.
-        for (int[] ints : grid) { // Loop through rows
-            for (int anInt : ints) { // Loop through columns
-                System.out.print(anInt == 0 ? " " : "*"); // Print a space for 0, and an asterisk for any non-zero value
-            }
-            System.out.println(); // Newline after each row
-        }
-        return null;
-    }
-
-
     public Image generateFractalImage() {
         WritableImage fractalImage = new WritableImage(width, height);
         PixelWriter pixelWriter = fractalImage.getPixelWriter();
 
-        // Iterate over each pixel in the image
+
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                // Determine the color of the pixel based on the fractal
                 Color color = canvas[x][y] == 1 ? Color.BLACK : Color.GREY;
 
                 pixelWriter.setColor(x, y, color);

@@ -1,5 +1,6 @@
 package edu.ntnu.stud.model.chaosGame;
 
+import javafx.scene.paint.Color;
 import edu.ntnu.stud.model.interfaces.ChaosGameObserver;
 import edu.ntnu.stud.model.math.Vector2D;
 
@@ -19,7 +20,6 @@ public class ChaosGame {
     private final ChaosGameCanvas canvas;
     private Vector2D currentPosition;
     private final Random random;
-
     private List<ChaosGameObserver> observers = new ArrayList<>();
 
 
@@ -51,46 +51,18 @@ public class ChaosGame {
             for (int i = 0; i < steps; i++) {
                 int randomIndex = random.nextInt(description.getTransforms().size());
                 Vector2D newPoint = description.getTransforms().get(randomIndex).transform(currentPosition);
-                canvas.putPixel(newPoint, 1);
+                canvas.putPixel(newPoint, Color.BLACK);
                 currentPosition = newPoint;
             }
     }
 
-    /**
-     * Returns the ChaosGameDescription associated with this ChaosGame instance.
-     *
-     * @return The current game's description.
-     */
-    public ChaosGameDescription getDescription() {
-        return this.description;
-    }
-
-    /**
-     * Returns the ChaosGameCanvas associated with this ChaosGame instance.
-     *
-     * @return The current game's canvas.
-     */
     public void addObserver(ChaosGameObserver observer) {
         observers.add(observer);
     }
 
-    /**
-     * Removes an observer from the list of observers.
-     * @param observer The observer to remove.
-     */
-
-    public void removeObserver(ChaosGameObserver observer) {
-        observers.remove(observer);
-    }
-
-    /**
-     * Notifies all observers that the state of the game has changed.
-     */
-    protected void notifyObservers() {
+    public void notifyObservers(String action) {
         for (ChaosGameObserver observer : observers) {
-            observer.update();
+            observer.update(action);
         }
     }
-
-
 }
