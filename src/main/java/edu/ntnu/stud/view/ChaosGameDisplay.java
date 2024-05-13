@@ -51,6 +51,8 @@ public class ChaosGameDisplay implements ChaosGameObserver{
   private File folder;
   private ChaosGame chaosGame;
   private ChaosGameDescription description;
+  private static final int CANVAS_SIZE = 1000;
+
 
 
   public ChaosGameDisplay(DisplayController controller) {
@@ -58,7 +60,7 @@ public class ChaosGameDisplay implements ChaosGameObserver{
     this.chaosGameFileHandler = new ChaosGameFileHandler();
     this.controller.setChaosGameFileHandler(this.chaosGameFileHandler);
     this.description = new ChaosGameDescription(new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<Transform2D>());
-    this.chaosGame = new ChaosGame(description, new ChaosGameCanvas(1000, 1000, new Vector2D(-1, -1), new Vector2D(1, 1) ));
+    this.chaosGame = new ChaosGame(description, new ChaosGameCanvas(CANVAS_SIZE, CANVAS_SIZE, new Vector2D(-1, -1), new Vector2D(1, 1) ));
     this.chaosGame.addObserver(this);
     createDisplayLayout();
   }
