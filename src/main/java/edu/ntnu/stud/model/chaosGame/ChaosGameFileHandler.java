@@ -20,61 +20,26 @@ public class ChaosGameFileHandler {
         try (Scanner scanner = new Scanner(new File(path))) {
             scanner.useDelimiter(",|\\s+");
 
-          // Skip over any comments and identify type of transformation
-          String transformType = "";
-          while (scanner.hasNext()) {
-            String line = scanner.nextLine().trim();
-            if (!line.startsWith("#") && !line.isEmpty()) {
-              transformType = line;
-              break;
-            }
-          }
+          String transformType = identifyTranformation(scanner);
 
-          // Read lower left corner coordinates
-          String[] lowerLeft = scanner.nextLine().split("#")[0].split(",");
-          Vector2D minCoords = new Vector2D(
-                  Double.parseDouble(lowerLeft[0].trim()),
-                  Double.parseDouble(lowerLeft[1].trim())
-          );
+          Vector2D minCoords = readMinMaxCoords(scanner);
 
-          // Read upper right corner coordinates
-          String[] upperRight = scanner.nextLine().split("#")[0].split(",");
-          Vector2D maxCoords = new Vector2D(
-                  Double.parseDouble(upperRight[0].trim()),
-                  Double.parseDouble(upperRight[1].trim())
-          );
+          Vector2D maxCoords = readMinMaxCoords(scanner);
 
-          // Read the transformations
           List<Transform2D> transforms = new ArrayList<>();
-          while (scanner.hasNextLine()) {
-            String line = scanner.nextLine().trim();
-            if (line.startsWith("#") || line.isEmpty()) continue;
-
-            String[] parts = line.split("#")[0].split(",");
-            if (transformType.equals("Affine2D")) {
-              System.out.println("Reading matrix values: " + Arrays.toString(parts)); // Add this line
-              Matrix2x2 matrix = new Matrix2x2(
-                      Double.parseDouble(parts[0].trim()), Double.parseDouble(parts[1].trim()),
-                      Double.parseDouble(parts[2].trim()), Double.parseDouble(parts[3].trim())
-              );
-              Vector2D vector = new Vector2D(
-                      Double.parseDouble(parts[4].trim()),
-                      Double.parseDouble(parts[5].trim())
-              );
-              transforms.add(new AffineTransform2D(matrix, vector));
-            }
-            if (transformType.equals("Julia2D")){
-              Complex c = new Complex(
-                      Double.parseDouble(parts[0].trim()),
-                      Double.parseDouble(parts[1].trim())
-              );
-              transforms.add(new JuliaTransform(c, 1));
-              transforms.add(new JuliaTransform(c, -1));
-            }
-          }
-
-          scanner.close();
-
+          scanner.useDelimiter("\\R");
+          scanner.tokens()
+                  .map(String::trim)
+                  .filter(line -> !line.startsWith("#") && !line.isEmpty())
+                  .forEach(line -> {
+                    String[] parts = line.split("#")[0].split(",");
+                    if (transformType.equals("Affine2D")) {
+                      addAffineTransformation(parts, transforms);
+                    }
+                    if (transformType.equals("Julia2D")){
+                      addJuliaTransformation(parts, transforms);
+                    }
+                  });
           return new ChaosGameDescription(minCoords, maxCoords, transforms);
         } catch (FileNotFoundException e) {
            Validators.logException(e, "File not found: " + path);
@@ -82,7 +47,7 @@ public class ChaosGameFileHandler {
         }
     }
 
-    public void writeToFile(ChaosGameDescription description, String path) throws FileOperationException {
+  public void writeToFile(ChaosGameDescription description, String path) throws FileOperationException {
         File file = new File(path);
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) {
