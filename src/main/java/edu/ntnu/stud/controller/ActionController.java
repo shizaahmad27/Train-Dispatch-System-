@@ -121,11 +121,11 @@ public class ActionController {
   }
 
   private static void updateValues(ChaosGameDescription description) {
-    description.updateMatrix(0, 0, 0, 0);
-    description.updateVector(0, 0);
-    description.updateJuliaConstant(0, 0);
-    description.setMinCoords(new Vector2D(0, 0));
-    description.setMaxCoords(new Vector2D(0, 0));
+    description.updateMatrix(0, 0.0, 0.0, 0.0, 0.0); // Ensure correct data types
+    description.updateVector(0, 0.0, 0.0); // Ensure correct data types
+    description.updateJuliaConstant(0.0, 0.0);
+    description.setMinCoords(new Vector2D(0.0, 0.0)); // Ensure correct data types
+    description.setMaxCoords(new Vector2D(0.0, 0.0)); // Ensure correct data types
   }
 
   public void displayFractalsCombo(TextArea feedbackTextArea, ImageView imageView, ComboBox<String> displayFractalsCombo) {
