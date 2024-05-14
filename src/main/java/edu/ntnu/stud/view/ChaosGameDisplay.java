@@ -1,6 +1,6 @@
 package edu.ntnu.stud.view;
 
-import edu.ntnu.stud.controller.DisplayController;
+import edu.ntnu.stud.controller.UiActionController;
 
 import edu.ntnu.stud.model.chaosGame.ChaosGame;
 import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
@@ -28,7 +28,7 @@ public class ChaosGameDisplay implements ChaosGameObserver {
 
   public static final int HEIGHT = 1000;
   public static final int WIDTH = 1070;
-  private final DisplayController controller;
+  private final UiActionController controller;
   private final ChaosGame chaosGame;
   private AnchorPane layout;
   private ComboBox<String> displayFractalsCombo;
@@ -52,7 +52,7 @@ public class ChaosGameDisplay implements ChaosGameObserver {
   private File folder;
 
   // todo: fix this constructor somehow
-  public ChaosGameDisplay(DisplayController controller) {
+  public ChaosGameDisplay(UiActionController controller) {
     this.controller = controller;
     ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
     this.controller.setChaosGameFileHandler(chaosGameFileHandler);
