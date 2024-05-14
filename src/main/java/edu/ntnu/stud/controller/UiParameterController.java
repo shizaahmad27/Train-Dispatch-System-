@@ -1,8 +1,6 @@
 package edu.ntnu.stud.controller;
 
 import edu.ntnu.stud.model.FileOperationException;
-import edu.ntnu.stud.model.chaosGame.ChaosGame;
-import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
 import edu.ntnu.stud.model.math.Vector2D;
@@ -170,10 +168,10 @@ public class UiParameterController {
   public void changeMatrix(TextArea feedbackTextArea) {
     try {
       List<TextField> textFields = List.of(
-              new TextField(String.valueOf(description.getMatrix().get(0).getA00())),
-              new TextField(String.valueOf(description.getMatrix().get(0).getA01())),
-              new TextField(String.valueOf(description.getMatrix().get(0).getA10())),
-              new TextField(String.valueOf(description.getMatrix().get(0).getA11())
+              new TextField(String.valueOf(description.getMatrix().getFirst().getA00())),
+              new TextField(String.valueOf(description.getMatrix().getFirst().getA01())),
+              new TextField(String.valueOf(description.getMatrix().getFirst().getA10())),
+              new TextField(String.valueOf(description.getMatrix().getFirst().getA11())
               ));
       TextField fileNameField = new TextField();
       fileNameField.setPromptText("Enter file name");
