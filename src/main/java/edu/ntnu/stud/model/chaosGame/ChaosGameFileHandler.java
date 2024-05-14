@@ -1,5 +1,6 @@
 package edu.ntnu.stud.model.chaosGame;
 
+import edu.ntnu.stud.model.Validators;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
@@ -7,12 +8,16 @@ import edu.ntnu.stud.model.transformation.AffineTransform2D;
 import edu.ntnu.stud.model.transformation.JuliaTransform;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 import java.io.*;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class ChaosGameFileHandler {
+    private static final Logger LOGGER = Logger.getLogger(ChaosGameFileHandler.class.getName());
 
     public ChaosGameDescription readFromFile(String path) throws FileNotFoundException {
         try (Scanner scanner = new Scanner(new File(path))) {
@@ -41,7 +46,8 @@ public class ChaosGameFileHandler {
             scanner.close();
             return new ChaosGameDescription(minCoords, maxCoords, transforms);
         } catch (FileNotFoundException e) {
-            throw new FileNotFoundException("File not found");
+           Validators.logException(e, "File not found: " + path);
+            throw e;
         }
     }
 
@@ -68,11 +74,10 @@ public class ChaosGameFileHandler {
 
     private static Vector2D readMinMaxCoords(Scanner scanner) {
         String[] lowerLeft = scanner.nextLine().split("#")[0].split(",");
-        Vector2D minCoords = new Vector2D(
+      return new Vector2D(
                 Double.parseDouble(lowerLeft[0].trim()),
                 Double.parseDouble(lowerLeft[1].trim())
         );
-        return minCoords;
     }
 
     private static String identifyTranformation(Scanner scanner) {
@@ -86,7 +91,7 @@ public class ChaosGameFileHandler {
     public void writeToFile(ChaosGameDescription description, String path) {
         File file = new File(path);
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) { // false to overwrite
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) {
             if (!file.exists() && !file.createNewFile()) {
                 System.out.println("Failed to create file: " + path);
                 return;
@@ -100,7 +105,7 @@ public class ChaosGameFileHandler {
             writeCoordinates(writer, description);
             writeTransformations(writer, description);
 
-            writer.flush(); // Optional here because closing will flush automatically
+            writer.flush();
         } catch (IOException e) {
             System.out.println("An error occurred while writing to the file: " + e.getMessage());
             e.printStackTrace();

@@ -1,4 +1,5 @@
 package edu.ntnu.stud.controller;
+import edu.ntnu.stud.model.Validators;
 import edu.ntnu.stud.model.chaosGame.ChaosGame;
 import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
@@ -13,6 +14,7 @@ import javafx.scene.image.ImageView;
 
 import java.io.*;
 import java.util.Arrays;
+
 
 public class UiActionController {
   private ChaosGameDescription description;
@@ -38,14 +40,16 @@ public class UiActionController {
     File file = new File(folder.getAbsolutePath() + "/" + selectedFileName);
     if (file.exists() && !file.isDirectory()) {
       try {
+        Validators.validateFileExists(file);
         this.description = readDescriptionFromFile(file);
         initializeCanvasAndGame();
         updateUI(feedbackTextArea, changeMatrix, changeVector, changeMaxCoords, changeMinCoords, changeConstantC);
       } catch (FileNotFoundException ex) {
+        Validators.logException(ex, "File not found: " + selectedFileName);
         feedbackTextArea.appendText("File not found: " + selectedFileName + "\n");
       }
     } else {
-      feedbackTextArea.appendText("File does not exist: " + file.getAbsolutePath());
+      feedbackTextArea.appendText("File does not exist: " + selectedFileName + "\n");
     }
   }
 
