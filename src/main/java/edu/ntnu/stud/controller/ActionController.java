@@ -1,7 +1,7 @@
 package edu.ntnu.stud.controller;
 
 import edu.ntnu.stud.model.FileOperationException;
-import edu.ntnu.stud.model.Validators;
+import edu.ntnu.stud.model.validators.ExceptionValidator;
 import edu.ntnu.stud.model.chaosGame.ChaosGame;
 import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
@@ -21,12 +21,12 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.function.Predicate;
 
-public class UiActionController {
+public class ActionController {
   private ChaosGameDescription description;
   private ChaosGameFileHandler chaosGameFileHandler;
   private ChaosGameCanvas canvas;
   private ChaosGame game;
-  private final UiParameterController uiParameterController;
+  private final ParameterController parameterController;
   private static final String FILE_NOT_FOUND = "File not found: ";
   private static final String FILE_DOES_NOT_EXIST = "File does not exist: ";
   private static final String TEXT_FILES_DIR = "src/main/resources/textFiles/";
@@ -34,8 +34,8 @@ public class UiActionController {
   public static final int HEIGHT = 1000;
   public static final int WIDTH = 1070;
 
-  public UiActionController(UiParameterController uiParameterController) {
-    this.uiParameterController = uiParameterController;
+  public ActionController(ParameterController parameterController) {
+    this.parameterController = parameterController;
   }
 
   public void setChaosGameFileHandler(ChaosGameFileHandler chaosGameFileHandler) {
@@ -51,7 +51,7 @@ public class UiActionController {
     String selectedFileName = fileComboBox.getValue();
     File file = new File(folder.getAbsolutePath() + "/" + selectedFileName);
     if (validateAndLoadFile(file, feedbackTextArea)) {
-      uiParameterController.setDescription(this.description); // set the description in UiParameterController
+      parameterController.setDescription(this.description); // set the description in ParameterController
       initializeCanvasAndGame();
       updateUI(feedbackTextArea, changeMatrix, changeVector, changeMaxCoords, changeMinCoords, changeConstantC);
     }
@@ -60,11 +60,11 @@ public class UiActionController {
   private boolean validateAndLoadFile(File file, TextArea feedbackTextArea) {
     if (file.exists() && !file.isDirectory()) {
       try {
-        Validators.validateFileExists(file);
+        ExceptionValidator.validateFileExists(file);
         this.description = readDescriptionFromFile(file);
         return true;
       } catch (FileNotFoundException ex) {
-        Validators.logException(ex, FILE_NOT_FOUND + file.getName());
+        ExceptionValidator.logException(ex, FILE_NOT_FOUND + file.getName());
         updateFeedback(feedbackTextArea, FILE_NOT_FOUND + file.getName());
       }
     } else {
@@ -130,7 +130,7 @@ public class UiActionController {
 
   public void displayFractalsCombo(TextArea feedbackTextArea, ImageView imageView, ComboBox<String> displayFractalsCombo) {
     String selectedFractal = displayFractalsCombo.getValue();
-    Image fractalImage = UiFractalController.drawFractal(selectedFractal);
+    Image fractalImage = FractalController.drawFractal(selectedFractal);
     imageView.setImage(fractalImage);
     updateFeedback(feedbackTextArea, "Fractal displayed: " + selectedFractal);
   }
@@ -167,7 +167,7 @@ public class UiActionController {
   }
 
   private void handleFileOperationError(Exception e, TextArea feedbackTextArea, String fileName) {
-    Validators.logException(e, "Error handling file: " + fileName);
+    ExceptionValidator.logException(e, "Error handling file: " + fileName);
     updateFeedback(feedbackTextArea, "Error occurred while handling file: " + fileName);
   }
 

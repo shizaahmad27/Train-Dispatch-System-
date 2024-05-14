@@ -1,12 +1,12 @@
-package edu.ntnu.stud.model;
+package edu.ntnu.stud.model.validators;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 
-public class Validators {
-  private static final Logger LOGGER = Logger.getLogger(Validators.class.getName());
+public class ExceptionValidator {
+  private static final Logger LOGGER = Logger.getLogger(ExceptionValidator.class.getName());
 
   public static void validateFileExists(File file) throws FileNotFoundException {
     if (!file.exists() || file.isDirectory()) {

@@ -1,7 +1,7 @@
 package edu.ntnu.stud.model.chaosGame;
 
 import edu.ntnu.stud.model.FileOperationException;
-import edu.ntnu.stud.model.Validators;
+import edu.ntnu.stud.model.validators.ExceptionValidator;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
@@ -42,7 +42,7 @@ public class ChaosGameFileHandler {
                   });
           return new ChaosGameDescription(minCoords, maxCoords, transforms);
         } catch (FileNotFoundException e) {
-           Validators.logException(e, "File not found: " + path);
+           ExceptionValidator.logException(e, "File not found: " + path);
             throw e;
         }
     }
@@ -61,7 +61,7 @@ public class ChaosGameFileHandler {
             try {
               writer.write(type + "\n");
             } catch (IOException e) {
-              Validators.logException(e, "An error occurred while writing to the file: " + path);
+              ExceptionValidator.logException(e, "An error occurred while writing to the file: " + path);
             }
           });
             writeCoordinates(writer, description);
@@ -69,7 +69,7 @@ public class ChaosGameFileHandler {
 
             writer.flush();
         } catch (IOException e) {
-            Validators.logException(e, "An error occurred while writing to the file: " + path);
+            ExceptionValidator.logException(e, "An error occurred while writing to the file: " + path);
             throw new FileOperationException("An error occurred while writing to the file: " + path, e);
         }
     }
@@ -103,7 +103,7 @@ public class ChaosGameFileHandler {
                     writeJulia(writer, julia, hasWrittenJulia);
                 }
             } catch (IOException e) {
-                Validators.logException(e, "An error occurred while writing transformations to the file");
+                ExceptionValidator.logException(e, "An error occurred while writing transformations to the file");
                     }
         });
     }

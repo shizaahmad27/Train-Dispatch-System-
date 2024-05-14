@@ -17,7 +17,7 @@ import javafx.stage.Stage;
 import java.util.List;
 import java.util.function.BiConsumer;
 
-public class UiParameterController {
+public class ParameterController {
 
   private static final String ENTER_FILE_NAME = "Enter file name";
   private static final String JULIA_ERROR = "Julia txt does not include the required values n\"";

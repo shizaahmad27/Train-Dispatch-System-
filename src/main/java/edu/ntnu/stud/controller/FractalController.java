@@ -6,7 +6,7 @@
     import edu.ntnu.stud.model.chaosGame.ChaosGameDescriptionFactory;
     import javafx.scene.image.Image;
 
-    public class UiFractalController {
+    public class FractalController {
 
         public static final int HEIGHT = 1000;
         public static final int WIDTH = 1070;
