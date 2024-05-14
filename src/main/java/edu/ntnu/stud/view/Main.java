@@ -7,11 +7,12 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class Main extends Application {
+
     @Override
     public void start(Stage primaryStage) {
         try {
-            UiActionController uiActionController = new UiActionController();
             UiParameterController uiParameterController = new UiParameterController();
+            UiActionController uiActionController = new UiActionController(uiParameterController);
             ChaosGameDisplay display = new ChaosGameDisplay(uiActionController,uiParameterController);
             Scene scene = new Scene(display.getLayout(), 1200, 800);
 

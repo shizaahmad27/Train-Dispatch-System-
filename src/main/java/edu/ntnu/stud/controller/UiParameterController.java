@@ -1,5 +1,8 @@
 package edu.ntnu.stud.controller;
 
+import edu.ntnu.stud.model.FileOperationException;
+import edu.ntnu.stud.model.chaosGame.ChaosGame;
+import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
 import edu.ntnu.stud.model.math.Vector2D;
@@ -22,6 +25,9 @@ public class UiParameterController {
   private ChaosGameDescription description;
   private final Stage editorStage = new Stage();
 
+  public void setDescription(ChaosGameDescription description) {
+    this.description = description;
+  }
 
   public void changeParameter(String title, List<TextField> textFields, TextArea feedbackTextArea, BiConsumer<List<TextField>, TextArea> action){
     editorStage.setTitle(title);
@@ -68,14 +74,22 @@ public class UiParameterController {
                         Double.parseDouble(fields.get(0).getText()),
                         Double.parseDouble(fields.get(1).getText()));
                 String fileName = fileNameField.getText();
-                if (!fileName.isEmpty()) {
-                  chaosGameFileHandler.writeToFile(
-                          description, "src/main/resources/textFiles/" + fileName + ".txt");
-                  feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
-                }
+                writeChangesToFile(feedbackTextArea, fileName);
               });
     } catch (Exception ex) {
       feedbackTextArea.appendText("Affine txt does not include constant C value \n");
+    }
+  }
+
+  private void writeChangesToFile(TextArea feedbackTextArea, String fileName) {
+    if (!fileName.isEmpty()) {
+      try {
+        chaosGameFileHandler.writeToFile(
+                description, "src/main/resources/textFiles/" + fileName + ".txt");
+        feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
+      } catch (FileOperationException e) {
+        feedbackTextArea.appendText("An error occurred while writing to the file: " + fileName + ".txt\n");
+      }
     }
   }
 
@@ -97,11 +111,7 @@ public class UiParameterController {
                                 Double.parseDouble(fields.get(0).getText()),
                                 Double.parseDouble(fields.get(1).getText())));
                 String fileName = fileNameField.getText();
-                if (!fileName.isEmpty()) {
-                  chaosGameFileHandler.writeToFile(
-                          description, "src/main/resources/textFiles/" + fileName + ".txt");
-                  feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
-                }
+                writeChangesToFile(feedbackTextArea, fileName);
               });
     } catch (Exception ex) {
       feedbackTextArea.appendText("Julia txt does not include min coordinates \n");
@@ -126,11 +136,8 @@ public class UiParameterController {
                         )
                 );
                 String fileName = fileNameField.getText();
-                if (!fileName.isEmpty()) {
-                  chaosGameFileHandler.writeToFile(
-                          description, "src/main/resources/textFiles/" + fileName + ".txt");
-                  feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
-                }
+                writeChangesToFile(feedbackTextArea, fileName);
+
               });
     } catch (Exception ex) {
       feedbackTextArea.appendText("Julia txt does not include max coordinates \n");
@@ -152,17 +159,14 @@ public class UiParameterController {
                         Double.parseDouble(fields.get(0).getText()),
                         Double.parseDouble(fields.get(1).getText()));
                 String fileName = fileNameField.getText();
-                if (!fileName.isEmpty()) {
-                  chaosGameFileHandler.writeToFile(
-                          description, "src/main/resources/textFiles/" + fileName + ".txt");
-                  feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
-                }
+                writeChangesToFile(feedbackTextArea, fileName);
               });
     }
     catch (Exception ex) {
       feedbackTextArea.appendText("Julia txt does not include vector values \n");
     }
   }
+
   public void changeMatrix(TextArea feedbackTextArea) {
     try {
       List<TextField> textFields = List.of(
@@ -182,13 +186,10 @@ public class UiParameterController {
                         Double.parseDouble(fields.get(3).getText()));
 
                 String fileName = fileNameField.getText();
-                if (!fileName.isEmpty()) {
-                  chaosGameFileHandler.writeToFile(
-                          description, "src/main/resources/textFiles/" + fileName + ".txt");
-                  feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
-                }
+                writeChangesToFile(feedbackTextArea, fileName);
               } );
     }catch (Exception ex) {
+      System.out.println("Exception message: " + ex.getMessage()); // Add this line
       feedbackTextArea.appendText("Julia txt does not include matrix values \n");
     }
   }
