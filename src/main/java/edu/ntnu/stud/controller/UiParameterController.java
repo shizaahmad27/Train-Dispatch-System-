@@ -19,6 +19,10 @@ import java.util.function.BiConsumer;
 
 public class UiParameterController {
 
+  private static final String ENTER_FILE_NAME = "Enter file name";
+  private static final String JULIA_ERROR = "Julia txt does not include the required values n\"";
+  private static final String AFFINE_ERROR = "Affine txt does not include the required values n\"";
+  private static final String FILE_ERROR = "An error occurred while writing to the file";
   private final ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
   private ChaosGameDescription description;
   private final Stage editorStage = new Stage();
@@ -26,6 +30,7 @@ public class UiParameterController {
   public void setDescription(ChaosGameDescription description) {
     this.description = description;
   }
+
 
   public void changeParameter(String title, List<TextField> textFields, TextArea feedbackTextArea, BiConsumer<List<TextField>, TextArea> action){
     editorStage.setTitle(title);
@@ -57,6 +62,19 @@ public class UiParameterController {
     editorStage.show();
   }
 
+
+  private void writeChangesToFile(TextArea feedbackTextArea, String fileName) {
+    if (!fileName.isEmpty()) {
+      try {
+        chaosGameFileHandler.writeToFile(
+                description, "src/main/resources/textFiles/" + fileName + ".txt");
+        feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
+      } catch (FileOperationException e) {
+        feedbackTextArea.appendText("An error occurred while writing to the file: " + fileName + ".txt\n");
+      }
+    }
+  }
+
   public void changeConstantC(TextArea feedbackTextArea) {
     try {
       List<TextField> textFields = List.of(
@@ -75,19 +93,7 @@ public class UiParameterController {
                 writeChangesToFile(feedbackTextArea, fileName);
               });
     } catch (Exception ex) {
-      feedbackTextArea.appendText("Affine txt does not include constant C value \n");
-    }
-  }
-
-  private void writeChangesToFile(TextArea feedbackTextArea, String fileName) {
-    if (!fileName.isEmpty()) {
-      try {
-        chaosGameFileHandler.writeToFile(
-                description, "src/main/resources/textFiles/" + fileName + ".txt");
-        feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
-      } catch (FileOperationException e) {
-        feedbackTextArea.appendText("An error occurred while writing to the file: " + fileName + ".txt\n");
-      }
+      feedbackTextArea.appendText(AFFINE_ERROR);
     }
   }
 
@@ -98,7 +104,7 @@ public class UiParameterController {
                       new TextField(String.valueOf(description.getMinCoords().getX0())),
                       new TextField(String.valueOf(description.getMinCoords().getX1())));
       TextField fileNameField = new TextField();
-      fileNameField.setPromptText("Enter file name");
+      fileNameField.setPromptText(ENTER_FILE_NAME);
       changeParameter(
               "Edit Min Coordinates",
               textFields,
@@ -112,7 +118,7 @@ public class UiParameterController {
                 writeChangesToFile(feedbackTextArea, fileName);
               });
     } catch (Exception ex) {
-      feedbackTextArea.appendText("Julia txt does not include min coordinates \n");
+      feedbackTextArea.appendText(FILE_ERROR);
     }
   }
 
@@ -123,7 +129,7 @@ public class UiParameterController {
               new TextField(String.valueOf(description.getMaxCoords().getX1()))
       );
       TextField fileNameField = new TextField();
-      fileNameField.setPromptText("Enter file name");
+      fileNameField.setPromptText(ENTER_FILE_NAME);
       changeParameter(
               "Edit Max Coordinates", textFields,feedbackTextArea, (fields, feedbackArea) -> {
 
@@ -138,7 +144,7 @@ public class UiParameterController {
 
               });
     } catch (Exception ex) {
-      feedbackTextArea.appendText("Julia txt does not include max coordinates \n");
+      feedbackTextArea.appendText(FILE_ERROR);
     }
   }
 
@@ -149,7 +155,7 @@ public class UiParameterController {
               new TextField(String.valueOf(description.getVector().getX1()))
       );
       TextField fileNameField = new TextField();
-      fileNameField.setPromptText("Enter file name");
+      fileNameField.setPromptText(ENTER_FILE_NAME);
       changeParameter(
               "Edit Vector Values", textFields,feedbackTextArea, (fields, feedbackArea) -> {
 
@@ -161,7 +167,7 @@ public class UiParameterController {
               });
     }
     catch (Exception ex) {
-      feedbackTextArea.appendText("Julia txt does not include vector values \n");
+      feedbackTextArea.appendText(JULIA_ERROR);
     }
   }
 
@@ -174,7 +180,7 @@ public class UiParameterController {
               new TextField(String.valueOf(description.getMatrix().getFirst().getA11())
               ));
       TextField fileNameField = new TextField();
-      fileNameField.setPromptText("Enter file name");
+      fileNameField.setPromptText(ENTER_FILE_NAME);
       changeParameter(
               "Edit Matrix Values", textFields,feedbackTextArea, (fields, feedbackArea) -> {
                 description.updateMatrix(
@@ -187,8 +193,8 @@ public class UiParameterController {
                 writeChangesToFile(feedbackTextArea, fileName);
               } );
     }catch (Exception ex) {
-      System.out.println("Exception message: " + ex.getMessage()); // Add this line
-      feedbackTextArea.appendText("Julia txt does not include matrix values \n");
+      System.out.println("Exception message: " + ex.getMessage());
+      feedbackTextArea.appendText(JULIA_ERROR);
     }
   }
 

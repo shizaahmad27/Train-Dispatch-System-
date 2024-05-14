@@ -1,4 +1,5 @@
 package edu.ntnu.stud.controller;
+
 import edu.ntnu.stud.model.FileOperationException;
 import edu.ntnu.stud.model.Validators;
 import edu.ntnu.stud.model.chaosGame.ChaosGame;
@@ -15,7 +16,10 @@ import javafx.scene.image.ImageView;
 
 import java.io.*;
 import java.util.Arrays;
-
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.function.Predicate;
 
 public class UiActionController {
   private ChaosGameDescription description;
@@ -23,10 +27,12 @@ public class UiActionController {
   private ChaosGameCanvas canvas;
   private ChaosGame game;
   private final UiParameterController uiParameterController;
+  private static final String FILE_NOT_FOUND = "File not found: ";
+  private static final String FILE_DOES_NOT_EXIST = "File does not exist: ";
+  private static final String TEXT_FILES_DIR = "src/main/resources/textFiles/";
 
   public static final int HEIGHT = 1000;
   public static final int WIDTH = 1070;
-
 
   public UiActionController(UiParameterController uiParameterController) {
     this.uiParameterController = uiParameterController;
@@ -42,54 +48,53 @@ public class UiActionController {
   }
 
   public void confirmButton(ComboBox<String> fileComboBox, File folder, TextArea feedbackTextArea, Button changeMatrix, Button changeVector, Button changeMaxCoords, Button changeMinCoords, Button changeConstantC) {
-    if (uiParameterController == null) {
-      feedbackTextArea.appendText("UiParameterController is not initialized \n");
-      return;
-    }
-      String selectedFileName = fileComboBox.getValue();
+    String selectedFileName = fileComboBox.getValue();
     File file = new File(folder.getAbsolutePath() + "/" + selectedFileName);
+    if (validateAndLoadFile(file, feedbackTextArea)) {
+      uiParameterController.setDescription(this.description); // set the description in UiParameterController
+      initializeCanvasAndGame();
+      updateUI(feedbackTextArea, changeMatrix, changeVector, changeMaxCoords, changeMinCoords, changeConstantC);
+    }
+  }
+
+  private boolean validateAndLoadFile(File file, TextArea feedbackTextArea) {
     if (file.exists() && !file.isDirectory()) {
       try {
         Validators.validateFileExists(file);
         this.description = readDescriptionFromFile(file);
-        uiParameterController.setDescription(this.description); // set the description in UiParameterController
-        initializeCanvasAndGame();
-        updateUI(feedbackTextArea, changeMatrix, changeVector, changeMaxCoords, changeMinCoords, changeConstantC);
+        return true;
       } catch (FileNotFoundException ex) {
-        Validators.logException(ex, "File not found: " + selectedFileName);
-        feedbackTextArea.appendText("File not found: " + selectedFileName + "\n");
+        Validators.logException(ex, FILE_NOT_FOUND + file.getName());
+        updateFeedback(feedbackTextArea, FILE_NOT_FOUND + file.getName());
       }
     } else {
-      feedbackTextArea.appendText("File does not exist: " + selectedFileName + "\n");
+      updateFeedback(feedbackTextArea, FILE_DOES_NOT_EXIST + file.getName());
     }
+    return false;
   }
 
   private ChaosGameDescription readDescriptionFromFile(File file) throws FileNotFoundException {
     return chaosGameFileHandler.readFromFile(file.getAbsolutePath());
   }
 
-  private void updateUI(TextArea feedbackTextArea, Button changeMatrix, Button changeVector, Button changeMaxCoords, Button changeMinCoords, Button changeConstantC) {
-    changeMatrix.setVisible(true);
-    changeVector.setVisible(true);
-    changeMaxCoords.setVisible(true);
-    changeMinCoords.setVisible(true);
-    changeConstantC.setVisible(true);
-    feedbackTextArea.appendText("File loaded successfully.\n ");
+  private void updateUI(TextArea feedbackTextArea, Button... controls) {
+    setControlVisibility(true, controls);
+    updateFeedback(feedbackTextArea, "File loaded successfully.");
   }
 
   public static File getFiles(ComboBox<String> fileComboBox) {
-    File folder = new File("src/main/resources/textFiles/");
+    List<String> files = listFilesInDirectory(TEXT_FILES_DIR, name -> name.endsWith(".txt"));
+    files.forEach(fileComboBox.getItems()::add);
+    return new File(TEXT_FILES_DIR);
+  }
 
-    File[] listOfFiles = folder.listFiles((dir, name) -> name.endsWith(".txt"));
-
-      if (listOfFiles != null) {
-        Arrays.stream(listOfFiles)
-                .filter(File::isFile)
-                .map(File::getName)
-                .filter(name -> !fileComboBox.getItems().contains(name))
-                .forEach(fileComboBox.getItems()::add);
-    }
-    return folder;
+  public static List<String> listFilesInDirectory(String directory, Predicate<String> filter) {
+    File folder = new File(directory);
+    return Arrays.stream(Optional.ofNullable(folder.listFiles()).orElse(new File[0]))
+            .filter(File::isFile)
+            .map(File::getName)
+            .filter(filter)
+            .collect(Collectors.toList());
   }
 
   public void confirmNameButton(
@@ -100,27 +105,22 @@ public class UiActionController {
     String selectedFractalType = createEmptyFractalCombo.getValue();
     String newFileName = emptyFractalName.getText();
     if (selectedFractalType != null && newFileName != null && !newFileName.isEmpty()) {
-      String fractalFilePath = "src/main/resources/textFiles/" + selectedFractalType.toLowerCase() + ".txt";
+      String fractalFilePath = TEXT_FILES_DIR + selectedFractalType.toLowerCase() + ".txt";
       try {
         ChaosGameDescription description = chaosGameFileHandler.readFromFile(fractalFilePath);
         updateValues(description);
-        // Write the updated description to a new file
-        chaosGameFileHandler.writeToFile(description, "src/main/resources/textFiles/" + newFileName + ".txt");
-        feedbackTextArea.appendText("New fractal file created successfully: " + newFileName + ".txt\n");
-        getFiles(fileComboBox);
-      } catch (FileOperationException e) {
-        Validators.logException(e, "An error occurred while writing to the file: " + newFileName + ".txt");
-        feedbackTextArea.appendText("An error occurred while writing to the file: " + newFileName + ".txt\n");
-      } catch (FileNotFoundException e) {
-        Validators.logException(e, "An error occurred while writing to the file: " + newFileName + ".txt");
+        chaosGameFileHandler.writeToFile(description, TEXT_FILES_DIR + newFileName + ".txt");
+        updateFeedback(feedbackTextArea, "New fractal file created successfully: " + newFileName + ".txt");
+        updateFileComboBox(fileComboBox);
+      } catch (FileOperationException | FileNotFoundException e) {
+        handleFileOperationError(e, feedbackTextArea, newFileName);
       }
     } else {
-      feedbackTextArea.appendText("No fractal type selected or no file name entered.");
+      updateFeedback(feedbackTextArea, "No fractal type selected or no file name entered.");
     }
   }
 
   private static void updateValues(ChaosGameDescription description) {
-    // Update the values in the description to 0
     description.updateMatrix(0, 0, 0, 0);
     description.updateVector(0, 0);
     description.updateJuliaConstant(0, 0);
@@ -132,16 +132,16 @@ public class UiActionController {
     String selectedFractal = displayFractalsCombo.getValue();
     Image fractalImage = UiFractalController.drawFractal(selectedFractal);
     imageView.setImage(fractalImage);
-    feedbackTextArea.appendText("Fractal displayed: " + selectedFractal + "\n");
+    updateFeedback(feedbackTextArea, "Fractal displayed: " + selectedFractal);
   }
 
   public void printAsciiButton(TextArea feedbackTextArea, ImageView imageView) {
     if (this.canvas != null) {
       Image fractalImage = this.canvas.generateFractalImage();
       imageView.setImage(fractalImage);
-      feedbackTextArea.appendText("ASCII fractal printed.\n");
+      updateFeedback(feedbackTextArea, "ASCII fractal printed.");
     } else {
-      feedbackTextArea.appendText("No fractal to display. Please run iterations first.\n");
+      updateFeedback(feedbackTextArea, "No fractal to display. Please run iterations first.");
     }
   }
 
@@ -150,9 +150,33 @@ public class UiActionController {
     if (!iterations.isEmpty() && this.description != null) {
       int iterationsInt = Integer.parseInt(iterations);
       game.runSteps(iterationsInt);
-      feedbackTextArea.appendText("Iterations completed successfully.\n");
+      updateFeedback(feedbackTextArea, "Iterations completed successfully.");
     } else {
-      feedbackTextArea.appendText("No iterations entered or no fractal data available.\n");
+      updateFeedback(feedbackTextArea, "No iterations entered or no fractal data available.");
     }
+  }
+
+  private void updateFeedback(TextArea feedbackTextArea, String message) {
+    feedbackTextArea.appendText(message + "\n");
+  }
+
+  private void setControlVisibility(boolean visible, Button... buttons) {
+    for (Button button : buttons) {
+      button.setVisible(visible);
+    }
+  }
+
+  private void handleFileOperationError(Exception e, TextArea feedbackTextArea, String fileName) {
+    Validators.logException(e, "Error handling file: " + fileName);
+    updateFeedback(feedbackTextArea, "Error occurred while handling file: " + fileName);
+  }
+
+  private void updateFileComboBox(ComboBox<String> fileComboBox) {
+    List<String> files = listFilesInDirectory(TEXT_FILES_DIR, name -> name.endsWith(".txt"));
+    files.forEach(name -> {
+      if (!fileComboBox.getItems().contains(name)) {
+        fileComboBox.getItems().add(name);
+      }
+    });
   }
 }
