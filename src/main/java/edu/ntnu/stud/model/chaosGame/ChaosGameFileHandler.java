@@ -74,6 +74,7 @@ public class ChaosGameFileHandler {
             throw new FileNotFoundException("File not found");
         }
     }
+
     public void writeToFile(ChaosGameDescription description, String path) {
         File file = new File(path);
 

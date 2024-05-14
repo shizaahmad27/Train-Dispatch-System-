@@ -2,6 +2,7 @@ package edu.ntnu.stud.view;
 
 import edu.ntnu.stud.controller.UiActionController;
 
+import edu.ntnu.stud.controller.UiParameterController;
 import edu.ntnu.stud.model.chaosGame.ChaosGame;
 import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
@@ -28,7 +29,9 @@ public class ChaosGameDisplay implements ChaosGameObserver {
 
   public static final int HEIGHT = 1000;
   public static final int WIDTH = 1070;
-  private final UiActionController controller;
+
+  private final UiActionController actionController;
+  private final UiParameterController parameterController;
   private final ChaosGame chaosGame;
   private AnchorPane layout;
   private ComboBox<String> displayFractalsCombo;
@@ -52,16 +55,17 @@ public class ChaosGameDisplay implements ChaosGameObserver {
   private File folder;
 
   // todo: fix this constructor somehow
-  public ChaosGameDisplay(UiActionController controller) {
-    this.controller = controller;
+  public ChaosGameDisplay(UiActionController actionController, UiParameterController parameterController) {
+    this.actionController = actionController;
+    this.parameterController = parameterController;
     ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
-    this.controller.setChaosGameFileHandler(chaosGameFileHandler);
+    this.actionController.setChaosGameFileHandler(chaosGameFileHandler);
     ChaosGameDescription description =
-        new ChaosGameDescription(new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<>());
+            new ChaosGameDescription(new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<>());
     this.chaosGame =
-        new ChaosGame(
-            description,
-            new ChaosGameCanvas(WIDTH, HEIGHT, new Vector2D(-1, -1), new Vector2D(1, 1)));
+            new ChaosGame(
+                    description,
+                    new ChaosGameCanvas(WIDTH, HEIGHT, new Vector2D(-1, -1), new Vector2D(1, 1)));
     this.chaosGame.addObserver(this);
     createDisplayLayout();
   }
@@ -232,7 +236,7 @@ public class ChaosGameDisplay implements ChaosGameObserver {
     fileComboBox = new ComboBox<>();
     fileComboBox.setPromptText("Select a file");
     fileComboBox.setPrefWidth(110);
-    folder = controller.getFiles(fileComboBox);
+    folder = actionController.getFiles(fileComboBox);
 
     confirmButton = new Button("Confirm text file");
     confirmButton.setStyle(
@@ -409,11 +413,11 @@ public class ChaosGameDisplay implements ChaosGameObserver {
   public void update(String action) {
     switch (action) {
       case "CREATE_FILE":
-        controller.confirmNameButton(
+        actionController.confirmNameButton(
             fileComboBox, feedbackTextArea, createEmptyFractalCombo, emptyFractalName);
         break;
       case "READ_FILE":
-        controller.confirmButton(
+        actionController.confirmButton(
             fileComboBox,
             folder,
             feedbackTextArea,
@@ -424,10 +428,10 @@ public class ChaosGameDisplay implements ChaosGameObserver {
             changeConstantC);
         break;
       case "READ_ITERATIONS":
-        controller.confirmIterationsButton(feedbackTextArea, iterationsField);
+        actionController.confirmIterationsButton(feedbackTextArea, iterationsField);
         break;
       case "PRINT_ASCII":
-        controller.printAsciiButton(feedbackTextArea, imageView);
+        actionController.printAsciiButton(feedbackTextArea, imageView);
         break;
       case "CLEAR_CANVAS":
         imageView.setImage(null);
@@ -437,22 +441,22 @@ public class ChaosGameDisplay implements ChaosGameObserver {
         stage.close();
         break;
       case "DISPLAY_FRACTALS":
-        controller.displayFractalsCombo(feedbackTextArea, imageView, displayFractalsCombo);
+        actionController.displayFractalsCombo(feedbackTextArea, imageView, displayFractalsCombo);
         break;
       case "CHANGE_MATRIX":
-        controller.changeMatrix(feedbackTextArea);
+        parameterController.changeMatrix(feedbackTextArea);
         break;
       case "CHANGE_VECTOR":
-        controller.changeVector(feedbackTextArea);
+        parameterController.changeVector(feedbackTextArea);
         break;
       case "CHANGE_CONSTANT_C":
-        controller.changeConstantC(feedbackTextArea);
+        parameterController.changeConstantC(feedbackTextArea);
         break;
       case "CHANGE_MIN_COORDS":
-        controller.changeMinCoords(feedbackTextArea);
+        parameterController.changeMinCoords(feedbackTextArea);
         break;
       case "CHANGE_MAX_COORDS":
-        controller.changeMaxCoords(feedbackTextArea);
+        parameterController.changeMaxCoords(feedbackTextArea);
         break;
       default:
         break;

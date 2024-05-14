@@ -1,6 +1,7 @@
 package edu.ntnu.stud.view;
 
 import edu.ntnu.stud.controller.UiActionController;
+import edu.ntnu.stud.controller.UiParameterController;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -10,7 +11,8 @@ public class Main extends Application {
     public void start(Stage primaryStage) {
         try {
             UiActionController uiActionController = new UiActionController();
-            ChaosGameDisplay display = new ChaosGameDisplay(uiActionController);
+            UiParameterController uiParameterController = new UiParameterController();
+            ChaosGameDisplay display = new ChaosGameDisplay(uiActionController,uiParameterController);
             Scene scene = new Scene(display.getLayout(), 1200, 800);
 
             primaryStage.setTitle("Chaos Game");

@@ -17,15 +17,10 @@ import java.util.List;
 import java.util.function.BiConsumer;
 
 public class UiParameterController {
-  private ChaosGameFileHandler chaosGameFileHandler;
+
+  private final ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
   private ChaosGameDescription description;
-  private Stage editorStage = new Stage();
-
-
-  public UiParameterController(ChaosGameFileHandler chaosGameFileHandler, ChaosGameDescription description) {
-    this.chaosGameFileHandler = chaosGameFileHandler;
-    this.description = description;
-  }
+  private final Stage editorStage = new Stage();
 
 
   public void changeParameter(String title, List<TextField> textFields, TextArea feedbackTextArea, BiConsumer<List<TextField>, TextArea> action){
