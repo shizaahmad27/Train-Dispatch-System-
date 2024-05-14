@@ -52,6 +52,7 @@ public class ChaosGameDescriptionFactory {
          * @return a new ChaosGameDescription object for the Barnsley fern fractal.
          */
 
+        //TODO: kan gjøre det om til barnsleey txt fil, og bare lese den
         private static ChaosGameDescription createBarnsleyFern(){
             Vector2D minCoords = new Vector2D(-2.65, 0);
             Vector2D maxCoords = new Vector2D(2.65, 9.9983);
@@ -70,6 +71,7 @@ public class ChaosGameDescriptionFactory {
      * Method that generates a julia fractal from a given point.
      * @return a new ChaosGameDescription object for the Julia fractal.
      */
+    //TODO: har allerede en fil herfra.
         private static ChaosGameDescription createJulia(){
             Vector2D minCoords = new Vector2D(-1.6, -1);
             Vector2D maxCoords = new Vector2D(1.6, 1);

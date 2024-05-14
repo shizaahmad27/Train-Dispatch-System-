@@ -23,6 +23,6 @@ public class Main extends Application {
     }
 
     public static void main(String[] args) {
-        launch(args); // This line launches the JavaFX runtime
+        launch(args);
     }
 }
