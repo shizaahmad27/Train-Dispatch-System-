@@ -9,6 +9,8 @@ import edu.ntnu.stud.model.interfaces.Transform2D;
 
 import java.io.*;
 import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class ChaosGameFileHandler {
 
@@ -16,63 +18,69 @@ public class ChaosGameFileHandler {
         try (Scanner scanner = new Scanner(new File(path))) {
             scanner.useDelimiter(",|\\s+");
 
-            // Skip over any comments and identify type of transformation
-            String transformType = "";
-            while (scanner.hasNext()) {
-                String line = scanner.nextLine().trim();
-                if (!line.startsWith("#") && !line.isEmpty()) {
-                    transformType = line;
-                    break;
-                }
-            }
+            String transformType = identifyTranformation(scanner);
 
-            // Read lower left corner coordinates
-            String[] lowerLeft = scanner.nextLine().split("#")[0].split(",");
-            Vector2D minCoords = new Vector2D(
-                    Double.parseDouble(lowerLeft[0].trim()),
-                    Double.parseDouble(lowerLeft[1].trim())
-            );
+            Vector2D minCoords = readMinMaxCoords(scanner);
 
-            // Read upper right corner coordinates
-            String[] upperRight = scanner.nextLine().split("#")[0].split(",");
-            Vector2D maxCoords = new Vector2D(
-                    Double.parseDouble(upperRight[0].trim()),
-                    Double.parseDouble(upperRight[1].trim())
-            );
+            Vector2D maxCoords = readMinMaxCoords(scanner);
 
-            // Read the transformations
             List<Transform2D> transforms = new ArrayList<>();
-            while (scanner.hasNextLine()) {
-                String line = scanner.nextLine().trim();
-                if (line.startsWith("#") || line.isEmpty()) continue;
-
-                String[] parts = line.split("#")[0].split(",");
-                if (transformType.equals("Affine2D")) {
-                    Matrix2x2 matrix = new Matrix2x2(
-                            Double.parseDouble(parts[0].trim()), Double.parseDouble(parts[1].trim()),
-                            Double.parseDouble(parts[2].trim()), Double.parseDouble(parts[3].trim())
-                    );
-                    Vector2D vector = new Vector2D(
-                            Double.parseDouble(parts[4].trim()),
-                            Double.parseDouble(parts[5].trim())
-                    );
-                    transforms.add(new AffineTransform2D(matrix, vector));
-                }
-                if (transformType.equals("Julia2D")){
-                        Complex c = new Complex(
-                                Double.parseDouble(parts[0].trim()),
-                                Double.parseDouble(parts[1].trim())
-                        );
-                        transforms.add(new JuliaTransform(c, 1));
-                        transforms.add(new JuliaTransform(c, -1));
-                }
-            }
+            Stream.generate(scanner::nextLine)
+                    .map(String::trim)
+                    .filter(line -> !line.startsWith("#") && !line.isEmpty())
+                    .forEach(line -> {
+                        String[] parts = line.split("#")[0].split(",");
+                        if (transformType.equals("Affine2D")) {
+                            addAffineTransformation(parts, transforms);
+                        }
+                        if (transformType.equals("Julia2D")){
+                            addJuliaTransformation(parts, transforms);
+                        }
+                    });
 
             scanner.close();
             return new ChaosGameDescription(minCoords, maxCoords, transforms);
         } catch (FileNotFoundException e) {
             throw new FileNotFoundException("File not found");
         }
+    }
+
+    private static void addJuliaTransformation(String[] parts, List<Transform2D> transforms) {
+        Complex c = new Complex(
+                Double.parseDouble(parts[0].trim()),
+                Double.parseDouble(parts[1].trim())
+        );
+        transforms.add(new JuliaTransform(c, 1));
+        transforms.add(new JuliaTransform(c, -1));
+    }
+
+    private static void addAffineTransformation(String[] parts, List<Transform2D> transforms) {
+        Matrix2x2 matrix = new Matrix2x2(
+                Double.parseDouble(parts[0].trim()), Double.parseDouble(parts[1].trim()),
+                Double.parseDouble(parts[2].trim()), Double.parseDouble(parts[3].trim())
+        );
+        Vector2D vector = new Vector2D(
+                Double.parseDouble(parts[4].trim()),
+                Double.parseDouble(parts[5].trim())
+        );
+        transforms.add(new AffineTransform2D(matrix, vector));
+    }
+
+    private static Vector2D readMinMaxCoords(Scanner scanner) {
+        String[] lowerLeft = scanner.nextLine().split("#")[0].split(",");
+        Vector2D minCoords = new Vector2D(
+                Double.parseDouble(lowerLeft[0].trim()),
+                Double.parseDouble(lowerLeft[1].trim())
+        );
+        return minCoords;
+    }
+
+    private static String identifyTranformation(Scanner scanner) {
+      return Stream.generate(scanner::nextLine)
+                .map(String::trim)
+                .filter(line -> !line.startsWith("#") && !line.isEmpty())
+                .findFirst()
+                .orElse("");
     }
 
     public void writeToFile(ChaosGameDescription description, String path) {
@@ -100,15 +108,17 @@ public class ChaosGameFileHandler {
     }
 
     private Set<String> extractTransformTypes(ChaosGameDescription description) {
-        Set<String> transformTypes = new HashSet<>();
-        for (Transform2D transform : description.getTransforms()) {
-            if (transform instanceof AffineTransform2D) {
-                transformTypes.add("Affine2D");
-            } else if (transform instanceof JuliaTransform) {
-                transformTypes.add("Julia2D");
-            }
-        }
-        return transformTypes;
+        return description.getTransforms().stream()
+                .map(transform -> {
+                    if (transform instanceof AffineTransform2D) {
+                        return "Affine2D";
+                    } else if (transform instanceof JuliaTransform) {
+                        return "Julia2D";
+                    }
+                    return null;
+                })
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
     }
 
     private void writeCoordinates(BufferedWriter writer, ChaosGameDescription description) throws IOException {
@@ -117,24 +127,36 @@ public class ChaosGameFileHandler {
     }
 
     private void writeTransformations(BufferedWriter writer, ChaosGameDescription description) throws IOException {
-        boolean hasWrittenJulia = false;
-        for (Transform2D transform : description.getTransforms()) {
-            if (transform instanceof AffineTransform2D affine) {
-                Matrix2x2 matrix = affine.getMatrix();
-                Vector2D vector = affine.getVector();
-                writer.write(matrix.getA00() + "," +
-                        matrix.getA01() + "," +
-                        matrix.getA10() + "," +
-                        matrix.getA11() + "," +
-                        vector.getX0() + "," +
-                        vector.getX1() + "\n"
-                );
-            } else if (transform instanceof JuliaTransform julia && !hasWrittenJulia) {
-                Complex c = julia.getComplex();
-                writer.write(c.getRealPart() + "," + c.getImaginaryPart() + "\n");
-                hasWrittenJulia = true;
+        final boolean[] hasWrittenJulia = {false};
+        description.getTransforms().forEach(transform -> {
+            try {
+                if (transform instanceof AffineTransform2D affine) {
+                    writeAffine(writer, affine);
+                } else if (transform instanceof JuliaTransform julia && !hasWrittenJulia[0]) {
+                    writeJulia(writer, julia, hasWrittenJulia);
+                }
+            } catch (IOException e) {
+                throw new UncheckedIOException(e);
             }
-        }
+        });
+    }
+
+    private static void writeJulia(BufferedWriter writer, JuliaTransform julia, boolean[] hasWrittenJulia) throws IOException {
+        Complex c = julia.getComplex();
+        writer.write(c.getRealPart() + "," + c.getImaginaryPart() + "\n");
+        hasWrittenJulia[0] = true;
+    }
+
+    private static void writeAffine(BufferedWriter writer, AffineTransform2D affine) throws IOException {
+        Matrix2x2 matrix = affine.getMatrix();
+        Vector2D vector = affine.getVector();
+        writer.write(matrix.getA00() + "," +
+                matrix.getA01() + "," +
+                matrix.getA10() + "," +
+                matrix.getA11() + "," +
+                vector.getX0() + "," +
+                vector.getX1() + "\n"
+        );
     }
 
 }
