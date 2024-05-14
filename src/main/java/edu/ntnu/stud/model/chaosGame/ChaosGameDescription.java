@@ -88,6 +88,16 @@ public class ChaosGameDescription {
     return matrices;
   }
 
+  public List<Vector2D> getVectors() {
+    List<Vector2D> vectors = new ArrayList<>();
+    for (Transform2D transform : this.transforms) {
+      if (transform instanceof AffineTransform2D affine) {
+        vectors.add(affine.getVector());
+      }
+    }
+    return vectors;
+  }
+
   public void updateJuliaConstant(double realPart, double imaginaryPart) {
     for (Transform2D transform : this.transforms) {
       if (transform instanceof JuliaTransform julia) {
@@ -123,8 +133,9 @@ public class ChaosGameDescription {
     }
   }
 
-  public Vector2D getVector() {
-    for (Transform2D transform : this.transforms) {
+  public Vector2D getVector(int index) {
+    if (index >= 0 && index < transforms.size()) {
+      Transform2D transform = transforms.get(index);
       if (transform instanceof AffineTransform2D affine) {
         return affine.getVector();
       }

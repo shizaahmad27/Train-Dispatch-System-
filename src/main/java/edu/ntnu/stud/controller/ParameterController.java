@@ -52,9 +52,7 @@ public class ParameterController {
       grid.add(textFields.get(i), i % 2, i / 2);
     }
 
-    Label instructions =
-        new Label(
-            "To save changes in a new file, enter name.  \n To save in the read file, press submit changes with no name.");
+    Label instructions = new Label("To save changes in a new file, enter name.\nTo save in the read file, just press submit.");
 
     TextField fileNameField = new TextField();
     fileNameField.setPromptText("Enter file name");
@@ -170,7 +168,7 @@ public class ParameterController {
   public void changeVector(TextArea feedbackTextArea) {
     try {
       int[] counter = {0};
-      Vector2D[] vector = {description.getVector()};
+      Vector2D[] vector = {description.getVector(counter[0])};
 
       List<TextField> textFields =
               List.of(
@@ -226,6 +224,7 @@ public class ParameterController {
 
       Button prevButton = prevTransformation(counter, matrix, textFields);
 
+      // Create a HBox to hold the buttons
       HBox buttonBox = new HBox(10, nextButton, prevButton);
       buttonBox.setAlignment(Pos.CENTER);
 
@@ -259,7 +258,7 @@ public class ParameterController {
         obj[0] = description.getMatrix().get(counter[0]);
         Platform.runLater(() -> updateTextFields(textFields, (Matrix2x2) obj[0]));
       } else if (obj[0] instanceof Vector2D) {
-        obj[0] = description.getVector();
+        obj[0] = description.getVector(counter[0]);
         Platform.runLater(() -> updateTextFields(textFields, (Vector2D) obj[0]));
       }
     });
@@ -277,7 +276,7 @@ public class ParameterController {
         obj[0] = description.getMatrix().get(counter[0]);
         Platform.runLater(() -> updateTextFields(textFields, (Matrix2x2) obj[0]));
       } else if (obj[0] instanceof Vector2D) {
-        obj[0] = description.getVector();
+        obj[0] = description.getVector(counter[0]);
         Platform.runLater(() -> updateTextFields(textFields, (Vector2D) obj[0]));
       }
     });
@@ -285,6 +284,7 @@ public class ParameterController {
   }
 
   private void updateTextFields(List<TextField> textFields, Matrix2x2 matrix) {
+    System.out.println("Updating TextFields with matrix: " + matrix); // Debug statement
     Platform.runLater(() -> {
       textFields.get(0).setText(String.valueOf(matrix.getA00()));
       textFields.get(1).setText(String.valueOf(matrix.getA01()));
@@ -294,6 +294,7 @@ public class ParameterController {
   }
 
   private void updateTextFields(List<TextField> textFields, Vector2D vector) {
+    System.out.println("Updating TextFields with vector: " + vector); // Debug statement
     Platform.runLater(() -> {
       textFields.get(0).setText(String.valueOf(vector.getX0()));
       textFields.get(1).setText(String.valueOf(vector.getX1()));
