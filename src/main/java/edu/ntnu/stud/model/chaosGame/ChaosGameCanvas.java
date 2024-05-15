@@ -140,7 +140,7 @@ public class ChaosGameCanvas {
 
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                Color color = canvas[x][y] == 1 ? Color.BLACK : Color.GREY;
+                Color color = canvas[x][y] == 1 ? Color.BLACK : Color.BLUE;
 
                 pixelWriter.setColor(x, y, color);
             }
