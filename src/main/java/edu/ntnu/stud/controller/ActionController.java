@@ -51,7 +51,7 @@ public class ActionController {
     String selectedFileName = fileComboBox.getValue();
     File file = new File(folder.getAbsolutePath() + "/" + selectedFileName);
     if (validateAndLoadFile(file, feedbackTextArea)) {
-      parameterController.setDescription(this.description); // set the description in ParameterController
+      parameterController.setDescription(this.description, file.getAbsolutePath()); // set the description and originalFilePath in ParameterController
       initializeCanvasAndGame();
       updateUI(feedbackTextArea, changeMatrix, changeVector, changeMaxCoords, changeMinCoords, changeConstantC);
     }

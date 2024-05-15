@@ -20,6 +20,7 @@ public class ChaosGameDescription {
   private Vector2D minCoords;
   private Vector2D maxCoords;
   private final List<Transform2D> transforms;
+  private String filePath; // Add this field
 
   /**
    * Constructs a new ChaosGameDescription with the given minimum and maximum coordinates,
@@ -34,6 +35,7 @@ public class ChaosGameDescription {
     this.maxCoords = maxCoords;
     this.transforms = transforms;
   }
+
 
   /**
    * Get-method for the minimum coordinates.
@@ -76,6 +78,14 @@ public class ChaosGameDescription {
    */
   public void setMaxCoords(Vector2D maxCoords) {
     this.maxCoords = maxCoords;
+  }
+
+  public String getFilePath() {
+    return filePath;
+  }
+
+  public void setFilePath(String filePath) {
+    this.filePath = filePath;
   }
 
   public List<Matrix2x2> getMatrix() {

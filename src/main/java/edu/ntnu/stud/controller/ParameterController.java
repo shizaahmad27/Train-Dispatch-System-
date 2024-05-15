@@ -30,29 +30,31 @@ public class ParameterController {
   private ParameterElements parameterElements;
   private ChaosGameDescription description;
   private final Stage editorStage = new Stage();
+  private String originalFilePath;
 
   // Constructor
   public ParameterController(ParameterElements parameterElements) {
     this.parameterElements = parameterElements;
   }
 
-  public void setDescription(ChaosGameDescription description) {
+  public void setDescription(ChaosGameDescription description, String originalFilePath) {
     this.description = description;
+    this.originalFilePath = originalFilePath;
   }
 
   public void changeParameter(
           String title,
           List<TextField> textFields,
           TextArea feedbackTextArea,
-          BiConsumer<List<TextField>, TextArea> action, HBox buttonBox) {
+          BiConsumer<List<TextField>, TextArea> action,
+          HBox buttonBox,
+          TextField fileNameField) {
     editorStage.setTitle(title);
     editorStage.setAlwaysOnTop(true);
 
     GridPane grid = parameterElements.getGridPane(textFields);
 
     Label instructions = parameterElements.getLabel();
-
-    TextField fileNameField = parameterElements.getTextField();
 
     Button submitButton = parameterElements.getSubmitButton(textFields, feedbackTextArea, action, fileNameField);
 
@@ -68,12 +70,17 @@ public class ParameterController {
   private void writeChangesToFile(TextArea feedbackTextArea, String fileName) {
     if (!fileName.isEmpty()) {
       try {
-        chaosGameFileHandler.writeToFile(
-                description, "src/main/resources/textFiles/" + fileName + ".txt");
+        chaosGameFileHandler.writeToFile(description, "src/main/resources/textFiles/" + fileName + ".txt");
         feedbackTextArea.appendText("Changes saved to new file: " + fileName + ".txt\n");
       } catch (FileOperationException e) {
-        feedbackTextArea.appendText(
-                "An error occurred while writing to the file: " + fileName + ".txt\n");
+        feedbackTextArea.appendText("An error occurred while writing to the file: " + fileName + ".txt\n");
+      }
+    } else {
+      try {
+        chaosGameFileHandler.writeToExistingFile(description, originalFilePath);
+        feedbackTextArea.appendText("Changes saved to existing file.\n");
+      } catch (FileOperationException e) {
+        feedbackTextArea.appendText("An error occurred while writing to the file.\n");
       }
     }
   }
@@ -88,6 +95,7 @@ public class ParameterController {
               List.of(
                       new TextField(String.valueOf(description.getJuliaConstant().getX0())),
                       new TextField(String.valueOf(description.getJuliaConstant().getX1())));
+      TextField fileNameField = parameterElements.getTextField(); // create fileNameField here
       changeParameter(
               "Edit Constant C Value",
               textFields,
@@ -96,9 +104,13 @@ public class ParameterController {
                 description.updateJuliaConstant(
                         Double.parseDouble(fields.get(0).getText()),
                         Double.parseDouble(fields.get(1).getText()));
-              }, new HBox());
+                String fileName = fileNameField.getText().trim(); // Retrieve file name from the TextField
+                writeChangesToFile(feedbackTextArea, fileName);
+              },
+              new HBox(), fileNameField);
     } catch (Exception ex) {
       feedbackTextArea.appendText(AFFINE_ERROR);
+      ex.printStackTrace();
     }
   }
 
@@ -112,6 +124,7 @@ public class ParameterController {
               List.of(
                       new TextField(String.valueOf(description.getMinCoords().getX0())),
                       new TextField(String.valueOf(description.getMinCoords().getX1())));
+      TextField fileNameField = parameterElements.getTextField(); // create fileNameField here
       changeParameter(
               "Edit Min Coordinates",
               textFields,
@@ -121,9 +134,13 @@ public class ParameterController {
                         new Vector2D(
                                 Double.parseDouble(fields.get(0).getText()),
                                 Double.parseDouble(fields.get(1).getText())));
-              }, new HBox());
+                String fileName = fileNameField.getText().trim(); // Retrieve file name from the TextField
+                writeChangesToFile(feedbackTextArea, fileName);
+              },
+              new HBox(), fileNameField);
     } catch (Exception ex) {
       feedbackTextArea.appendText(FILE_ERROR);
+      ex.printStackTrace();
     }
   }
 
@@ -137,6 +154,7 @@ public class ParameterController {
               List.of(
                       new TextField(String.valueOf(description.getMaxCoords().getX0())),
                       new TextField(String.valueOf(description.getMaxCoords().getX1())));
+      TextField fileNameField = parameterElements.getTextField(); // create fileNameField here
       changeParameter(
               "Edit Max Coordinates",
               textFields,
@@ -146,9 +164,13 @@ public class ParameterController {
                         new Vector2D(
                                 Double.parseDouble(fields.get(0).getText()),
                                 Double.parseDouble(fields.get(1).getText())));
-              }, new HBox());
+                String fileName = fileNameField.getText().trim(); // Retrieve file name from the TextField
+                writeChangesToFile(feedbackTextArea, fileName);
+              },
+              new HBox(), fileNameField);
     } catch (Exception ex) {
       feedbackTextArea.appendText(FILE_ERROR);
+      ex.printStackTrace();
     }
   }
 
@@ -164,11 +186,9 @@ public class ParameterController {
       List<TextField> textFields =
               List.of(
                       new TextField(String.valueOf(vector[0].getX0())),
-                      new TextField(String.valueOf(vector[0].getX1()))
-              );
+                      new TextField(String.valueOf(vector[0].getX1())));
 
-      TextField fileNameField = new TextField();
-      fileNameField.setPromptText(ENTER_FILE_NAME);
+      TextField fileNameField = parameterElements.getTextField(); // create fileNameField here
 
       Button nextButton = nextTransformation(counter, vector, textFields);
 
@@ -185,11 +205,14 @@ public class ParameterController {
                         counter[0],
                         Double.parseDouble(fields.get(0).getText()),
                         Double.parseDouble(fields.get(1).getText()));
+                String fileName = fileNameField.getText().trim(); // Retrieve file name from the TextField
+                writeChangesToFile(feedbackTextArea, fileName);
               },
-              buttonBox);
+              buttonBox, fileNameField);
 
     } catch (Exception ex) {
       feedbackTextArea.appendText(JULIA_ERROR);
+      ex.printStackTrace();
     }
   }
 
@@ -207,11 +230,9 @@ public class ParameterController {
                       new TextField(String.valueOf(matrix[0].getA00())),
                       new TextField(String.valueOf(matrix[0].getA01())),
                       new TextField(String.valueOf(matrix[0].getA10())),
-                      new TextField(String.valueOf(matrix[0].getA11()))
-              );
+                      new TextField(String.valueOf(matrix[0].getA11())));
 
-      TextField fileNameField = new TextField();
-      fileNameField.setPromptText(ENTER_FILE_NAME);
+      TextField fileNameField = parameterElements.getTextField(); // create fileNameField here
 
       Button nextButton = nextTransformation(counter, matrix, textFields);
 
@@ -230,11 +251,14 @@ public class ParameterController {
                         Double.parseDouble(fields.get(1).getText()),
                         Double.parseDouble(fields.get(2).getText()),
                         Double.parseDouble(fields.get(3).getText()));
+                String fileName = fileNameField.getText().trim(); // Retrieve file name from the TextField
+                writeChangesToFile(feedbackTextArea, fileName);
               },
-              buttonBox);
+              buttonBox, fileNameField);
 
     } catch (Exception ex) {
       feedbackTextArea.appendText(JULIA_ERROR);
+      ex.printStackTrace();
     }
   }
 

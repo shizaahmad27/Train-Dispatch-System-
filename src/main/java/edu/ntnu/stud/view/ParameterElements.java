@@ -50,17 +50,7 @@ public class ParameterElements {
     Button submitButton = new Button("Submit Changes");
     submitButton.setOnAction(
             l -> {
-              String fileName = fileNameField.getText().trim();
-              if (!fileName.isEmpty()) {
-                // Save changes to a new file
-                action.accept(textFields, feedbackTextArea);
-                // writeChangesToFile(feedbackTextArea, fileName);
-              } else {
-                // Update the existing file
-                action.accept(textFields, feedbackTextArea);
-                feedbackTextArea.appendText("Changes updated in the existing file.\n");
-              }
-              editorStage.close();
+              action.accept(textFields, feedbackTextArea);
             });
     return submitButton;
   }
