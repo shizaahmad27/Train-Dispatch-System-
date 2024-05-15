@@ -13,13 +13,7 @@ import javafx.scene.layout.VBox;
 import java.util.List;
 import java.util.function.BiConsumer;
 
-public class ParameterElements {
-
-  private final TextArea feedbackTextArea;
-
-  public ParameterElements(TextArea feedbackTextArea) {
-    this.feedbackTextArea = feedbackTextArea;
-  }
+public record ParameterElements(TextArea feedbackTextArea) {
 
   public GridPane getGridPane(List<TextField> textFields) {
     GridPane grid = new GridPane();
@@ -33,11 +27,15 @@ public class ParameterElements {
     return grid;
   }
 
-  public VBox createVBox(HBox buttonBox, GridPane grid, TextField fileNameField,
-                         List<TextField> textFields, TextArea feedbackTextArea,
-                         BiConsumer<List<TextField>, TextArea> action) {
+  public VBox createVBox(
+      HBox buttonBox,
+      GridPane grid,
+      TextField fileNameField,
+      List<TextField> textFields,
+      TextArea feedbackTextArea,
+      BiConsumer<List<TextField>, TextArea> action) {
     Label instructions = getLabel();
-    Button submitButton = getSubmitButton(textFields, feedbackTextArea, action, fileNameField);
+    Button submitButton = getSubmitButton(textFields, feedbackTextArea, action);
     HBox fileBox = gethBox(new HBox(10, fileNameField, submitButton));
 
     VBox vbox = new VBox(10, instructions, grid, fileBox, buttonBox);
@@ -50,8 +48,10 @@ public class ParameterElements {
     return fileNameField;
   }
 
-  public Button getSubmitButton(List<TextField> textFields, TextArea feedbackTextArea,
-                                BiConsumer<List<TextField>, TextArea> action, TextField fileNameField) {
+  public Button getSubmitButton(
+      List<TextField> textFields,
+      TextArea feedbackTextArea,
+      BiConsumer<List<TextField>, TextArea> action) {
     Button submitButton = new Button("Submit Changes");
     submitButton.setOnAction(l -> action.accept(textFields, feedbackTextArea));
     return submitButton;
@@ -64,7 +64,8 @@ public class ParameterElements {
   }
 
   public Label getLabel() {
-    return new Label("To save changes in a new file, enter name.\nTo save in the read file, just press submit.");
+    return new Label(
+        "To save changes in a new file, enter name.\nTo save in the read file, just press submit.");
   }
 
   public Button createButton(String text) {
@@ -82,6 +83,4 @@ public class ParameterElements {
     prevButton.setOnAction(e -> action.accept(null, null));
     return prevButton;
   }
-
-  
 }
