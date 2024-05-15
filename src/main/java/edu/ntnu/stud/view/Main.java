@@ -2,6 +2,8 @@ package edu.ntnu.stud.view;
 
 import edu.ntnu.stud.controller.ActionController;
 import edu.ntnu.stud.controller.ParameterController;
+import edu.ntnu.stud.view.display.ChaosGameDisplay;
+import edu.ntnu.stud.view.panels.ParameterElements;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.TextArea;

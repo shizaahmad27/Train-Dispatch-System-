@@ -1,11 +1,11 @@
 package edu.ntnu.stud.controller;
 
-import edu.ntnu.stud.model.FileOperationException;
+import edu.ntnu.stud.model.exception.FileOperationException;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
-import edu.ntnu.stud.view.ParameterElements;
+import edu.ntnu.stud.view.panels.ParameterElements;
 import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;

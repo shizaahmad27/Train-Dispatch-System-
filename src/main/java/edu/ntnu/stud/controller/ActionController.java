@@ -1,6 +1,6 @@
 package edu.ntnu.stud.controller;
 
-import edu.ntnu.stud.model.FileOperationException;
+import edu.ntnu.stud.model.exception.FileOperationException;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;

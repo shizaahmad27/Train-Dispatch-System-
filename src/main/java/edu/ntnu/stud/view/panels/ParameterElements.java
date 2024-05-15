@@ -1,4 +1,4 @@
-package edu.ntnu.stud.view;
+package edu.ntnu.stud.view.panels;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;

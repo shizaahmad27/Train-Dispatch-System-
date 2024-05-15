@@ -1,6 +1,6 @@
 package edu.ntnu.stud.model.chaosGame;
 
-import edu.ntnu.stud.model.FileOperationException;
+import edu.ntnu.stud.model.exception.FileOperationException;
 import edu.ntnu.stud.model.validators.ExceptionValidator;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;

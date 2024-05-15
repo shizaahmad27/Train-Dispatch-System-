@@ -1,6 +1,5 @@
-package edu.ntnu.stud.view;
+package edu.ntnu.stud.view.panels;
 import edu.ntnu.stud.controller.ActionController;
-import edu.ntnu.stud.controller.ParameterController;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
