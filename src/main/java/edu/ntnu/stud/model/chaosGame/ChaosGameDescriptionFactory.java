@@ -1,19 +1,10 @@
 package edu.ntnu.stud.model.chaosGame;
-import edu.ntnu.stud.model.interfaces.Transform2D;
-import edu.ntnu.stud.model.math.Complex;
-import edu.ntnu.stud.model.math.Matrix2x2;
-import edu.ntnu.stud.model.math.Vector2D;
-import edu.ntnu.stud.model.transformation.AffineTransform2D;
-import edu.ntnu.stud.model.transformation.JuliaTransform;
-
 import java.io.FileNotFoundException;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * A factory for creating ChaosGameDescription objects.
  * The class can create a few predefined fractals.
- * author: Shiza Ahmad
+ * @author: Shiza Ahmad
  */
 
 public class ChaosGameDescriptionFactory {

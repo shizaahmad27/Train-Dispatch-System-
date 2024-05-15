@@ -39,7 +39,7 @@ public class ChaosGameDisplay implements ChaosGameObserver {
                     description,
                     new ChaosGameCanvas(WIDTH, HEIGHT, new Vector2D(-1, -1), new Vector2D(1, 1)));
     this.chaosGame.addObserver(this);
-    this.panelCreator = new PanelCreator(actionController, parameterController);
+    this.panelCreator = new PanelCreator(actionController);
     createDisplayLayout();
   }
 

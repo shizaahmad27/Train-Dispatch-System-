@@ -85,7 +85,7 @@ public class ActionController {
   }
 
   private void updateUI(TextArea feedbackTextArea, Button... controls) {
-    setControlVisibility(true, controls);
+    setControlVisibility(controls);
     updateFeedback(feedbackTextArea, "File loaded successfully.");
   }
 
@@ -193,9 +193,9 @@ public class ActionController {
     feedbackTextArea.appendText(message + "\n");
   }
 
-  private void setControlVisibility(boolean visible, Button... buttons) {
+  private void setControlVisibility(Button... buttons) {
     for (Button button : buttons) {
-      button.setVisible(visible);
+      button.setVisible(true);
     }
   }
 

@@ -14,8 +14,7 @@ import javafx.scene.text.Text;
 import java.io.File;
 
 public class PanelCreator {
-  private static ActionController actionController;
-  private final ParameterController parameterController;
+  private final ActionController actionController;
 
   private static File folder;
   private static Button changeMatrix;
@@ -37,9 +36,8 @@ public class PanelCreator {
 
   private ImageView imageView;
 
-  public PanelCreator(ActionController actionController, ParameterController parameterController) {
+  public PanelCreator(ActionController actionController) {
     this.actionController = actionController;
-    this.parameterController = parameterController;
   }
 
   public Button getConfirmNameEmptyFractalFile() {
@@ -255,7 +253,7 @@ public class PanelCreator {
     return controlVBox2;
   }
 
-  private static VBox createPredifinedBox() {
+  private VBox createPredifinedBox() {
     displayFractalsCombo = new ComboBox<>();
     displayFractalsCombo.setPrefSize(245, 25);
     displayFractalsCombo.setPromptText("Display predefined fractals");
