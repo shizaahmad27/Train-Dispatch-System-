@@ -5,9 +5,8 @@ import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
+import edu.ntnu.stud.view.ParameterElements;
 import javafx.application.Platform;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -28,8 +27,14 @@ public class ParameterController {
   private static final String AFFINE_ERROR = "Affine txt does not include the required values\n";
   private static final String FILE_ERROR = "An error occurred while writing to the file";
   private final ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
+  private ParameterElements parameterElements;
   private ChaosGameDescription description;
   private final Stage editorStage = new Stage();
+
+  // Constructor
+  public ParameterController(ParameterElements parameterElements) {
+    this.parameterElements = parameterElements;
+  }
 
   public void setDescription(ChaosGameDescription description) {
     this.description = description;
@@ -43,41 +48,17 @@ public class ParameterController {
     editorStage.setTitle(title);
     editorStage.setAlwaysOnTop(true);
 
-    GridPane grid = new GridPane();
-    grid.setHgap(10);
-    grid.setVgap(10);
-    grid.setPadding(new Insets(10, 10, 10, 10));
+    GridPane grid = parameterElements.getGridPane(textFields);
 
-    for (int i = 0; i < textFields.size(); i++) {
-      grid.add(textFields.get(i), i % 2, i / 2);
-    }
+    Label instructions = parameterElements.getLabel();
 
-    Label instructions = new Label("To save changes in a new file, enter name.\nTo save in the read file, just press submit.");
+    TextField fileNameField = parameterElements.getTextField();
 
-    TextField fileNameField = new TextField();
-    fileNameField.setPromptText("Enter file name");
+    Button submitButton = parameterElements.getSubmitButton(textFields, feedbackTextArea, action, fileNameField);
 
-    Button submitButton = new Button("Submit Changes");
-    submitButton.setOnAction(
-            l -> {
-              String fileName = fileNameField.getText().trim();
-              if (!fileName.isEmpty()) {
-                // Save changes to a new file
-                action.accept(textFields, feedbackTextArea);
-                writeChangesToFile(feedbackTextArea, fileName);
-              } else {
-                // Update the existing file
-                action.accept(textFields, feedbackTextArea);
-                feedbackTextArea.appendText("Changes updated in the existing file.\n");
-              }
-              editorStage.close();
-            });
+    HBox fileBox = parameterElements.gethBox(new HBox(10, fileNameField, submitButton));
 
-    HBox fileBox = new HBox(10, fileNameField, submitButton);
-    fileBox.setAlignment(Pos.CENTER);
-
-    VBox vbox = new VBox(10, instructions, grid, fileBox, buttonBox);
-    vbox.setAlignment(Pos.CENTER);
+    VBox vbox = parameterElements.getvBox(buttonBox, instructions, grid, fileBox);
 
     editorStage.setScene(new Scene(vbox));
 
@@ -99,12 +80,14 @@ public class ParameterController {
 
   public void changeConstantC(TextArea feedbackTextArea) {
     try {
+      if (description == null || description.getJuliaConstant() == null) {
+        throw new IllegalArgumentException("Description or Julia constant is not initialized.");
+      }
+
       List<TextField> textFields =
               List.of(
                       new TextField(String.valueOf(description.getJuliaConstant().getX0())),
                       new TextField(String.valueOf(description.getJuliaConstant().getX1())));
-      TextField fileNameField = new TextField();
-      fileNameField.setPromptText("Enter file name");
       changeParameter(
               "Edit Constant C Value",
               textFields,
@@ -121,12 +104,14 @@ public class ParameterController {
 
   public void changeMinCoords(TextArea feedbackTextArea) {
     try {
+      if (description == null || description.getMinCoords() == null) {
+        throw new IllegalArgumentException("Description or min coordinates are not initialized.");
+      }
+
       List<TextField> textFields =
               List.of(
                       new TextField(String.valueOf(description.getMinCoords().getX0())),
                       new TextField(String.valueOf(description.getMinCoords().getX1())));
-      TextField fileNameField = new TextField();
-      fileNameField.setPromptText(ENTER_FILE_NAME);
       changeParameter(
               "Edit Min Coordinates",
               textFields,
@@ -144,12 +129,14 @@ public class ParameterController {
 
   public void changeMaxCoords(TextArea feedbackTextArea) {
     try {
+      if (description == null || description.getMaxCoords() == null) {
+        throw new IllegalArgumentException("Description or max coordinates are not initialized.");
+      }
+
       List<TextField> textFields =
               List.of(
                       new TextField(String.valueOf(description.getMaxCoords().getX0())),
                       new TextField(String.valueOf(description.getMaxCoords().getX1())));
-      TextField fileNameField = new TextField();
-      fileNameField.setPromptText(ENTER_FILE_NAME);
       changeParameter(
               "Edit Max Coordinates",
               textFields,
@@ -167,6 +154,10 @@ public class ParameterController {
 
   public void changeVector(TextArea feedbackTextArea) {
     try {
+      if (description == null || description.getVector(0) == null) {
+        throw new IllegalArgumentException("Description or vector is not initialized.");
+      }
+
       int[] counter = {0};
       Vector2D[] vector = {description.getVector(counter[0])};
 
@@ -183,9 +174,7 @@ public class ParameterController {
 
       Button prevButton = prevTransformation(counter, vector, textFields);
 
-      // Create a HBox to hold the buttons
-      HBox buttonBox = new HBox(10, nextButton, prevButton);
-      buttonBox.setAlignment(Pos.CENTER);
+      HBox buttonBox = parameterElements.gethBox(new HBox(10, nextButton, prevButton));
 
       changeParameter(
               "Edit Vector Values",
@@ -206,6 +195,10 @@ public class ParameterController {
 
   public void changeMatrix(TextArea feedbackTextArea) {
     try {
+      if (description == null || description.getMatrix() == null || description.getMatrix().isEmpty()) {
+        throw new IllegalArgumentException("Description or matrix is not initialized.");
+      }
+
       int[] counter = {0};
       Matrix2x2[] matrix = {description.getMatrix().get(counter[0])};
 
@@ -224,9 +217,7 @@ public class ParameterController {
 
       Button prevButton = prevTransformation(counter, matrix, textFields);
 
-      // Create a HBox to hold the buttons
-      HBox buttonBox = new HBox(10, nextButton, prevButton);
-      buttonBox.setAlignment(Pos.CENTER);
+      HBox buttonBox = parameterElements.gethBox(new HBox(10, nextButton, prevButton));
 
       changeParameter(
               "Edit Matrix Values",
