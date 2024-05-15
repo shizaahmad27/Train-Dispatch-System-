@@ -41,7 +41,7 @@ public class ChaosGameFileHandler {
                 }
               });
       ChaosGameDescription description = new ChaosGameDescription(minCoords, maxCoords, transforms);
-      description.setFilePath(path); // Set the original file path
+      description.setFilePath(path);
       return description;
     } catch (FileNotFoundException e) {
       ExceptionValidator.logException(e, "File not found: " + path);
@@ -71,20 +71,24 @@ public class ChaosGameFileHandler {
 
       writer.flush();
     } catch (IOException e) {
-      ExceptionValidator.logException(e, "An error occurred while writing to the file: " + path);
-      throw new FileOperationException("An error occurred while writing to the file: " + path, e);
+      throwException(e, "An error occurred while writing to the file: ", path);
     }
   }
 
+  private static void throwException(IOException e, String x, String path) throws FileOperationException {
+    ExceptionValidator.logException(e, x + path);
+    throw new FileOperationException(x + path, e);
+  }
+
   public void writeToExistingFile(ChaosGameDescription description, String path) throws FileOperationException {
+    //TODO: extract this into validator method
     if (path == null || path.isEmpty()) {
       throw new FileOperationException("File path is null or empty.");
     }
     try {
       writeToFile(description, path);
     } catch (FileOperationException e) {
-      ExceptionValidator.logException(e, "An error occurred while writing to the existing file: " + path);
-      throw new FileOperationException("An error occurred while writing to the existing file: " + path, e);
+      throwException(e, "An error occurred while writing to the  file: ", path);
     }
   }
 

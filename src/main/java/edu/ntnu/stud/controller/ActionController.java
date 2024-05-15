@@ -82,13 +82,13 @@ public class ActionController {
     updateFeedback(feedbackTextArea, "File loaded successfully.");
   }
 
-  public static File getFiles(ComboBox<String> fileComboBox) {
+  public File getFiles(ComboBox<String> fileComboBox) {
     List<String> files = listFilesInDirectory(TEXT_FILES_DIR, name -> name.endsWith(".txt"));
     files.forEach(fileComboBox.getItems()::add);
     return new File(TEXT_FILES_DIR);
   }
 
-  public static List<String> listFilesInDirectory(String directory, Predicate<String> filter) {
+  public List<String> listFilesInDirectory(String directory, Predicate<String> filter) {
     File folder = new File(directory);
     return Arrays.stream(Optional.ofNullable(folder.listFiles()).orElse(new File[0]))
             .filter(File::isFile)
@@ -106,6 +106,7 @@ public class ActionController {
     String newFileName = emptyFractalName.getText();
     if (selectedFractalType != null && newFileName != null && !newFileName.isEmpty()) {
       String fractalFilePath = TEXT_FILES_DIR + selectedFractalType.toLowerCase() + ".txt";
+
       try {
         ChaosGameDescription description = chaosGameFileHandler.readFromFile(fractalFilePath);
         updateValues(description);

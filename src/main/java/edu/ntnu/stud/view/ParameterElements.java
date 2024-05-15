@@ -9,14 +9,12 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 
 import java.util.List;
 import java.util.function.BiConsumer;
 
 public class ParameterElements {
 
-  private final Stage editorStage = new Stage();
   private final TextArea feedbackTextArea;
 
   public ParameterElements(TextArea feedbackTextArea) {
@@ -35,7 +33,13 @@ public class ParameterElements {
     return grid;
   }
 
-  public VBox getvBox(HBox buttonBox, Label instructions, GridPane grid, HBox fileBox) {
+  public VBox createVBox(HBox buttonBox, GridPane grid, TextField fileNameField,
+                         List<TextField> textFields, TextArea feedbackTextArea,
+                         BiConsumer<List<TextField>, TextArea> action) {
+    Label instructions = getLabel();
+    Button submitButton = getSubmitButton(textFields, feedbackTextArea, action, fileNameField);
+    HBox fileBox = gethBox(new HBox(10, fileNameField, submitButton));
+
     VBox vbox = new VBox(10, instructions, grid, fileBox, buttonBox);
     vbox.setAlignment(Pos.CENTER);
     return vbox;
@@ -46,12 +50,10 @@ public class ParameterElements {
     return fileNameField;
   }
 
-  public Button getSubmitButton(List<TextField> textFields, TextArea feedbackTextArea, BiConsumer<List<TextField>, TextArea> action, TextField fileNameField) {
+  public Button getSubmitButton(List<TextField> textFields, TextArea feedbackTextArea,
+                                BiConsumer<List<TextField>, TextArea> action, TextField fileNameField) {
     Button submitButton = new Button("Submit Changes");
-    submitButton.setOnAction(
-            l -> {
-              action.accept(textFields, feedbackTextArea);
-            });
+    submitButton.setOnAction(l -> action.accept(textFields, feedbackTextArea));
     return submitButton;
   }
 
@@ -63,5 +65,21 @@ public class ParameterElements {
 
   public Label getLabel() {
     return new Label("To save changes in a new file, enter name.\nTo save in the read file, just press submit.");
+  }
+
+  public Button createButton(String text) {
+    return new Button(text);
+  }
+
+  public Button createNextTransformationButton(BiConsumer<Void, Void> action) {
+    Button nextButton = createButton("Next Transformation");
+    nextButton.setOnAction(e -> action.accept(null, null));
+    return nextButton;
+  }
+
+  public Button createPrevTransformationButton(BiConsumer<Void, Void> action) {
+    Button prevButton = createButton("Previous Transformation");
+    prevButton.setOnAction(e -> action.accept(null, null));
+    return prevButton;
   }
 }
