@@ -1,11 +1,10 @@
 package edu.ntnu.stud.model.chaosGame;
 import java.io.FileNotFoundException;
 
-
 /**
  * A factory for creating ChaosGameDescription objects.
  * The class can create a few predefined fractals.
- * author: Shiza Ahmad
+ * @author: Shiza Ahmad
  */
 
 public class ChaosGameDescriptionFactory {
@@ -16,7 +15,7 @@ public class ChaosGameDescriptionFactory {
      * Switch method for choosing the fractal to be generated.
      */
 
-    public static ChaosGameDescription createFractal(String fractalType) {
+    public static ChaosGameDescription createFractal(String fractalType) throws FileNotFoundException {
         ChaosGameDescription description;
         switch (fractalType) {
             case "JULIA" -> description = createJulia();
@@ -31,27 +30,17 @@ public class ChaosGameDescriptionFactory {
          * Create a new ChaosGameDescription object for the Sierpinski triangle fractal.
          * @return a new ChaosGameDescription object for the Sierpinski triangle fractal.
          */
-        public static ChaosGameDescription createSierpinskiTriangle() {
-            try {
-                return fileHandler.readFromFile("src/main/resources/textFiles/sierpinski.txt");
-            } catch (FileNotFoundException e) {
-                e.printStackTrace();
-                return null;
-            }
-        }
+    public static ChaosGameDescription createSierpinskiTriangle() throws FileNotFoundException {
+        return fileHandler.readFromFile("src/main/resources/textFiles/sierpinski.txt");
+    }
 
-        /**
+    /**
          * Create a new ChaosGameDescription object for the Barnsley fern fractal.
          * @return a new ChaosGameDescription object for the Barnsley fern fractal.
          */
 
-        private static ChaosGameDescription createBarnsleyFern(){
-            try {
-                return fileHandler.readFromFile("src/main/resources/textFiles/barnsley.txt");
-            } catch (FileNotFoundException e) {
-                e.printStackTrace();
-                return null;
-            }
+        private static ChaosGameDescription createBarnsleyFern() throws FileNotFoundException{
+            return fileHandler.readFromFile("src/main/resources/textFiles/barnsley.txt");
         }
 
 
@@ -59,13 +48,9 @@ public class ChaosGameDescriptionFactory {
      * Method that generates a julia fractal from a given point.
      * @return a new ChaosGameDescription object for the Julia fractal.
      */
-        private static ChaosGameDescription createJulia(){
-            try {
-                return fileHandler.readFromFile("src/main/resources/textFiles/julia.txt");
-            } catch (FileNotFoundException e) {
-                e.printStackTrace();
-                return null;
-            }
+        private static ChaosGameDescription createJulia() throws FileNotFoundException{
+            return fileHandler.readFromFile("src/main/resources/textFiles/julia.txt");
+
         }
 
 }

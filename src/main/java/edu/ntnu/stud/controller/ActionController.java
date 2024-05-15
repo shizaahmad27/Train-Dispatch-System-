@@ -1,6 +1,11 @@
 package edu.ntnu.stud.controller;
 
 import edu.ntnu.stud.model.FileOperationException;
+import edu.ntnu.stud.model.interfaces.Transform2D;
+import edu.ntnu.stud.model.math.Complex;
+import edu.ntnu.stud.model.math.Matrix2x2;
+import edu.ntnu.stud.model.transformation.AffineTransform2D;
+import edu.ntnu.stud.model.transformation.JuliaTransform;
 import edu.ntnu.stud.model.validators.ExceptionValidator;
 import edu.ntnu.stud.model.chaosGame.ChaosGame;
 import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
@@ -13,8 +18,10 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
 
 import java.io.*;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -51,7 +58,7 @@ public class ActionController {
     String selectedFileName = fileComboBox.getValue();
     File file = new File(folder.getAbsolutePath() + "/" + selectedFileName);
     if (validateAndLoadFile(file, feedbackTextArea)) {
-      parameterController.setDescription(this.description); // set the description in ParameterController
+      parameterController.setDescription(this.description, file.getAbsolutePath()); // set the description and originalFilePath in ParameterController
       initializeCanvasAndGame();
       updateUI(feedbackTextArea, changeMatrix, changeVector, changeMaxCoords, changeMinCoords, changeConstantC);
     }
@@ -78,17 +85,17 @@ public class ActionController {
   }
 
   private void updateUI(TextArea feedbackTextArea, Button... controls) {
-    setControlVisibility(true, controls);
+    setControlVisibility(controls);
     updateFeedback(feedbackTextArea, "File loaded successfully.");
   }
 
-  public static File getFiles(ComboBox<String> fileComboBox) {
+  public File getFiles(ComboBox<String> fileComboBox) {
     List<String> files = listFilesInDirectory(TEXT_FILES_DIR, name -> name.endsWith(".txt"));
     files.forEach(fileComboBox.getItems()::add);
     return new File(TEXT_FILES_DIR);
   }
 
-  public static List<String> listFilesInDirectory(String directory, Predicate<String> filter) {
+  public List<String> listFilesInDirectory(String directory, Predicate<String> filter) {
     File folder = new File(directory);
     return Arrays.stream(Optional.ofNullable(folder.listFiles()).orElse(new File[0]))
             .filter(File::isFile)
@@ -101,18 +108,32 @@ public class ActionController {
           ComboBox<String> fileComboBox,
           TextArea feedbackTextArea,
           ComboBox<String> createEmptyFractalCombo,
-          TextField emptyFractalName) {
+          TextField emptyFractalName,
+          TextField numTransformationsField) {
+
     String selectedFractalType = createEmptyFractalCombo.getValue();
     String newFileName = emptyFractalName.getText();
+
     if (selectedFractalType != null && newFileName != null && !newFileName.isEmpty()) {
-      String fractalFilePath = TEXT_FILES_DIR + selectedFractalType.toLowerCase() + ".txt";
+      String newFilePath = TEXT_FILES_DIR + newFileName + ".txt";
+      ChaosGameDescription description = null;
+
       try {
-        ChaosGameDescription description = chaosGameFileHandler.readFromFile(fractalFilePath);
-        updateValues(description);
-        chaosGameFileHandler.writeToFile(description, TEXT_FILES_DIR + newFileName + ".txt");
-        updateFeedback(feedbackTextArea, "New fractal file created successfully: " + newFileName + ".txt");
-        updateFileComboBox(fileComboBox);
-      } catch (FileOperationException | FileNotFoundException e) {
+        if ("Affine".equalsIgnoreCase(selectedFractalType)) {
+          int numTransformations = Integer.parseInt(numTransformationsField.getText());
+          description = createEmptyAffineDescription(numTransformations);
+        } else if ("Julia".equalsIgnoreCase(selectedFractalType)) {
+          description = createEmptyJuliaDescription();
+        }
+
+        if (description != null) {
+          chaosGameFileHandler.writeToFile(description, newFilePath);
+          updateFeedback(feedbackTextArea, "New fractal file created successfully: " + newFileName + ".txt");
+          updateFileComboBox(fileComboBox);
+        }
+      } catch (NumberFormatException e) {
+        updateFeedback(feedbackTextArea, "Invalid number of transformations entered.");
+      } catch (FileOperationException e) {
         handleFileOperationError(e, feedbackTextArea, newFileName);
       }
     } else {
@@ -120,13 +141,25 @@ public class ActionController {
     }
   }
 
-  private static void updateValues(ChaosGameDescription description) {
-    description.updateMatrix(0, 0, 0, 0);
-    description.updateVector(0, 0);
-    description.updateJuliaConstant(0, 0);
-    description.setMinCoords(new Vector2D(0, 0));
-    description.setMaxCoords(new Vector2D(0, 0));
+
+  private ChaosGameDescription createEmptyAffineDescription(int numTransformations) {
+    Vector2D minCoords = new Vector2D(0.0, 0.0);
+    Vector2D maxCoords = new Vector2D(1.0, 1.0);
+    List<Transform2D> transforms = new ArrayList<>();
+    for (int i = 0; i < numTransformations; i++) {
+      transforms.add(new AffineTransform2D(new Matrix2x2(0.0, 0.0, 0.0, 0.0), new Vector2D(0.0, 0.0)));
+    }
+    return new ChaosGameDescription(minCoords, maxCoords, transforms);
   }
+
+  private ChaosGameDescription createEmptyJuliaDescription() {
+    Vector2D minCoords = new Vector2D(0.0, 0.0);
+    Vector2D maxCoords = new Vector2D(1.0, 1.0);
+    List<Transform2D> transforms = new ArrayList<>();
+    transforms.add(new JuliaTransform(new Complex(0.0, 0.0), 0));
+    return new ChaosGameDescription(minCoords, maxCoords, transforms);
+  }
+
 
   public void displayFractalsCombo(TextArea feedbackTextArea, ImageView imageView, ComboBox<String> displayFractalsCombo) {
     String selectedFractal = displayFractalsCombo.getValue();
@@ -160,9 +193,9 @@ public class ActionController {
     feedbackTextArea.appendText(message + "\n");
   }
 
-  private void setControlVisibility(boolean visible, Button... buttons) {
+  private void setControlVisibility(Button... buttons) {
     for (Button button : buttons) {
-      button.setVisible(visible);
+      button.setVisible(true);
     }
   }
 
@@ -179,4 +212,20 @@ public class ActionController {
       }
     });
   }
-}
+
+  public void createEmptyFractalComboAction(ComboBox<String> createEmptyFractalCombo, HBox nameNumField, TextField numTransformationsField) {
+    String selectedType = createEmptyFractalCombo.getValue();
+    if ("Affine".equals(selectedType)) {
+      numTransformationsField.setVisible(true);
+      if (!nameNumField.getChildren().contains(numTransformationsField)) {
+        nameNumField.getChildren().add(numTransformationsField);
+      }
+    } else {
+      numTransformationsField.setVisible(false);
+      nameNumField.getChildren().remove(numTransformationsField);
+    }
+  }
+  }
+
+
+

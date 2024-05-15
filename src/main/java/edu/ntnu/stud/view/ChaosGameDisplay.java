@@ -9,20 +9,9 @@ import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
 import edu.ntnu.stud.model.interfaces.ChaosGameObserver;
 import edu.ntnu.stud.model.math.Vector2D;
-import javafx.geometry.Insets;
-import javafx.geometry.Orientation;
-import javafx.geometry.Pos;
-
-import javafx.scene.control.*;
-
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
-import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
-import java.io.File;
 import java.util.ArrayList;
 
 public class ChaosGameDisplay implements ChaosGameObserver {
@@ -34,28 +23,8 @@ public class ChaosGameDisplay implements ChaosGameObserver {
   private final ParameterController parameterController;
   private final ChaosGame chaosGame;
   private AnchorPane layout;
-  private ComboBox<String> displayFractalsCombo;
-  private ComboBox<String> fileComboBox;
-  private ComboBox<String> createEmptyFractalCombo;
-  private Button confirmButton;
-  private Button confirmNameButton;
-  private Button confirmIterationsButton;
-  private Button printAsciiButton;
-  private Button clearCanvasButton;
-  private Button exitButton;
-  private Button changeMatrix;
-  private Button changeVector;
-  private Button changeConstantC;
-  private Button changeMinCoords;
-  private Button changeMaxCoords;
-  private TextArea feedbackTextArea;
-  private TextField iterationsField;
-  private TextField emptyFractalName;
-  private ImageView imageView;
-  private File folder;
   private final PanelCreator panelCreator;
   private final BottomPanel bottomPanel = new BottomPanel();
-  private final FeedbackPanel feedbackPanel = new FeedbackPanel();
 
   // todo: fix this constructor somehow
   public ChaosGameDisplay(ActionController actionController, ParameterController parameterController) {
@@ -70,7 +39,7 @@ public class ChaosGameDisplay implements ChaosGameObserver {
                     description,
                     new ChaosGameCanvas(WIDTH, HEIGHT, new Vector2D(-1, -1), new Vector2D(1, 1)));
     this.chaosGame.addObserver(this);
-    this.panelCreator = new PanelCreator(actionController, parameterController);
+    this.panelCreator = new PanelCreator(actionController);
     createDisplayLayout();
   }
 
@@ -90,7 +59,6 @@ public class ChaosGameDisplay implements ChaosGameObserver {
     AnchorPane.setBottomAnchor(contentHBox, 0.0);
     AnchorPane.setLeftAnchor(contentHBox, 0.0);
     AnchorPane.setRightAnchor(contentHBox, 0.0);
-    panelCreator.createEmptyFractalBox(); // Initialize confirmNameButton
 
     setOnActions();
   }
@@ -108,7 +76,7 @@ public class ChaosGameDisplay implements ChaosGameObserver {
     setParameterActions();
   }
   private void setFileActions() {
-    panelCreator.getConfirmNameButton().setOnAction(e -> chaosGame.notifyObservers("CREATE_FILE"));
+    panelCreator.getConfirmNameEmptyFractalFile().setOnAction(e -> chaosGame.notifyObservers("CREATE_FILE"));
     panelCreator.getConfirmButton().setOnAction(e -> chaosGame.notifyObservers("READ_FILE"));
   }
 
@@ -142,8 +110,12 @@ public class ChaosGameDisplay implements ChaosGameObserver {
     switch (action) {
       case "CREATE_FILE":
         actionController.confirmNameButton(
-                panelCreator.getFileComboBox(), panelCreator.getFeedbackTextArea(),
-                panelCreator.getCreateEmptyFractalCombo(), panelCreator.getEmptyFractalName());
+                panelCreator.getFileComboBox(),
+                panelCreator.getFeedbackTextArea(),
+                panelCreator.getCreateEmptyFractalCombo(),
+                panelCreator.getEmptyFractalName(),
+                panelCreator.getNumTransformationsField()
+        );
         break;
       case "READ_FILE":
         actionController.confirmButton(

@@ -9,7 +9,6 @@ import edu.ntnu.stud.model.interfaces.Transform2D;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Vector;
 
 /**
  * The class ChaosGameDescription represents a description of everything needed
@@ -20,8 +19,8 @@ import java.util.Vector;
 public class ChaosGameDescription {
   private Vector2D minCoords;
   private Vector2D maxCoords;
-
   private final List<Transform2D> transforms;
+  private String filePath; // Add this field
 
   /**
    * Constructs a new ChaosGameDescription with the given minimum and maximum coordinates,
@@ -36,6 +35,7 @@ public class ChaosGameDescription {
     this.maxCoords = maxCoords;
     this.transforms = transforms;
   }
+
 
   /**
    * Get-method for the minimum coordinates.
@@ -64,36 +64,49 @@ public class ChaosGameDescription {
     return transforms;
   }
 
-
   /**
    * Set-method for the minimum coordinates.
    * @param minCoords the minimum coordinates
    */
+  public void setMinCoords(Vector2D minCoords) {
+    this.minCoords = minCoords;
+  }
 
-    public void setMinCoords(Vector2D minCoords) {
-        this.minCoords = minCoords;
+  /**
+   * Set-method for the maximum coordinates.
+   * @param maxCoords the maximum coordinates
+   */
+  public void setMaxCoords(Vector2D maxCoords) {
+    this.maxCoords = maxCoords;
+  }
+
+  public String getFilePath() {
+    return filePath;
+  }
+
+  public void setFilePath(String filePath) {
+    this.filePath = filePath;
+  }
+
+  public List<Matrix2x2> getMatrix() {
+    List<Matrix2x2> matrices = new ArrayList<>();
+    for (Transform2D transform : this.transforms) {
+      if (transform instanceof AffineTransform2D affine) {
+        matrices.add(affine.getMatrix());
+      }
     }
+    return matrices;
+  }
 
-    /**
-     * Set-method for the maximum coordinates.
-     * @param maxCoords the maximum coordinates
-     */
-
-    public void setMaxCoords(Vector2D maxCoords) {
-        this.maxCoords = maxCoords;
+  public List<Vector2D> getVectors() {
+    List<Vector2D> vectors = new ArrayList<>();
+    for (Transform2D transform : this.transforms) {
+      if (transform instanceof AffineTransform2D affine) {
+        vectors.add(affine.getVector());
+      }
     }
-
-
-    public List<Matrix2x2> getMatrix() {
-      List<Matrix2x2> matrices = new ArrayList<>();
-        for (Transform2D transform : this.transforms) {
-            if (transform instanceof AffineTransform2D affine) {
-                matrices.add(affine.getMatrix());
-
-            }
-        }
-        return matrices;
-    }
+    return vectors;
+  }
 
   public void updateJuliaConstant(double realPart, double imaginaryPart) {
     for (Transform2D transform : this.transforms) {
@@ -111,30 +124,32 @@ public class ChaosGameDescription {
     }
     return null;
   }
-  public void updateMatrix(double a, double b, double c, double d) {
-    for (Transform2D transform : this.transforms) {
+
+  public void updateMatrix(int index, double a, double b, double c, double d) {
+    if (index >= 0 && index < transforms.size()) {
+      Transform2D transform = transforms.get(index);
       if (transform instanceof AffineTransform2D affine) {
         affine.setMatrix(new Matrix2x2(a, b, c, d));
       }
     }
   }
 
-
-  public void updateVector(double x, double y) {
-    for (Transform2D transform : this.transforms) {
+  public void updateVector(int index, double x, double y) {
+    if (index >= 0 && index < transforms.size()) {
+      Transform2D transform = transforms.get(index);
       if (transform instanceof AffineTransform2D affine) {
         affine.setVector(new Vector2D(x, y));
       }
     }
   }
 
-  public Vector2D getVector(){
-      for(Transform2D transform : this.transforms){
-          if(transform instanceof AffineTransform2D affine){
-              return affine.getVector();
-          }
+  public Vector2D getVector(int index) {
+    if (index >= 0 && index < transforms.size()) {
+      Transform2D transform = transforms.get(index);
+      if (transform instanceof AffineTransform2D affine) {
+        return affine.getVector();
       }
-      return null;
+    }
+    return null;
   }
 }
-
