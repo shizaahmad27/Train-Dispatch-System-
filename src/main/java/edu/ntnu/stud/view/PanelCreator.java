@@ -31,8 +31,9 @@ public class PanelCreator {
   private static Button printAsciiButton;
   private static ComboBox<String> createEmptyFractalCombo;
   private static TextField emptyFractalName;
-  private Button confirmNameButton;
+  private Button confirmNameEmptyFractalFile;
   private TextArea feedbackTextArea;
+  private TextField numTransformationsField;
 
   private ImageView imageView;
 
@@ -41,8 +42,8 @@ public class PanelCreator {
     this.parameterController = parameterController;
   }
 
-  public Button getConfirmNameButton() {
-    return confirmNameButton;
+  public Button getConfirmNameEmptyFractalFile() {
+    return confirmNameEmptyFractalFile;
   }
 
   public Button getConfirmButton() {
@@ -102,6 +103,9 @@ public class PanelCreator {
     return iterationsField;
   }
 
+  public TextField getNumTransformationsField() {
+    return numTransformationsField;
+  }
 
   public ImageView getImageView() {
     return imageView;
@@ -315,31 +319,52 @@ public class PanelCreator {
   }
 
   public VBox createEmptyFractalBox() {
-    Text createText = new Text("Create empty fractal file: ");
-    createText.setFill(Color.WHITE);
-    createText.setFont(new Font(15));
+    createEmptyFractalComboBox();
 
+    HBox nameNumField = new HBox(20);
+    nameNumField.setAlignment(Pos.CENTER);
+
+    emptyFractalName = new TextField();
+    emptyFractalName.setMaxWidth(210);
+    emptyFractalName.setPromptText("Name of new file");
+
+    numTransformationsTextField();
+
+    nameNumField.getChildren().add(emptyFractalName);
+
+    createEmptyFractalCombo.setOnAction(e -> {
+      actionController.createEmptyFractalComboAction(createEmptyFractalCombo, nameNumField, numTransformationsField);
+    });
+
+    confirmButton();
+
+    VBox createEmptyFractalBox = new VBox(20);
+    createEmptyFractalBox.setAlignment(Pos.CENTER);
+    createEmptyFractalBox.getChildren().addAll(createEmptyFractalCombo, nameNumField, confirmNameEmptyFractalFile);
+
+    return createEmptyFractalBox;
+  }
+
+  private void confirmButton() {
+    confirmNameEmptyFractalFile = new Button("Confirm new fractal file");
+    confirmNameEmptyFractalFile.setStyle(
+            "-fx-background-color: rgba(20,56,22,0.9); -fx-text-fill: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 0);");
+    confirmNameEmptyFractalFile.setPrefWidth(220);
+  }
+
+  private void numTransformationsTextField() {
+    numTransformationsField = new TextField();
+    numTransformationsField.setMaxWidth(210);
+    numTransformationsField.setPromptText("Number of transformations");
+    numTransformationsField.setVisible(false);
+  }
+
+
+  private static void createEmptyFractalComboBox() {
     createEmptyFractalCombo = new ComboBox<>();
     createEmptyFractalCombo.setPrefSize(210, 25);
     createEmptyFractalCombo.setPromptText("Create empty fractal");
     createEmptyFractalCombo.getItems().addAll("Julia", "Affine");
-
-    emptyFractalName = new TextField();
-    emptyFractalName.setMaxWidth(210);
-    emptyFractalName.setPromptText("Enter the name of the empty fractal file");
-
-    confirmNameButton = new Button("Confirm new fractal file");
-    confirmNameButton.setStyle(
-            "-fx-background-color: rgba(20,56,22,0.9); -fx-text-fill: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 0);");
-    confirmNameButton.setPrefWidth(220);
-
-    VBox createEmptyFractalBox = new VBox(20);
-    createEmptyFractalBox.setAlignment(Pos.CENTER);
-    createEmptyFractalBox
-            .getChildren()
-            .addAll(createEmptyFractalCombo, emptyFractalName, confirmNameButton);
-
-    return createEmptyFractalBox;
   }
 
 
