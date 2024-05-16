@@ -143,6 +143,9 @@ public class ChaosGameDisplay implements ChaosGameObserver {
       case "CHANGE_COLOR":
         actionController.changeColorOfCanvas(panelCreator.getImageView());
         break;
+      case "RESET_COLOR":
+        actionController.resetColorOfCanvas(panelCreator.getImageView());
+        break;
       case "CLEAR_CANVAS":
         panelCreator.getImageView().setImage(null);
         panelCreator.getFeedbackTextArea().appendText("Canvas cleared. \n");

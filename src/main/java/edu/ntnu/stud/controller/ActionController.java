@@ -239,6 +239,12 @@ public class ActionController {
     }
   }
 
+  public void resetColorOfCanvas(ImageView imageView) {
+    if (this.canvas != null) {
+      ChaosGameCanvas.colorCounter = 0;
+      imageView.setImage(canvas.generateFractalImage());
+    }
+  }
 }
 
 
