@@ -62,4 +62,13 @@ public class AffineTransform2D implements Transform2D {
     }
     this.vector = vector2D;
   }
+
+  public Vector2D inverseTransform(Vector2D point) {
+    if (point == null) {
+      throw new IllegalArgumentException("Null Vector2D is not allowed");
+    }
+    Matrix2x2 inverseMatrix = matrix.inverse();
+    Vector2D inverseVector = inverseMatrix.multiply(vector).multiply(-1);
+    return inverseMatrix.multiply(point.subtract(inverseVector));
+  }
 }

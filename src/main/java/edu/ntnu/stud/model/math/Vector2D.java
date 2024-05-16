@@ -67,4 +67,8 @@ public class Vector2D {
     }
     return new Vector2D(x0 - other.x0, x1 - other.x1);
   }
+
+  public Vector2D multiply(double scalar) {
+    return new Vector2D(x0 * scalar, x1 * scalar);
+  }
 }

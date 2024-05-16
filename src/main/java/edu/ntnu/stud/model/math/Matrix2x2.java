@@ -79,4 +79,12 @@ public class Matrix2x2 {
   public double getA11() {
     return a11;
   }
-}
+
+  public Matrix2x2 inverse() {
+    double determinant = a00 * a11 - a01 * a10;
+    if (determinant == 0) {
+      throw new ArithmeticException("Matrix cannot be inverted");
+    }
+    double invDet = 1.0 / determinant;
+    return new Matrix2x2(a11 * invDet, -a01 * invDet, -a10 * invDet, a00 * invDet);
+  }}
