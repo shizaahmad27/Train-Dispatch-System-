@@ -34,7 +34,6 @@ public class FractalController {
         System.out.println("ChaosGame or ChaosGameCanvas is not initialized");
         return null;
       }
-
       chaosGame.runSteps(10000000);
       return chaosGameCanvas.generateFractalImage();
     } catch (FileNotFoundException e) {
