@@ -18,9 +18,11 @@ public class ChaosGameDescriptionFactory {
     public static ChaosGameDescription createFractal(String fractalType) throws FileNotFoundException {
         ChaosGameDescription description;
         switch (fractalType) {
-            case "JULIA" -> description = createJulia();
-            case "BARNSLEY" -> description = createBarnsleyFern();
-            case "SIERPINSKI"-> description = createSierpinskiTriangle();
+            case "Julia set 1" -> description = createJulia();
+            case "Julia set 2" -> description = createJuliaTwo();
+            case "Julia set 3" -> description = createJuliaThree();
+            case "Barnsley leaf" -> description = createBarnsleyFern();
+            case "Sierpinski triangle"-> description = createSierpinskiTriangle();
             default -> throw new IllegalArgumentException("Invalid fractal type: " + fractalType);
         }
         return description;
@@ -49,8 +51,26 @@ public class ChaosGameDescriptionFactory {
      * @return a new ChaosGameDescription object for the Julia fractal.
      */
         private static ChaosGameDescription createJulia() throws FileNotFoundException{
-            return fileHandler.readFromFile("src/main/resources/textFiles/julia.txt");
+            return fileHandler.readFromFile("src/main/resources/textFiles/julia_one.txt");
 
         }
+
+    /**
+     * Method that generates a julia fractal from a given point.
+     * @return a new ChaosGameDescription object for the Julia fractal.
+     */
+    private static ChaosGameDescription createJuliaTwo() throws FileNotFoundException{
+        return fileHandler.readFromFile("src/main/resources/textFiles/julia_two.txt");
+
+    }
+
+    /**
+     * Method that generates a julia fractal from a given point.
+     * @return a new ChaosGameDescription object for the Julia fractal.
+     */
+    private static ChaosGameDescription createJuliaThree() throws FileNotFoundException{
+        return fileHandler.readFromFile("src/main/resources/textFiles/julia_three.txt");
+
+    }
 
 }

@@ -268,7 +268,7 @@ public class PanelCreator {
     displayFractalsCombo.setPrefSize(245, 25);
     displayFractalsCombo.setPromptText("Display predefined fractals");
 
-    displayFractalsCombo.getItems().addAll("SIERPINSKI", "BARNSLEY", "JULIA");
+    displayFractalsCombo.getItems().addAll("Sierpinski triangle", "Barnsley leaf", "Julia set 1", "Julia set 2", "Julia set 3");
 
     fileComboBox = new ComboBox<>();
     fileComboBox.setPromptText("Select a file");
