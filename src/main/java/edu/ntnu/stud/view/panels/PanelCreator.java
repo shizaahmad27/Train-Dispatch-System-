@@ -155,7 +155,6 @@ public class PanelCreator {
 
   public Pane createImagePane() {
     Pane imagePane = new Pane();
-    imagePane.setStyle("-fx-background-color: grey;");
     imageView = new ImageView();
     imageView.fitWidthProperty().bind(imagePane.widthProperty());
     imageView.fitHeightProperty().bind(imagePane.heightProperty());

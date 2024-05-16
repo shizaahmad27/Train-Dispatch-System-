@@ -51,7 +51,7 @@ public class ChaosGame {
             for (int i = 0; i < steps; i++) {
                 int randomIndex = random.nextInt(description.getTransforms().size());
                 Vector2D newPoint = description.getTransforms().get(randomIndex).transform(currentPosition);
-                canvas.putPixel(newPoint, Color.BLACK);
+                canvas.putPixel(newPoint);
                 currentPosition = newPoint;
             }
     }

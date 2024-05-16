@@ -1,5 +1,6 @@
 package edu.ntnu.stud.controller;
 
+import edu.ntnu.stud.model.chaosGame.*;
 import edu.ntnu.stud.model.exception.FileOperationException;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Complex;
@@ -7,10 +8,6 @@ import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.transformation.AffineTransform2D;
 import edu.ntnu.stud.model.transformation.JuliaTransform;
 import edu.ntnu.stud.model.validators.ExceptionValidator;
-import edu.ntnu.stud.model.chaosGame.ChaosGame;
-import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
-import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
-import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
 import edu.ntnu.stud.model.math.Vector2D;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -39,7 +36,7 @@ public class ActionController {
   private static final String TEXT_FILES_DIR = "src/main/resources/textFiles/";
 
   public static final int HEIGHT = 1000;
-  public static final int WIDTH = 1070;
+  public static final int WIDTH = 1000;
 
   public ActionController(ParameterController parameterController) {
     this.parameterController = parameterController;
@@ -163,9 +160,18 @@ public class ActionController {
 
   public void displayFractalsCombo(TextArea feedbackTextArea, ImageView imageView, ComboBox<String> displayFractalsCombo) {
     String selectedFractal = displayFractalsCombo.getValue();
-    Image fractalImage = FractalController.drawFractal(selectedFractal);
-    imageView.setImage(fractalImage);
-    updateFeedback(feedbackTextArea, "Fractal displayed: " + selectedFractal);
+    try {
+      this.description = ChaosGameDescriptionFactory.createFractal(selectedFractal);
+      initializeCanvasAndGame();
+      game.runSteps(10000000);
+      Image fractalImage = canvas.generateFractalImage();
+      imageView.setImage(fractalImage);
+      updateFeedback(feedbackTextArea, "Fractal displayed: " + selectedFractal);
+
+    } catch (FileNotFoundException e) {
+      ExceptionValidator.logException(
+              e, "An error occurred while creating the fractal: " + selectedFractal);
+    }
   }
 
   public void printAsciiButton(TextArea feedbackTextArea, ImageView imageView) {
@@ -175,6 +181,13 @@ public class ActionController {
       updateFeedback(feedbackTextArea, "ASCII fractal printed.");
     } else {
       updateFeedback(feedbackTextArea, "No fractal to display. Please run iterations first.");
+    }
+  }
+
+  public void changeColorOfCanvas(ImageView imageView) {
+    if (this.canvas != null) {
+      ChaosGameCanvas.colorCounter++;
+      imageView.setImage(canvas.generateFractalImage());
     }
   }
 
@@ -225,7 +238,8 @@ public class ActionController {
       nameNumField.getChildren().remove(numTransformationsField);
     }
   }
-  }
+
+}
 
 
 

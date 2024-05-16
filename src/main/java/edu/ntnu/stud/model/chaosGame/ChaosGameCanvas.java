@@ -1,33 +1,23 @@
 package edu.ntnu.stud.model.chaosGame;
 
-import edu.ntnu.stud.model.interfaces.ChaosGameObserver;
 import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.model.transformation.AffineTransform2D;
-import javafx.scene.SnapshotParameters;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;
 import javafx.scene.paint.Color;
 import edu.ntnu.stud.model.math.Matrix2x2;
-import java.util.ArrayList;
-import java.util.List;
 
-import static edu.ntnu.stud.controller.FractalController.chaosGame;
-import static edu.ntnu.stud.controller.FractalController.drawFractal;
-
-public class ChaosGameCanvas extends javafx.scene.canvas.Canvas {
+public class ChaosGameCanvas {
     private final int width;
     private final int height;
     private final int[][] canvas;
-    private double zoomFactor = 1.1;
     private final Vector2D minCoords;
     private final Vector2D maxCoords;
-    private AffineTransform2D transformCoordsToIndices;
-    private final List<ChaosGameObserver> observers;
+    public static int colorCounter = 0;
+    private final AffineTransform2D transformCoordsToIndices;
 
-    public ChaosGameCanvas(int width, int height, Vector2D minCoords, Vector2D maxCoords) {
+  public ChaosGameCanvas(int width, int height, Vector2D minCoords, Vector2D maxCoords) {
         if (width <= 0 || height <= 0) {
             throw new IllegalArgumentException("Width and height must be greater than zero");
         }
@@ -43,23 +33,10 @@ public class ChaosGameCanvas extends javafx.scene.canvas.Canvas {
         this.maxCoords = maxCoords;
         this.canvas = new int[width][height];
         this.transformCoordsToIndices = transformCoordsToIndices();
-        this.observers = new ArrayList<>();
-    }
+  }
 
 
-    public int getPixel(Vector2D point) {
-        Vector2D transformedPoint = transformCoordsToIndices.transform(point);
-        int i = (int) transformedPoint.getX0();
-        int j = (int) transformedPoint.getX1();
-
-        if (i >= 0 && i < height && j >= 0 && j < width) {
-            return canvas[i][j];
-        } else {
-            throw new IllegalArgumentException("Point is outside canvas bounds");
-        }
-    }
-
-    public void putPixel(Vector2D point, Color color) {
+    public void putPixel(Vector2D point) {
         Vector2D transformedPoint = transformCoordsToIndices.transform(point);
         int i = (int) transformedPoint.getX0();
         int j = (int) transformedPoint.getX1();
@@ -71,10 +48,10 @@ public class ChaosGameCanvas extends javafx.scene.canvas.Canvas {
 
     private AffineTransform2D transformCoordsToIndices() {
         Matrix2x2 matrix = new Matrix2x2(
-                (width - 1) / ((maxCoords.getX0() - minCoords.getX0()) * zoomFactor),
+                (width - 1) / ((maxCoords.getX0() - minCoords.getX0())),
                 0,
                 0,
-                (height - 1) / ((minCoords.getX1() - maxCoords.getX1()) * zoomFactor)
+                (height - 1) / ((minCoords.getX1() - maxCoords.getX1()))
         );
         Vector2D vector = new Vector2D(
                 (width - 1) * minCoords.getX0() / (minCoords.getX0() - maxCoords.getX0()),
@@ -84,29 +61,36 @@ public class ChaosGameCanvas extends javafx.scene.canvas.Canvas {
         return new AffineTransform2D(matrix, vector);
     }
 
+    public Color getColor(int pixelValue, int colorCounter, int x, int y) {
+        double ratio = (double) y / (double) height;
+        Color baseColor = switch (colorCounter % 10) {
+          case 1 -> Color.GREEN;
+          case 2 -> Color.BLUE;
+          case 3 -> Color.RED;
+          case 4 -> Color.YELLOW;
+          case 5 -> Color.PURPLE;
+          case 6 -> Color.ORANGE;
+          default -> Color.BLACK;
+        };
+      if (pixelValue == 1) {
+            return Color.color(baseColor.getRed() * ratio, baseColor.getGreen() * ratio, baseColor.getBlue() * ratio);
+        } else {
+            return Color.GREY;
+        }
+    }
+
     public Image generateFractalImage() {
         WritableImage fractalImage = new WritableImage(width, height);
         PixelWriter pixelWriter = fractalImage.getPixelWriter();
 
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
-                Color color;
-                if (edu.ntnu.stud.model.controls.KeyboardsControls.X_DOWN) {
-                    color = canvas[x][y] == 1 ? Color.BLUE : Color.BLACK;
-                } else {
-                    color = canvas[x][y] == 1 ? Color.BLACK : Color.GREY;
-                }
+                Color color = getColor(canvas[x][y], colorCounter, x, y);
                 pixelWriter.setColor(x, y, color);
             }
         }
 
         return fractalImage;
-    }
-
-    public Image zoomIn() {
-        zoomFactor *= 1.1;
-        transformCoordsToIndices = transformCoordsToIndices();
-        return generateFractalImage();
     }
 
 }

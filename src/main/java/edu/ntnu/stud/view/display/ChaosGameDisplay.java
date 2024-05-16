@@ -19,7 +19,7 @@ import java.util.ArrayList;
 public class ChaosGameDisplay implements ChaosGameObserver {
 
   public static final int HEIGHT = 1000;
-  public static final int WIDTH = 1070;
+  public static final int WIDTH = 1000;
 
   private final ActionController actionController;
   private final ParameterController parameterController;
@@ -77,6 +77,7 @@ public class ChaosGameDisplay implements ChaosGameObserver {
     setFractalActions();
     setParameterActions();
   }
+
   private void setFileActions() {
     panelCreator.getConfirmNameEmptyFractalFile().setOnAction(e -> chaosGame.notifyObservers("CREATE_FILE"));
     panelCreator.getConfirmButton().setOnAction(e -> chaosGame.notifyObservers("READ_FILE"));
@@ -107,6 +108,14 @@ public class ChaosGameDisplay implements ChaosGameObserver {
     panelCreator.getChangeMaxCoords().setOnAction(e -> chaosGame.notifyObservers("CHANGE_MAX_COORDS"));
   }
 
+  public void xPressed() {
+    chaosGame.notifyObservers("CHANGE_COLOR");
+  }
+
+  public void yPressed() {
+    chaosGame.notifyObservers("RESET_COLOR");
+  }
+
   @Override
   public void update(String action) {
     switch (action) {
@@ -130,6 +139,9 @@ public class ChaosGameDisplay implements ChaosGameObserver {
         break;
       case "PRINT_ASCII":
         actionController.printAsciiButton(panelCreator.getFeedbackTextArea(), panelCreator.getImageView());
+        break;
+      case "CHANGE_COLOR":
+        actionController.changeColorOfCanvas(panelCreator.getImageView());
         break;
       case "CLEAR_CANVAS":
         panelCreator.getImageView().setImage(null);
