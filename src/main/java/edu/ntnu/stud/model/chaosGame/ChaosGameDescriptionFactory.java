@@ -1,5 +1,12 @@
 package edu.ntnu.stud.model.chaosGame;
 import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.List;
+
+import edu.ntnu.stud.model.interfaces.Transform2D;
+import edu.ntnu.stud.model.math.Vector2D;
+import edu.ntnu.stud.model.transformation.MandelbrotSet;
+import javafx.scene.image.WritableImage;
 
 /**
  * A factory for creating ChaosGameDescription objects.
@@ -23,9 +30,17 @@ public class ChaosGameDescriptionFactory {
             case "Julia set 3" -> description = createJuliaThree();
             case "Barnsley leaf" -> description = createBarnsleyFern();
             case "Sierpinski triangle"-> description = createSierpinskiTriangle();
+            case "Mandelbrot" -> description = createMandelbrot();
             default -> throw new IllegalArgumentException("Invalid fractal type: " + fractalType);
         }
         return description;
+    }
+
+    public static ChaosGameDescription createMandelbrot() {
+        Vector2D minCoords = new Vector2D(-2, -2);
+        Vector2D maxCoords = new Vector2D(2, 2);
+        List<Transform2D> transforms = new ArrayList<>();
+        return new ChaosGameDescription(minCoords, maxCoords, transforms);
     }
 
     /**
@@ -55,6 +70,9 @@ public class ChaosGameDescriptionFactory {
 
         }
 
+        /*private static ChaosGameDescription createMandelbrot() {
+
+        }*/
     /**
      * Method that generates a julia fractal from a given point.
      * @return a new ChaosGameDescription object for the Julia fractal.

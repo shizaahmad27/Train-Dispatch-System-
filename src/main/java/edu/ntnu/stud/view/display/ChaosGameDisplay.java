@@ -14,6 +14,7 @@ import edu.ntnu.stud.view.panels.PanelCreator;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 
 public class ChaosGameDisplay implements ChaosGameObserver {
@@ -156,7 +157,7 @@ public class ChaosGameDisplay implements ChaosGameObserver {
         break;
       case "DISPLAY_FRACTALS":
         actionController.displayFractalsCombo(panelCreator.getFeedbackTextArea(),
-                panelCreator.getImageView(), panelCreator.getDisplayFractalsCombo());
+                  panelCreator.getImageView(), panelCreator.getDisplayFractalsCombo());
         break;
       case "CHANGE_MATRIX":
         parameterController.changeMatrix(panelCreator.getFeedbackTextArea());

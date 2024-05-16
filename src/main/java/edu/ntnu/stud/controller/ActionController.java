@@ -7,6 +7,7 @@ import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.transformation.AffineTransform2D;
 import edu.ntnu.stud.model.transformation.JuliaTransform;
+import edu.ntnu.stud.model.transformation.MandelbrotSet;
 import edu.ntnu.stud.model.validators.ExceptionValidator;
 import edu.ntnu.stud.model.math.Vector2D;
 import javafx.scene.control.Button;
@@ -161,6 +162,14 @@ public class ActionController {
   public void displayFractalsCombo(TextArea feedbackTextArea, ImageView imageView, ComboBox<String> displayFractalsCombo) {
     String selectedFractal = displayFractalsCombo.getValue();
     try {
+      if (selectedFractal == "Mandelbrot") {
+        this.description = ChaosGameDescriptionFactory.createFractal(selectedFractal);
+        MandelbrotSet mandelbrotSet = new MandelbrotSet(WIDTH, HEIGHT, 0.7, 1000);
+        Image image = mandelbrotSet.generateMandelbrotSet();
+        imageView.setImage(image);
+        updateFeedback(feedbackTextArea, "Fractal displayed: " + selectedFractal);
+        return;
+      }
       this.description = ChaosGameDescriptionFactory.createFractal(selectedFractal);
       initializeCanvasAndGame();
       game.runSteps(10000000);
@@ -245,6 +254,7 @@ public class ActionController {
       imageView.setImage(canvas.generateFractalImage());
     }
   }
+
 }
 
 

@@ -2,11 +2,13 @@ package edu.ntnu.stud.model.chaosGame;
 
 import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.model.transformation.AffineTransform2D;
+import edu.ntnu.stud.model.transformation.MandelbrotSet;
 import javafx.scene.image.Image;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;
 import javafx.scene.paint.Color;
 import edu.ntnu.stud.model.math.Matrix2x2;
+import javafx.scene.canvas.GraphicsContext;
 
 public class ChaosGameCanvas {
     private final int width;
@@ -92,5 +94,4 @@ public class ChaosGameCanvas {
 
         return fractalImage;
     }
-
 }
