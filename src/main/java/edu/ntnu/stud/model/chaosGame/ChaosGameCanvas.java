@@ -70,12 +70,12 @@ public class ChaosGameCanvas {
           case 4 -> Color.YELLOW;
           case 5 -> Color.PURPLE;
           case 6 -> Color.ORANGE;
-          default -> Color.BLACK;
+          default -> Color.GREY;
         };
       if (pixelValue == 1) {
-            return Color.color(baseColor.getRed() * ratio, baseColor.getGreen() * ratio, baseColor.getBlue() * ratio);
+          return Color.color(1 - (1 - baseColor.getRed()) * ratio, 1 - (1 - baseColor.getGreen()) * ratio, 1 - (1 - baseColor.getBlue()) * ratio);
         } else {
-            return Color.GREY;
+            return Color.BLACK;
         }
     }
 
