@@ -19,6 +19,7 @@ import java.util.ArrayList;
 
 public class ChaosGameDisplay implements ChaosGameObserver {
 
+
   public static final int HEIGHT = 1000;
   public static final int WIDTH = 1000;
 
@@ -29,20 +30,25 @@ public class ChaosGameDisplay implements ChaosGameObserver {
   private final PanelCreator panelCreator;
   private final BottomPanel bottomPanel = new BottomPanel();
 
-  // todo: fix this constructor somehow
-  public ChaosGameDisplay(ActionController actionController, ParameterController parameterController) {
+  // Improved constructor with dependency injection
+  public ChaosGameDisplay(
+          ActionController actionController,
+          ParameterController parameterController,
+          ChaosGameFileHandler chaosGameFileHandler,
+          ChaosGameDescription chaosGameDescription,
+          ChaosGameCanvas chaosGameCanvas,
+          PanelCreator panelCreator) {
     this.actionController = actionController;
     this.parameterController = parameterController;
-    ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
+    this.chaosGame = new ChaosGame(chaosGameDescription, chaosGameCanvas);
+    this.panelCreator = panelCreator;
+
+    initialize(chaosGameFileHandler);
+  }
+
+  private void initialize(ChaosGameFileHandler chaosGameFileHandler) {
     this.actionController.setChaosGameFileHandler(chaosGameFileHandler);
-    ChaosGameDescription description =
-            new ChaosGameDescription(new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<>());
-    this.chaosGame =
-            new ChaosGame(
-                    description,
-                    new ChaosGameCanvas(WIDTH, HEIGHT, new Vector2D(-1, -1), new Vector2D(1, 1)));
     this.chaosGame.addObserver(this);
-    this.panelCreator = new PanelCreator(actionController);
     createDisplayLayout();
   }
 
