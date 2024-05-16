@@ -155,12 +155,23 @@ public class PanelCreator {
 
   public Pane createImagePane() {
     Pane imagePane = new Pane();
-    imagePane.setStyle("-fx-background-color: grey;");
+
+    // Create the text object
+    Text topLeftText = new Text("Key X: Change color \nKey Y: Default color");
+    topLeftText.setFill(Color.WHITE); // Set the color of the text
+    topLeftText.setFont(new Font(15)); // Set the font size of the text
+
+    // Position the text in the top left corner
+    topLeftText.setTranslateX(10); // 10 pixels from the left edge
+    topLeftText.setTranslateY(20); // 20 pixels from the top edge
+
     imageView = new ImageView();
     imageView.fitWidthProperty().bind(imagePane.widthProperty());
     imageView.fitHeightProperty().bind(imagePane.heightProperty());
     imageView.setPreserveRatio(true);
-    imagePane.getChildren().add(imageView);
+
+    // Add the text to the image pane
+    imagePane.getChildren().addAll(imageView, topLeftText);
 
     return imagePane;
   }
@@ -257,7 +268,7 @@ public class PanelCreator {
     displayFractalsCombo.setPrefSize(245, 25);
     displayFractalsCombo.setPromptText("Display predefined fractals");
 
-    displayFractalsCombo.getItems().addAll("SIERPINSKI", "BARNSLEY", "JULIA");
+    displayFractalsCombo.getItems().addAll("Sierpinski triangle", "Barnsley leaf", "Julia set 1", "Julia set 2", "Julia set 3", "Mandelbrot");
 
     fileComboBox = new ComboBox<>();
     fileComboBox.setPromptText("Select a file");

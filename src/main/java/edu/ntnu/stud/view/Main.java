@@ -10,6 +10,7 @@ public class Main extends Application {
         try {
             AppInitializer appInitializer = new AppInitializer();
             appInitializer.initialize(primaryStage);
+
         } catch (Exception e) {
             e.printStackTrace();
         }

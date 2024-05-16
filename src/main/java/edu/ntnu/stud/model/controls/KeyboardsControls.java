@@ -19,6 +19,7 @@ public class KeyboardsControls implements EventHandler<KeyEvent> {
   }
 
   public static boolean X_DOWN = false;
+  public static boolean Y_DOWN = false;
 
   @Override
   public void handle(KeyEvent e) {
@@ -27,6 +28,9 @@ public class KeyboardsControls implements EventHandler<KeyEvent> {
         if (e.getCode() == javafx.scene.input.KeyCode.X) {
           X_DOWN = true;
         }
+        if (e.getCode() == javafx.scene.input.KeyCode.Y) {
+          Y_DOWN = true;
+        }
         for (KeyboardObserver observer : observers) {
           observer.onKeyPressed(e);
         }
@@ -34,6 +38,9 @@ public class KeyboardsControls implements EventHandler<KeyEvent> {
       case "KEY_RELEASED":
         if (e.getCode() == javafx.scene.input.KeyCode.X) {
           X_DOWN = false;
+        }
+        if (e.getCode() == javafx.scene.input.KeyCode.Y) {
+          Y_DOWN = false;
         }
         for (KeyboardObserver observer : observers) {
           observer.onKeyReleased(e);

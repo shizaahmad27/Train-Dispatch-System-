@@ -8,7 +8,7 @@ import edu.ntnu.stud.model.math.Vector2D;
  * The class JuliaTransform represents a transformation in 2D space. The transformation is a square
  * root transformation of a complex number. Responsibility: Represent a transformation in 2D space.
  */
-public class JuliaTransform implements Transform2D {
+public class  JuliaTransform implements Transform2D {
   private Complex point;
   private final int sign;
 
