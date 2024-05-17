@@ -52,4 +52,56 @@ public class ArgumentValidator {
   public static void vectorPointNotNullValidator(Vector2D point) {
     affineTransformConstructorValidator(point == null, "vector point cannot be null.");
   }
+
+  public static void vector2DConctructorValidator(double x0, double x1) {
+    if (Double.isNaN(x0) || Double.isNaN(x1)) {
+      throw new IllegalArgumentException("NaN is not allowed");
+    }
+    if (x0 < -1e5 || x0 > 1e5 || x1 < -1e5 || x1 > 1e5) {
+      throw new IllegalArgumentException("Coordinates must be within the range -1e5 to 1e5.");
+    }
+  }
+
+  public static void vector2DAddValidator(Vector2D otherVector) {
+    if (otherVector == null) {
+      throw new IllegalArgumentException("Null Vector2D is not allowed");
+    }
+  }
+
+  public static void matrix2x2Validators(boolean a00, String NaN_is_not_allowed) {
+    if (a00) {
+      throw new IllegalArgumentException(NaN_is_not_allowed);
+    }
+  }
+
+  /**
+   * Validates the real part value.
+   *
+   * @param realPart the real part value to validate
+   * @throws IllegalArgumentException if the real part is not within the valid range
+   */
+  public static void validateRealPartValue(double realPart) {
+    if (realPart < -3.5 || realPart > 2) {
+      throw new IllegalArgumentException("Real part must be between -3.5 and 2");
+    }
+  }
+
+  /**
+   * Validates the imaginary part value.
+   *
+   * @param imaginaryPart the imaginary part value to validate
+   * @throws IllegalArgumentException if the imaginary part is not within the valid range
+   */
+  public static void validateImaginaryPartValue(double imaginaryPart) {
+    if (imaginaryPart < -1 || imaginaryPart > 1) {
+      throw new IllegalArgumentException("Imaginary part must be between -1 and 1");
+    }
+  }
+
+
+  public static void complexNumberNotNullValidator(Complex otherComplexNum) {
+    if (otherComplexNum == null) {
+      throw new IllegalArgumentException("Null Complex number is not allowed.");
+    }
+  }
 }

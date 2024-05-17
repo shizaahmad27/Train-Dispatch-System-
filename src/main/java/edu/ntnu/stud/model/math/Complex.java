@@ -1,16 +1,20 @@
 package edu.ntnu.stud.model.math;
+import edu.ntnu.stud.model.validators.ArgumentValidator;
 
 /** The class Complex represents a complex number with a real and an imaginary part. */
 public class Complex extends Vector2D {
 
-    /**
+  /**
    * The constructor initializes the complex number with the given real and imaginary parts.
    *
    * @param realPart the real part
    * @param imaginaryPart the imaginary part
+   * @throws IllegalArgumentException if the values are not within the valid range
    */
   public Complex(double realPart, double imaginaryPart) {
     super(realPart, imaginaryPart);
+    ArgumentValidator.validateRealPartValue(realPart);
+    ArgumentValidator.validateImaginaryPartValue(imaginaryPart);
   }
 
   /**
@@ -54,16 +58,16 @@ public class Complex extends Vector2D {
   /**
    * Method for subtracting two complex numbers.
    *
-   * @param other the other complex number to add to this complex number
+   * @param otherComplexNum the other complex number to add to this complex number
    * @return Complex The sum of the two complex numbers.
+   * @throws IllegalArgumentException if the other complex number is null
    */
-  public Complex subtract(Complex other) {
-    if (other == null) {
-      throw new ClassCastException("Complex number expected");
-    }
-    double real = getX0() - other.getX0();
-    double imag = getX1() - other.getX1();
+  public Complex subtract(Complex otherComplexNum) {
+    ArgumentValidator.complexNumberNotNullValidator(otherComplexNum);
+    double real = getX0() - otherComplexNum.getX0();
+    double imag = getX1() - otherComplexNum.getX1();
+    ArgumentValidator.validateRealPartValue(real);
+    ArgumentValidator.validateImaginaryPartValue(imag);
     return new Complex(real, imag);
   }
-
 }
