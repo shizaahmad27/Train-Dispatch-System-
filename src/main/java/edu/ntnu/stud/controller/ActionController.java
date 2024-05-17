@@ -35,6 +35,8 @@ public class ActionController {
   private static final String FILE_NOT_FOUND = "File not found: ";
   private static final String FILE_DOES_NOT_EXIST = "File does not exist: ";
   private static final String TEXT_FILES_DIR = "src/main/resources/textFiles/";
+  private boolean mandelbrotSet = false;
+  private int mandelbrotIterations = 40;
 
   public static final int HEIGHT = 1000;
   public static final int WIDTH = 1000;
@@ -154,26 +156,40 @@ public class ActionController {
     Vector2D minCoords = new Vector2D(0.0, 0.0);
     Vector2D maxCoords = new Vector2D(1.0, 1.0);
     List<Transform2D> transforms = new ArrayList<>();
-    transforms.add(new JuliaTransform(new Complex(0.0, 0.0), 0));
+    transforms.add(new JuliaTransform(new Complex(0.0, 0.0), 1));
     return new ChaosGameDescription(minCoords, maxCoords, transforms);
+  }
+
+  public void addIteration() {
+    if (this.mandelbrotSet && mandelbrotIterations < 1000) {
+      System.out.println(this.mandelbrotIterations);
+      this.mandelbrotIterations += 10;
+    }
+  }
+
+  public void subIteration() {
+    if (this.mandelbrotSet && this.mandelbrotIterations > 10) {
+      this.mandelbrotIterations -= 10;
+    }
   }
 
 
   public void displayFractalsCombo(TextArea feedbackTextArea, ImageView imageView, ComboBox<String> displayFractalsCombo) {
     String selectedFractal = displayFractalsCombo.getValue();
     try {
-      if (selectedFractal == "Mandelbrot") {
-        this.description = ChaosGameDescriptionFactory.createFractal(selectedFractal);
-        MandelbrotSet mandelbrotSet = new MandelbrotSet(WIDTH, HEIGHT, 0.7, 1000);
-        Image image = mandelbrotSet.generateMandelbrotSet();
-        imageView.setImage(image);
-        updateFeedback(feedbackTextArea, "Fractal displayed: " + selectedFractal);
-        return;
-      }
       this.description = ChaosGameDescriptionFactory.createFractal(selectedFractal);
       initializeCanvasAndGame();
-      game.runSteps(10000000);
-      Image fractalImage = canvas.generateFractalImage();
+      Image fractalImage;
+      if (selectedFractal == "Mandelbrot") {
+        this.mandelbrotSet = true;
+        MandelbrotSet mandelbrotSet = new MandelbrotSet(WIDTH, HEIGHT, 0.7, mandelbrotIterations);
+        fractalImage = mandelbrotSet.generateMandelbrotSet();
+        canvas = null;
+      } else {
+        this.mandelbrotSet = false;
+        game.runSteps(10000000);
+        fractalImage = canvas.generateFractalImage();
+      }
       imageView.setImage(fractalImage);
       updateFeedback(feedbackTextArea, "Fractal displayed: " + selectedFractal);
 

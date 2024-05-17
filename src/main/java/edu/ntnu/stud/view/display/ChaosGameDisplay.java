@@ -123,6 +123,14 @@ public class ChaosGameDisplay implements ChaosGameObserver {
     chaosGame.notifyObservers("RESET_COLOR");
   }
 
+  public void pPressed() {
+    chaosGame.notifyObservers("ADD_ITER");
+  }
+
+  public void mPressed() {
+    chaosGame.notifyObservers("SUB_ITER");
+  }
+
   @Override
   public void update(String action) {
     switch (action) {
@@ -134,6 +142,16 @@ public class ChaosGameDisplay implements ChaosGameObserver {
                 panelCreator.getEmptyFractalName(),
                 panelCreator.getNumTransformationsField()
         );
+        break;
+      case "ADD_ITER":
+        actionController.addIteration();
+        actionController.displayFractalsCombo(panelCreator.getFeedbackTextArea(),
+                panelCreator.getImageView(), panelCreator.getDisplayFractalsCombo());
+        break;
+      case "SUB_ITER":
+        actionController.subIteration();
+        actionController.displayFractalsCombo(panelCreator.getFeedbackTextArea(),
+                panelCreator.getImageView(), panelCreator.getDisplayFractalsCombo());
         break;
       case "READ_FILE":
         actionController.confirmButton(

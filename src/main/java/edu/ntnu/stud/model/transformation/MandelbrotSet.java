@@ -23,15 +23,15 @@ public class MandelbrotSet {
 
     for (int x = 0; x < width; x++) {
       for (int y = 0; y < height; y++) {
-        double zx = 0;
-        double zy = 0;
-        double cX = (x - width / 2) / (0.5 * zoom * width);
-        double cY = (y - height / 2) / (0.5 * zoom * height);
+        double zReal = 0;
+        double zImag = 0;
+        double cReal = (x - width / 2) / (0.5 * zoom * width);
+        double cImag = (y - height / 2) / (0.5 * zoom * height);
         int iter = maxIterations;
-        while (zx * zx + zy * zy < 4 && iter > 0) {
-          double tmp = zx * zx - zy * zy + cX;
-          zy = 2.0 * zx * zy + cY;
-          zx = tmp;
+        while (zReal * zImag + zReal * zImag < 4 && iter > 0) {
+          double tmp = zReal * zReal - zImag * zImag + cReal;
+          zImag = 2.0 * zReal * zImag + cImag;
+          zReal = tmp;
           iter--;
         }
         int rgb = ColorUtils.hsbToRgb((float) iter / maxIterations, 1, iter > 0 ? 1 : 0);

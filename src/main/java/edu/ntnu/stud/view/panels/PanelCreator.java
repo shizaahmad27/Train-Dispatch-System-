@@ -157,7 +157,8 @@ public class PanelCreator {
     Pane imagePane = new Pane();
 
     // Create the text object
-    Text topLeftText = new Text("Key X: Change color \nKey Y: Default color");
+    Text topLeftText =
+        new Text("Key X: Change color \nKey Y: Default color \nKey P: Increase mandelbrot iterations \nKey M: Decrease mandelbrot iterations");
     topLeftText.setFill(Color.WHITE); // Set the color of the text
     topLeftText.setFont(new Font(15)); // Set the font size of the text
 
