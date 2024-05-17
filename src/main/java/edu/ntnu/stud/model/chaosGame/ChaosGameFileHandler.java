@@ -17,15 +17,12 @@ import java.util.stream.Stream;
 public class ChaosGameFileHandler {
 
   public ChaosGameDescription readFromFile(String path) throws FileNotFoundException {
+    FileExceptionValidator.validateFilePath(path);
     try (Scanner scanner = new Scanner(new File(path))) {
       scanner.useDelimiter(",|\\s+");
-
-      String transformType = identifyTranformation(scanner);
-
+      String transformType = identifyTransformation(scanner);
       Vector2D minCoords = readMinMaxCoords(scanner);
-
       Vector2D maxCoords = readMinMaxCoords(scanner);
-
       List<Transform2D> transforms = new ArrayList<>();
       scanner.useDelimiter("\\R");
       scanner.tokens()
@@ -46,17 +43,18 @@ public class ChaosGameFileHandler {
     } catch (FileNotFoundException e) {
       FileExceptionValidator.logException(e, "File not found: " + path);
       throw e;
+    } catch (Exception e) {  // Catching any other exceptions
+      FileExceptionValidator.logException(e, "An unexpected error occurred: " + path);
+      throw new RuntimeException("An unexpected error occurred while reading the file: " + path, e);
     }
   }
 
   public void writeToFile(ChaosGameDescription description, String path) throws FileOperationException {
+    FileExceptionValidator.validateFilePath(path);
+    FileExceptionValidator.validateDescription(description);
     File file = new File(path);
-
     try (BufferedWriter writer = new BufferedWriter(new FileWriter(file, false))) {
-      if (!file.exists() && !file.createNewFile()) {
-        throw new FileOperationException("Failed to create file: " + path);
-      }
-
+      FileExceptionValidator.ensureFileExistValidator(path, file);
       Set<String> transformTypes = extractTransformTypes(description);
       transformTypes.forEach(
               type -> {
@@ -68,27 +66,12 @@ public class ChaosGameFileHandler {
               });
       writeCoordinates(writer, description);
       writeTransformations(writer, description);
-
       writer.flush();
     } catch (IOException e) {
-      throwException(e, "An error occurred while writing to the file: ", path);
-    }
-  }
-
-  private static void throwException(IOException e, String x, String path) throws FileOperationException {
-    FileExceptionValidator.logException(e, x + path);
-    throw new FileOperationException(x + path, e);
-  }
-
-  public void writeToExistingFile(ChaosGameDescription description, String path) throws FileOperationException {
-    //TODO: extract this into validator method
-    if (path == null || path.isEmpty()) {
-      throw new FileOperationException("File path is null or empty.");
-    }
-    try {
-      writeToFile(description, path);
-    } catch (FileOperationException e) {
-      throwException(e, "An error occurred while writing to the  file: ", path);
+      FileExceptionValidator.throwException(e, "An error occurred while writing to the file: ", path);
+    } catch (Exception e) {  // Catching any other exceptions
+      FileExceptionValidator.logException(e, "An unexpected error occurred: " + path);
+      throw new RuntimeException("An unexpected error occurred while writing to the file: " + path, e);
     }
   }
 
@@ -145,6 +128,7 @@ public class ChaosGameFileHandler {
   }
 
   private static void addJuliaTransformation(String[] parts, List<Transform2D> transforms) {
+    FileExceptionValidator.validateArrayLength(parts, 2, "Invalid Julia transformation data");
     Complex c = new Complex(
             Double.parseDouble(parts[0].trim()),
             Double.parseDouble(parts[1].trim())
@@ -153,7 +137,10 @@ public class ChaosGameFileHandler {
     transforms.add(new JuliaTransform(c, -1));
   }
 
+
+
   private static void addAffineTransformation(String[] parts, List<Transform2D> transforms) {
+    FileExceptionValidator.validateArrayLength(parts, 6, "Invalid Affine transformation data");
     Matrix2x2 matrix = new Matrix2x2(
             Double.parseDouble(parts[0].trim()), Double.parseDouble(parts[1].trim()),
             Double.parseDouble(parts[2].trim()), Double.parseDouble(parts[3].trim())
@@ -165,19 +152,23 @@ public class ChaosGameFileHandler {
     transforms.add(new AffineTransform2D(matrix, vector));
   }
 
+
   private static Vector2D readMinMaxCoords(Scanner scanner) {
+    FileExceptionValidator.validateHasNextLine(scanner);
     String[] lowerLeft = scanner.nextLine().split("#")[0].split(",");
+    FileExceptionValidator.validateArrayLength(lowerLeft, 2, "Invalid coordinate data");
     return new Vector2D(
             Double.parseDouble(lowerLeft[0].trim()),
             Double.parseDouble(lowerLeft[1].trim())
     );
   }
 
-  private static String identifyTranformation(Scanner scanner) {
+  private static String identifyTransformation(Scanner scanner) {
     return Stream.generate(scanner::nextLine)
             .map(String::trim)
             .filter(line -> !line.startsWith("#") && !line.isEmpty())
             .findFirst()
-            .orElse("");
+            .orElseThrow(() -> new IllegalArgumentException("Invalid or missing transformation type"));
   }
+
 }

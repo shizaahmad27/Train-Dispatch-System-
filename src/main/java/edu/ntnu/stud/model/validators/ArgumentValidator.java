@@ -44,15 +44,6 @@ public class ArgumentValidator {
       throw new IllegalArgumentException(s);
     }
   }
-  public static void vectorNotNullValidator(Vector2D vector2D) {
-    affineTransformConstructorValidator(vector2D == null, "Vector cannot be null");
-  }
-  public static void matrixNotNullValidator(Matrix2x2 matrix2x2) {
-    affineTransformConstructorValidator(matrix2x2 == null, "Matrix cannot be null");
-  }
-  public static void vectorPointNotNullValidator(Vector2D point) {
-    affineTransformConstructorValidator(point == null, "vector point cannot be null.");
-  }
 
   public static void vector2DConctructorValidator(double x0, double x1) {
     if (Double.isNaN(x0) || Double.isNaN(x1)) {
@@ -82,8 +73,8 @@ public class ArgumentValidator {
    * @throws IllegalArgumentException if the real part is not within the valid range
    */
   public static void validateRealPartValue(double realPart) {
-    if (realPart < -3.5 || realPart > 2) {
-      throw new IllegalArgumentException("Real part must be between -3.5 and 2");
+    if (realPart < -10 || realPart > 10) {
+      throw new IllegalArgumentException("Real part must be between -10 and 10");
     }
   }
 
@@ -94,8 +85,8 @@ public class ArgumentValidator {
    * @throws IllegalArgumentException if the imaginary part is not within the valid range
    */
   public static void validateImaginaryPartValue(double imaginaryPart) {
-    if (imaginaryPart < -1 || imaginaryPart > 1) {
-      throw new IllegalArgumentException("Imaginary part must be between -1 and 1");
+    if (imaginaryPart < -5 || imaginaryPart > 5) {
+      throw new IllegalArgumentException("Imaginary part must be between -5 and 5");
     }
   }
 

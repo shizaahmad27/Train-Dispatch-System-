@@ -35,10 +35,9 @@ public class AffineTransform2D implements Transform2D {
    */
   @Override
   public Vector2D transform(Vector2D point) {
-    ArgumentValidator.vectorPointNotNullValidator(point);
+    ArgumentValidator.affineTransformConstructorValidator(point == null, "Point cannot be null");
     return matrix.multiply(point).add(vector);
   }
-
 
   public Matrix2x2 getMatrix() {
     return matrix;
@@ -49,12 +48,12 @@ public class AffineTransform2D implements Transform2D {
     }
 
   public void setMatrix(Matrix2x2 matrix2x2) {
-    ArgumentValidator.matrixNotNullValidator(matrix2x2);
+    ArgumentValidator.affineTransformConstructorValidator(matrix2x2 == null, "Matrix cannot be null");
     this.matrix = matrix2x2;
     }
 
   public void setVector(Vector2D vector2D) {
-    ArgumentValidator.vectorNotNullValidator(vector2D);
+    ArgumentValidator.affineTransformConstructorValidator(vector2D == null, "Vector cannot be null");
     this.vector = vector2D;
   }
 

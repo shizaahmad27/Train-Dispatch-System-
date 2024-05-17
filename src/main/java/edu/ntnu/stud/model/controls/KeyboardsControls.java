@@ -18,7 +18,6 @@ public class KeyboardsControls implements EventHandler<KeyEvent> {
   }
 
 
-
   public void removeObserver(KeyboardObserver observer) {
     ArgumentValidator.observerNotNullValidator(observer);
     observers.remove(observer);

@@ -162,7 +162,6 @@ public class ActionController {
 
   public void addIteration() {
     if (this.mandelbrotSet && mandelbrotIterations < 1000) {
-      System.out.println(this.mandelbrotIterations);
       this.mandelbrotIterations += 10;
     }
   }
@@ -180,7 +179,7 @@ public class ActionController {
       this.description = ChaosGameDescriptionFactory.createFractal(selectedFractal);
       initializeCanvasAndGame();
       Image fractalImage;
-      if (selectedFractal == "Mandelbrot") {
+      if (selectedFractal.equals("Mandelbrot")) {
         this.mandelbrotSet = true;
         MandelbrotSet mandelbrotSet = new MandelbrotSet(WIDTH, HEIGHT,  mandelbrotIterations);
         fractalImage = mandelbrotSet.generateMandelbrotSet();
