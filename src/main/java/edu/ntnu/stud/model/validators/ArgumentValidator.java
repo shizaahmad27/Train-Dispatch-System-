@@ -1,5 +1,6 @@
 package edu.ntnu.stud.model.validators;
 
+import edu.ntnu.stud.model.interfaces.KeyboardObserver;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
@@ -102,6 +103,12 @@ public class ArgumentValidator {
   public static void complexNumberNotNullValidator(Complex otherComplexNum) {
     if (otherComplexNum == null) {
       throw new IllegalArgumentException("Null Complex number is not allowed.");
+    }
+  }
+
+  public static void observerNotNullValidator(KeyboardObserver observer) {
+    if (observer == null) {
+      throw new IllegalArgumentException("Observer cannot be null");
     }
   }
 }
