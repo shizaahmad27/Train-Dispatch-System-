@@ -2,18 +2,17 @@ package edu.ntnu.stud.model.transformation;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;
 import javafx.scene.paint.Color;
+import edu.ntnu.stud.model.validators.ArgumentValidator;
 
 public class MandelbrotSet {
   private final int width;
   private final int height;
-  private final double zoom;
   private final int maxIterations;
-  private final ColorUtils colorUtils = new ColorUtils();
 
-  public MandelbrotSet(int width, int height, double zoom, int maxIterations) {
+  public MandelbrotSet(int width, int height, int maxIterations) {
+    ArgumentValidator.mandelbrotSetConstructorValidator(width, height, maxIterations);
     this.width = width;
     this.height = height;
-    this.zoom = zoom;
     this.maxIterations = maxIterations;
   }
 
@@ -25,10 +24,10 @@ public class MandelbrotSet {
       for (int y = 0; y < height; y++) {
         double zReal = 0;
         double zImag = 0;
-        double cReal = (x - width / 2) / (0.5 * zoom * width);
-        double cImag = (y - height / 2) / (0.5 * zoom * height);
+        double cReal = (x - width / 2) / (0.35 * width);
+        double cImag = (y - height / 2) / (0.35 * height);
         int iter = maxIterations;
-        while (zReal * zImag + zReal * zImag < 4 && iter > 0) {
+        while (zReal * zReal + zImag * zImag < 4 && iter > 0) {
           double tmp = zReal * zReal - zImag * zImag + cReal;
           zImag = 2.0 * zReal * zImag + cImag;
           zReal = tmp;

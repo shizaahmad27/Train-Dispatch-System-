@@ -5,8 +5,8 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 
-public class ExceptionValidator {
-  private static final Logger LOGGER = Logger.getLogger(ExceptionValidator.class.getName());
+public class FileExceptionValidator {
+  private static final Logger LOGGER = Logger.getLogger(FileExceptionValidator.class.getName());
 
   public static void validateFileExists(File file) throws FileNotFoundException {
     if (!file.exists() || file.isDirectory()) {

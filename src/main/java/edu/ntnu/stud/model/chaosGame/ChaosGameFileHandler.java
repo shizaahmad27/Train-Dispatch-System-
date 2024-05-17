@@ -1,7 +1,7 @@
 package edu.ntnu.stud.model.chaosGame;
 
 import edu.ntnu.stud.model.exception.FileOperationException;
-import edu.ntnu.stud.model.validators.ExceptionValidator;
+import edu.ntnu.stud.model.validators.FileExceptionValidator;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
@@ -44,7 +44,7 @@ public class ChaosGameFileHandler {
       description.setFilePath(path);
       return description;
     } catch (FileNotFoundException e) {
-      ExceptionValidator.logException(e, "File not found: " + path);
+      FileExceptionValidator.logException(e, "File not found: " + path);
       throw e;
     }
   }
@@ -63,7 +63,7 @@ public class ChaosGameFileHandler {
                 try {
                   writer.write(type + "\n");
                 } catch (IOException e) {
-                  ExceptionValidator.logException(e, "An error occurred while writing to the file: " + path);
+                  FileExceptionValidator.logException(e, "An error occurred while writing to the file: " + path);
                 }
               });
       writeCoordinates(writer, description);
@@ -76,7 +76,7 @@ public class ChaosGameFileHandler {
   }
 
   private static void throwException(IOException e, String x, String path) throws FileOperationException {
-    ExceptionValidator.logException(e, x + path);
+    FileExceptionValidator.logException(e, x + path);
     throw new FileOperationException(x + path, e);
   }
 
@@ -121,7 +121,7 @@ public class ChaosGameFileHandler {
           writeJulia(writer, julia, hasWrittenJulia);
         }
       } catch (IOException e) {
-        ExceptionValidator.logException(e, "An error occurred while writing transformations to the file");
+        FileExceptionValidator.logException(e, "An error occurred while writing transformations to the file");
       }
     });
   }

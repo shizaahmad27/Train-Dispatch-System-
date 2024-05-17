@@ -8,7 +8,7 @@ import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.transformation.AffineTransform2D;
 import edu.ntnu.stud.model.transformation.JuliaTransform;
 import edu.ntnu.stud.model.transformation.MandelbrotSet;
-import edu.ntnu.stud.model.validators.ExceptionValidator;
+import edu.ntnu.stud.model.validators.FileExceptionValidator;
 import edu.ntnu.stud.model.math.Vector2D;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -67,11 +67,11 @@ public class ActionController {
   private boolean validateAndLoadFile(File file, TextArea feedbackTextArea) {
     if (file.exists() && !file.isDirectory()) {
       try {
-        ExceptionValidator.validateFileExists(file);
+        FileExceptionValidator.validateFileExists(file);
         this.description = readDescriptionFromFile(file);
         return true;
       } catch (FileNotFoundException ex) {
-        ExceptionValidator.logException(ex, FILE_NOT_FOUND + file.getName());
+        FileExceptionValidator.logException(ex, FILE_NOT_FOUND + file.getName());
         updateFeedback(feedbackTextArea, FILE_NOT_FOUND + file.getName());
       }
     } else {
@@ -182,7 +182,7 @@ public class ActionController {
       Image fractalImage;
       if (selectedFractal == "Mandelbrot") {
         this.mandelbrotSet = true;
-        MandelbrotSet mandelbrotSet = new MandelbrotSet(WIDTH, HEIGHT, 0.7, mandelbrotIterations);
+        MandelbrotSet mandelbrotSet = new MandelbrotSet(WIDTH, HEIGHT,  mandelbrotIterations);
         fractalImage = mandelbrotSet.generateMandelbrotSet();
         canvas = null;
       } else {
@@ -194,7 +194,7 @@ public class ActionController {
       updateFeedback(feedbackTextArea, "Fractal displayed: " + selectedFractal);
 
     } catch (FileNotFoundException e) {
-      ExceptionValidator.logException(
+      FileExceptionValidator.logException(
               e, "An error occurred while creating the fractal: " + selectedFractal);
     }
   }
@@ -238,7 +238,7 @@ public class ActionController {
   }
 
   private void handleFileOperationError(Exception e, TextArea feedbackTextArea, String fileName) {
-    ExceptionValidator.logException(e, "Error handling file: " + fileName);
+    FileExceptionValidator.logException(e, "Error handling file: " + fileName);
     updateFeedback(feedbackTextArea, "Error occurred while handling file: " + fileName);
   }
 

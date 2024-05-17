@@ -52,23 +52,4 @@ public class Vector2D {
     }
     return new Vector2D(x0 + other.x0, x1 + other.x1);
   }
-
-  /**
-   * Method that subtracts two vectors and returns the result.
-   *
-   * @param other the other vector to subtract from this vector
-   * @return the vector 2 d
-   * @throws IllegalArgumentException if the vector is null.
-
-   */
-  public Vector2D subtract(Vector2D other) {
-    if (other == null) {
-      throw new IllegalArgumentException("Null Vector2D is not allowed");
-    }
-    return new Vector2D(x0 - other.x0, x1 - other.x1);
-  }
-
-  public Vector2D multiply(double scalar) {
-    return new Vector2D(x0 * scalar, x1 * scalar);
-  }
 }
