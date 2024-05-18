@@ -19,29 +19,31 @@ import java.io.File;
 import java.io.FileNotFoundException;
 
 public class ActionController {
-  private ChaosGameDescription description;
-  private ChaosGameFileHandler chaosGameFileHandler;
-  private ChaosGameFractalFactory fractalFactory;
-  private ChaosGameCanvas canvas;
-  private ChaosGame game;
-  private MediatorController mediatorController;
-  private final UIHandler uiHandler;
-  private final ParameterController parameterController;
-  private static final String TEXT_FILES_DIR = "src/main/resources/textFiles/";
-  private static final int MAX_STEPS = 10000000;
-  private static int INITIAL_MANDELBROT_ITERATIONS= 40;
-  private static final int INCREASE_MANDELBROT_ITERATIONS = 10;
-
-  private boolean mandelbrotSet = false;
-
   public static final int HEIGHT = 1000;
   public static final int WIDTH = 1000;
+  private static final String TEXT_FILES_DIR = "src/main/resources/textFiles/";
+  private static final int MAX_STEPS = 10000000;
+  private final UIHandler uiHandler;
+  private final ParameterController parameterController;
+  public ChaosGameDescription description;
+  private ChaosGameFileHandler chaosGameFileHandler;
+  private final ChaosGameFractalFactory fractalFactory;
+  public ChaosGameCanvas canvas;
+  public ChaosGame game;
+  private final MediatorController mediatorController;
+  private MandelbrotController mandelbrotController;
 
-  public ActionController(ParameterController parameterController, MediatorController mediatorController, ChaosGameFractalFactory fractalFactory, UIHandler uiHandler) {
+  public ActionController(
+      ParameterController parameterController,
+      MediatorController mediatorController,
+      ChaosGameFractalFactory fractalFactory,
+      UIHandler uiHandler,
+      MandelbrotController mandelbrotController) {
     this.parameterController = parameterController;
     this.mediatorController = mediatorController;
     this.fractalFactory = fractalFactory;
     this.uiHandler = uiHandler;
+    this.mandelbrotController = mandelbrotController;
   }
 
   public void setChaosGameFileHandler(ChaosGameFileHandler chaosGameFileHandler) {
@@ -49,11 +51,17 @@ public class ActionController {
   }
 
   private void initializeCanvasAndGame() {
-    this.canvas = new ChaosGameCanvas(WIDTH, HEIGHT, this.description.getMinCoords(), this.description.getMaxCoords());
+    this.canvas =
+        new ChaosGameCanvas(
+            WIDTH, HEIGHT, this.description.getMinCoords(), this.description.getMaxCoords());
     this.game = new ChaosGame(description, canvas);
   }
 
-  public void confirmButton(ComboBox<String> fileComboBox, File folder, TextArea feedbackTextArea, Button... controlButtons) {
+  public void confirmButton(
+      ComboBox<String> fileComboBox,
+      File folder,
+      TextArea feedbackTextArea,
+      Button... controlButtons) {
     String selectedFileName = fileComboBox.getValue();
     File file = new File(folder.getAbsolutePath(), selectedFileName);
     try {
@@ -66,17 +74,25 @@ public class ActionController {
     }
   }
 
-  public void confirmNameButton(ComboBox<String> fileComboBox, TextArea feedbackTextArea, ComboBox<String> createEmptyFractalCombo, TextField emptyFractalName, TextField numTransformationsField) {
+  public void confirmNameButton(
+      ComboBox<String> fileComboBox,
+      TextArea feedbackTextArea,
+      ComboBox<String> createEmptyFractalCombo,
+      TextField emptyFractalName,
+      TextField numTransformationsField) {
     String selectedFractalType = createEmptyFractalCombo.getValue();
     String newFileName = emptyFractalName.getText();
 
     try {
-      InputValidator.validateFractalInputs(selectedFractalType, newFileName, numTransformationsField);
-      ChaosGameDescription description = fractalFactory.createDescription(selectedFractalType, numTransformationsField);
+      InputValidator.validateFractalInputs(
+          selectedFractalType, newFileName, numTransformationsField);
+      ChaosGameDescription description =
+          fractalFactory.createDescription(selectedFractalType, numTransformationsField);
       if (description != null) {
         String newFilePath = TEXT_FILES_DIR + newFileName + ".txt";
         chaosGameFileHandler.writeToFile(description, newFilePath);
-        feedbackTextArea.appendText("New fractal file created successfully: " + newFileName + ".txt\n");
+        feedbackTextArea.appendText(
+            "New fractal file created successfully: " + newFileName + ".txt\n");
         mediatorController.updateFileComboBox(fileComboBox);
       }
     } catch (InvalidFormatException e) {
@@ -86,19 +102,10 @@ public class ActionController {
     }
   }
 
-  public void increaseIterations() {
-    if (this.mandelbrotSet && INITIAL_MANDELBROT_ITERATIONS < HEIGHT) {
-      INITIAL_MANDELBROT_ITERATIONS += INCREASE_MANDELBROT_ITERATIONS;
-    }
-  }
 
-  public void decreaseIterations() {
-    if (this.mandelbrotSet && INITIAL_MANDELBROT_ITERATIONS > INCREASE_MANDELBROT_ITERATIONS) {
-      INITIAL_MANDELBROT_ITERATIONS -= INCREASE_MANDELBROT_ITERATIONS;
-    }
-  }
 
-  public void displayFractalsCombo(TextArea feedbackTextArea, ImageView imageView, ComboBox<String> displayFractalsCombo) {
+  public void displayFractalsCombo(
+      TextArea feedbackTextArea, ImageView imageView, ComboBox<String> displayFractalsCombo) {
     String selectedFractal = displayFractalsCombo.getValue();
     try {
       this.description = ChaosGameDescriptionFactory.createFractal(selectedFractal);
@@ -107,17 +114,27 @@ public class ActionController {
       imageView.setImage(fractalImage);
       feedbackTextArea.appendText("Fractal displayed: " + selectedFractal + "\n");
     } catch (FileNotFoundException e) {
-      FileExceptionValidator.handleFileNotFoundException(e, feedbackTextArea, new File(selectedFractal));
+      FileExceptionValidator.handleFileNotFoundException(
+          e, feedbackTextArea, new File(selectedFractal));
     }
+  }
+
+  public void increaseMandelbrotIterations() {
+    mandelbrotController.increaseIterations();
+  }
+
+  public void decreaseMandelbrotIterations() {
+    mandelbrotController.decreaseIterations();
   }
 
   private Image generateFractalImage(String selectedFractal) {
     if (selectedFractal.equals("Mandelbrot")) {
-      this.mandelbrotSet = true;
-      MandelbrotSet mandelbrotSet = new MandelbrotSet(WIDTH, HEIGHT, INITIAL_MANDELBROT_ITERATIONS);
+      mandelbrotController.setActive(true);
+      int mandelbrotIterations = mandelbrotController.getMandelbrotIterations();
+      MandelbrotSet mandelbrotSet = new MandelbrotSet(WIDTH, HEIGHT, mandelbrotIterations);
       return mandelbrotSet.generateMandelbrotSet();
     } else {
-      this.mandelbrotSet = false;
+      mandelbrotController.setActive(false);
       game.runSteps(MAX_STEPS);
       return canvas.generateFractalImage();
     }
@@ -142,7 +159,9 @@ public class ActionController {
 
   public void confirmIterationsButton(TextArea feedbackTextArea, TextField iterationsField) {
     try {
-      InputValidator.validateNumberInput(iterationsField.getText(), "Invalid number of iterations entered. Must be an integer in the range [1, 10000000].");
+      InputValidator.validateNumberInput(
+          iterationsField.getText(),
+          "Invalid number of iterations entered. Must be an integer in the range [1, 10000000].");
       runIterations(feedbackTextArea, iterationsField);
     } catch (InvalidFormatException e) {
       feedbackTextArea.appendText(e.getMessage() + "\n");
@@ -156,7 +175,8 @@ public class ActionController {
       game.runSteps(iterationsInt);
       feedbackTextArea.appendText("Iterations completed successfully.\n");
     } else {
-      feedbackTextArea.appendText("No iterations entered or no fractal data available. Make sure to read file first.\n");
+      feedbackTextArea.appendText(
+          "No iterations entered or no fractal data available. Make sure to read file first.\n");
     }
   }
 

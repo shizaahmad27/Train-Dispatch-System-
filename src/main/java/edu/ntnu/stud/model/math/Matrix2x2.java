@@ -1,5 +1,8 @@
 package edu.ntnu.stud.model.math;
+
 import edu.ntnu.stud.model.validators.ArgumentValidator;
+
+import java.util.Objects;
 
 /**
  * The class Matrix2x2 represents a 2x2 matrix with four values. The class contains a method for
@@ -17,6 +20,7 @@ public class Matrix2x2 {
    * @param a00 value of first row and first column.
    * @param a01 value of first row and second column.
    * @param a10 value of second row and first column.
+   * @param a11 value of second row and second column.
    * @throws IllegalArgumentException if any of the values are NaN.
    */
   public Matrix2x2(double a00, double a01, double a10, double a11) {
@@ -26,8 +30,6 @@ public class Matrix2x2 {
     this.a10 = a10;
     this.a11 = a11;
   }
-
-
 
   /**
    * Method for multiplying the matrix with a vector.
@@ -79,4 +81,20 @@ public class Matrix2x2 {
     return a11;
   }
 
- }
+  /**
+   * Implemented for testing purposes.
+   * @param o
+   * @return
+   */
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) return true;
+    if (o == null || getClass() != o.getClass()) return false;
+    Matrix2x2 matrix2x2 = (Matrix2x2) o;
+    return Double.compare(matrix2x2.a00, a00) == 0 &&
+            Double.compare(matrix2x2.a01, a01) == 0 &&
+            Double.compare(matrix2x2.a10, a10) == 0 &&
+            Double.compare(matrix2x2.a11, a11) == 0;
+  }
+}

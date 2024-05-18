@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 
 /**
  * Use of the mediator design pattern for a critical method to be used in both
- * action and parameter controller
+ * action and parameter controller classes.
  */
 public class MediatorController {
   private static final String TEXT_FILES_DIR = "src/main/resources/textFiles/";

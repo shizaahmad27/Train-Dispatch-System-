@@ -222,4 +222,10 @@ public class ArgumentValidator {
       throw new IllegalArgumentException(s);
     }
   }
+
+  public static void validatePoint(Vector2D point) {
+    if (point == null) {
+      throw new IllegalArgumentException("Point cannot be null");
+    }
+  }
 }

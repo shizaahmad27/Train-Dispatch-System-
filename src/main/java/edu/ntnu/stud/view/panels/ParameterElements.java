@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.function.BiConsumer;
 
 public record ParameterElements(TextArea feedbackTextArea) {
-  private static final Stage editorStage = new Stage();
+  public static final Stage editorStage = new Stage();
 
   public GridPane getGridPane(List<TextField> textFields) {
     GridPane grid = new GridPane();

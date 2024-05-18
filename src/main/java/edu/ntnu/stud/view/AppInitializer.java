@@ -2,6 +2,7 @@ package edu.ntnu.stud.view;
 
 import edu.ntnu.stud.controller.*;
 import edu.ntnu.stud.controller.fractalActionController.ActionController;
+import edu.ntnu.stud.controller.fractalActionController.MandelbrotController;
 import edu.ntnu.stud.controller.fractalActionController.UIHandler;
 import edu.ntnu.stud.controller.parameterActionController.FileOperations;
 import edu.ntnu.stud.controller.parameterActionController.ParameterChangeHandler;
@@ -41,7 +42,8 @@ public class AppInitializer {
     ParameterController parameterController = new ParameterController(parameterElements, mediatorController, fileOperations, parameterChangeHandler);
     ChaosGameFractalFactory chaosGameFractalFactory = new ChaosGameFractalFactory();
     UIHandler uiHandler = new UIHandler();
-    ActionController actionController = new ActionController(parameterController, mediatorController,chaosGameFractalFactory, uiHandler);
+    MandelbrotController mandelbrotController = new MandelbrotController();
+    ActionController actionController = new ActionController(parameterController, mediatorController,chaosGameFractalFactory, uiHandler, mandelbrotController);
     ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
     ChaosGameCanvas chaosGameCanvas = new ChaosGameCanvas(
             ChaosGameDisplay.WIDTH, ChaosGameDisplay.HEIGHT, new Vector2D(-1, -1), new Vector2D(1, 1));

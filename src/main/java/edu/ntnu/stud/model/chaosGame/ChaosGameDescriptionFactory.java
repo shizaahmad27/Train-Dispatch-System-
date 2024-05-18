@@ -17,7 +17,7 @@ import edu.ntnu.stud.model.validators.ArgumentValidator;
 
 public class ChaosGameDescriptionFactory {
 
-    private static final ChaosGameFileHandler fileHandler = new ChaosGameFileHandler();
+    public static ChaosGameFileHandler fileHandler = new ChaosGameFileHandler();
 
     /**
      * Switch method for choosing the fractal to be generated.
