@@ -197,6 +197,7 @@ public class ActionController {
     } catch (FileNotFoundException e) {
       FileExceptionValidator.logException(
               e, "An error occurred while creating the fractal: " + selectedFractal);
+      updateFeedback(feedbackTextArea, "Unable to display fractal. File not found.");
     }
   }
 

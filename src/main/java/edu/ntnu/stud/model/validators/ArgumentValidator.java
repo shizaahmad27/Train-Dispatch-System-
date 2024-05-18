@@ -172,4 +172,25 @@ public class ArgumentValidator {
       throw new IllegalArgumentException("Coordinates cannot be null");
     }
   }
+
+  public static void validateDimensionsCanvas(int width, int height) {
+    if (width <= 0 || height <= 0) {
+      throw new IllegalArgumentException("Width and height must be greater than zero");
+    }
+  }
+
+  public static void validateCoordinatesCanvas(Vector2D minCoords, Vector2D maxCoords) {
+    if (minCoords == null || maxCoords == null) {
+      throw new IllegalArgumentException("MinCoords and MaxCoords cannot be null");
+    }
+    if (minCoords.getX0() > maxCoords.getX0() || minCoords.getX1() > maxCoords.getX1()) {
+      throw new IllegalArgumentException("MinCoords must be less than MaxCoords");
+    }
+  }
+
+  public static void validateCoordinateDifferencesCanvas(Vector2D minCoords, Vector2D maxCoords) {
+    if (minCoords.getX0() == maxCoords.getX0() || minCoords.getX1() == maxCoords.getX1()) {
+      throw new IllegalArgumentException("Coordinate differences must be non-zero");
+    }
+  }
 }

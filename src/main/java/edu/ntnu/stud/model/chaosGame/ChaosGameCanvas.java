@@ -2,34 +2,26 @@ package edu.ntnu.stud.model.chaosGame;
 
 import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.model.transformation.AffineTransform2D;
-import edu.ntnu.stud.model.transformation.MandelbrotSet;
 import javafx.scene.image.Image;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;
 import javafx.scene.paint.Color;
 import edu.ntnu.stud.model.math.Matrix2x2;
-import javafx.scene.canvas.GraphicsContext;
+import edu.ntnu.stud.model.validators.ArgumentValidator;
 
 public class ChaosGameCanvas {
+    public static int colorCounter = 0;
     private final int width;
     private final int height;
     private final int[][] canvas;
     private final Vector2D minCoords;
     private final Vector2D maxCoords;
-    public static int colorCounter = 0;
     private final AffineTransform2D transformCoordsToIndices;
 
   public ChaosGameCanvas(int width, int height, Vector2D minCoords, Vector2D maxCoords) {
-        if (width <= 0 || height <= 0) {
-            throw new IllegalArgumentException("Width and height must be greater than zero");
-        }
-        if (minCoords == null || maxCoords == null) {
-            throw new IllegalArgumentException("MinCoords and maxCoords cannot be null");
-        }
-        if (minCoords.getX0() > maxCoords.getX0() || minCoords.getX1() > maxCoords.getX1()) {
-            throw new IllegalArgumentException("MinCoords must be less than maxCoords");
-        }
-        this.width = width;
+    ArgumentValidator.validateDimensionsCanvas(width, height);
+    ArgumentValidator.validateCoordinatesCanvas(minCoords, maxCoords);
+    this.width = width;
         this.height = height;
         this.minCoords = minCoords;
         this.maxCoords = maxCoords;
@@ -49,7 +41,8 @@ public class ChaosGameCanvas {
     }
 
     private AffineTransform2D transformCoordsToIndices() {
-        Matrix2x2 matrix = new Matrix2x2(
+      ArgumentValidator.validateCoordinateDifferencesCanvas(minCoords, maxCoords);
+      Matrix2x2 matrix = new Matrix2x2(
                 (width - 1) / ((maxCoords.getX0() - minCoords.getX0())),
                 0,
                 0,
