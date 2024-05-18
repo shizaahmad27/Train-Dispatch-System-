@@ -1,6 +1,6 @@
 package edu.ntnu.stud.view.display;
 
-import edu.ntnu.stud.controller.ActionController;
+import edu.ntnu.stud.controller.fractalActionController.ActionController;
 
 import edu.ntnu.stud.controller.parameterActionController.ParameterController;
 import edu.ntnu.stud.model.chaosGame.ChaosGame;
@@ -140,12 +140,12 @@ public class ChaosGameDisplay implements ChaosGameObserver {
         );
         break;
       case "ADD_ITER":
-        actionController.addIteration();
+        actionController.increaseIterations();
         actionController.displayFractalsCombo(panelCreator.getFeedbackTextArea(),
                 panelCreator.getImageView(), panelCreator.getDisplayFractalsCombo());
         break;
       case "SUB_ITER":
-        actionController.subIteration();
+        actionController.decreaseIterations();
         actionController.displayFractalsCombo(panelCreator.getFeedbackTextArea(),
                 panelCreator.getImageView(), panelCreator.getDisplayFractalsCombo());
         break;

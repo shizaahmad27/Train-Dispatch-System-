@@ -11,7 +11,7 @@ public class InputValidator {
 
   public static void validateTextFieldInput(String input, String errorMessage) {
     if (input == null || input.trim().isEmpty()) {
-      throw new IllegalArgumentException(errorMessage);
+      throw new InvalidFormatException(errorMessage);
     }
   }
 
@@ -76,5 +76,13 @@ public class InputValidator {
       errors.add(e.getMessage());
     }
     return errors;
+  }
+
+  public static void validateFractalInputs(String selectedFractalType, String newFileName, TextField numTransformationsField) throws InvalidFormatException {
+    InputValidator.validateTextFieldInput(selectedFractalType, "No fractal type selected.");
+    InputValidator.validateTextFieldInput(newFileName, "No file name entered.");
+    if ("Affine".equalsIgnoreCase(selectedFractalType)) {
+      InputValidator.validateTextFieldInput(numTransformationsField.getText(), "Number of transformations is required for Affine type.");
+    }
   }
 }

@@ -21,7 +21,9 @@ public class FileOperations {
     try {
       String path = fileName.isEmpty() ? originalFilePath : "src/main/resources/textFiles/" + fileName + ".txt";
       chaosGameFileHandler.writeToFile(description, path);
-      feedbackTextArea.appendText("Changes saved to " + (fileName.isEmpty() ? "existing file." : "new file: " + fileName + ".txt\n"));
+      feedbackTextArea.appendText(
+          "Changes saved to "
+              + (fileName.isEmpty() ? "existing file.\n" : "new file: " + fileName + ".txt\n"));
       Platform.runLater(() -> mediatorController.updateFileComboBox(fileComboBox)); // update the fileComboBox immediately after file creation
     } catch (FileOperationException e) {
       feedbackTextArea.appendText("An error occurred while writing to the file" + (fileName.isEmpty() ? "" : ": " + fileName + ".txt\n"));

@@ -29,7 +29,6 @@ public class ChaosGameCanvas {
         this.transformCoordsToIndices = transformCoordsToIndices();
   }
 
-
     public void putPixel(Vector2D point) {
         Vector2D transformedPoint = transformCoordsToIndices.transform(point);
         int i = (int) transformedPoint.getX0();

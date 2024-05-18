@@ -1,12 +1,15 @@
 package edu.ntnu.stud.view;
 
 import edu.ntnu.stud.controller.*;
+import edu.ntnu.stud.controller.fractalActionController.ActionController;
+import edu.ntnu.stud.controller.fractalActionController.UIHandler;
 import edu.ntnu.stud.controller.parameterActionController.FileOperations;
 import edu.ntnu.stud.controller.parameterActionController.ParameterChangeHandler;
 import edu.ntnu.stud.controller.parameterActionController.ParameterController;
 import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
+import edu.ntnu.stud.model.chaosGame.ChaosGameFractalFactory;
 import edu.ntnu.stud.model.controls.KeyboardsControls;
 import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.view.display.ChaosGameDisplay;
@@ -36,11 +39,13 @@ public class AppInitializer {
             new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<>());
     ParameterChangeHandler parameterChangeHandler = new ParameterChangeHandler(chaosGameDescription);
     ParameterController parameterController = new ParameterController(parameterElements, mediatorController, fileOperations, parameterChangeHandler);
-    ActionController actionController = new ActionController(parameterController, mediatorController);
+    ChaosGameFractalFactory chaosGameFractalFactory = new ChaosGameFractalFactory();
+    UIHandler uiHandler = new UIHandler();
+    ActionController actionController = new ActionController(parameterController, mediatorController,chaosGameFractalFactory, uiHandler);
     ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
     ChaosGameCanvas chaosGameCanvas = new ChaosGameCanvas(
             ChaosGameDisplay.WIDTH, ChaosGameDisplay.HEIGHT, new Vector2D(-1, -1), new Vector2D(1, 1));
-    PanelCreator panelCreator = new PanelCreator(actionController);
+    PanelCreator panelCreator = new PanelCreator(chaosGameFractalFactory);
 
     display = getDisplay(parameterElements, mediatorController, parameterController, actionController, chaosGameFileHandler, chaosGameDescription, chaosGameCanvas, panelCreator);
 

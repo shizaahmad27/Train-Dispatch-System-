@@ -1,6 +1,8 @@
 package edu.ntnu.stud.model.validators;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.exception.FileOperationException;
+import edu.ntnu.stud.model.exception.InvalidFormatException;
+import javafx.scene.control.TextArea;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -12,6 +14,7 @@ import java.util.logging.Logger;
 
 public class FileExceptionValidator {
   private static final Logger LOGGER = Logger.getLogger(FileExceptionValidator.class.getName());
+  private static final String FILE_NOT_FOUND = "File not found: ";
 
   public static void validateFileExists(File file) throws FileNotFoundException {
     if (!file.exists() || file.isDirectory()) {
@@ -65,6 +68,8 @@ public class FileExceptionValidator {
       throw new IllegalArgumentException("Missing coordinate data");
     }
   }
-
-
+  public static void handleFileNotFoundException(FileNotFoundException ex, TextArea feedbackTextArea, File file) {
+    FileExceptionValidator.logException(ex, FILE_NOT_FOUND + file.getName());
+    feedbackTextArea.appendText(FILE_NOT_FOUND + file.getName() + "\n");
+  }
 }

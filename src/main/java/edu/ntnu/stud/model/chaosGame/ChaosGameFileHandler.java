@@ -8,6 +8,7 @@ import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.model.transformation.AffineTransform2D;
 import edu.ntnu.stud.model.transformation.JuliaTransform;
 import edu.ntnu.stud.model.interfaces.Transform2D;
+import javafx.scene.control.TextArea;
 
 import java.io.*;
 import java.util.*;
@@ -15,6 +16,8 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class ChaosGameFileHandler {
+  private static final String FILE_NOT_FOUND = "File not found: ";
+  private static final String FILE_DOES_NOT_EXIST = "File does not exist: ";
 
   public ChaosGameDescription readFromFile(String path) throws FileNotFoundException {
     FileExceptionValidator.validateFilePath(path);
@@ -171,4 +174,25 @@ public class ChaosGameFileHandler {
             .orElseThrow(() -> new IllegalArgumentException("Invalid or missing transformation type"));
   }
 
+  public ChaosGameDescription validateAndLoadFile(File file, TextArea feedbackTextArea) throws FileNotFoundException {
+    if (file.exists() && !file.isDirectory()) {
+      if (!file.canRead()) {
+        throw new FileNotFoundException(FILE_NOT_FOUND + file.getName());
+      }
+      FileExceptionValidator.validateFileExists(file);
+      return readDescriptionFromFile(file);
+    } else {
+      throw new FileNotFoundException(FILE_DOES_NOT_EXIST + file.getName());
+    }
+  }
+
+  private ChaosGameDescription readDescriptionFromFile(File file) throws FileNotFoundException {
+    return readFromFile(file.getAbsolutePath());
+  }
+
+
+  public void handleFileOperationError(Exception e, TextArea feedbackTextArea, String fileName) {
+    FileExceptionValidator.logException(e, "Error handling file: " + fileName);
+    feedbackTextArea.appendText("Error occurred while handling file: " + fileName + "\n");
+  }
 }
