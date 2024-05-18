@@ -5,8 +5,6 @@ import java.util.List;
 
 import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Vector2D;
-import edu.ntnu.stud.model.transformation.MandelbrotSet;
-import javafx.scene.image.WritableImage;
 
 /**
  * A factory for creating ChaosGameDescription objects.
@@ -70,9 +68,6 @@ public class ChaosGameDescriptionFactory {
 
         }
 
-        /*private static ChaosGameDescription createMandelbrot() {
-
-        }*/
     /**
      * Method that generates a julia fractal from a given point.
      * @return a new ChaosGameDescription object for the Julia fractal.

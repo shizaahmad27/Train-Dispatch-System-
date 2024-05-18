@@ -31,6 +31,7 @@ public class ActionController {
   private ChaosGameFileHandler chaosGameFileHandler;
   private ChaosGameCanvas canvas;
   private ChaosGame game;
+  private MediatorController mediatorController;
   private final ParameterController parameterController;
   private static final String FILE_NOT_FOUND = "File not found: ";
   private static final String FILE_DOES_NOT_EXIST = "File does not exist: ";
@@ -41,8 +42,9 @@ public class ActionController {
   public static final int HEIGHT = 1000;
   public static final int WIDTH = 1000;
 
-  public ActionController(ParameterController parameterController) {
+  public ActionController(ParameterController parameterController, MediatorController mediatorController) {
     this.parameterController = parameterController;
+    this.mediatorController = mediatorController;
   }
 
   public void setChaosGameFileHandler(ChaosGameFileHandler chaosGameFileHandler) {
@@ -129,7 +131,7 @@ public class ActionController {
         if (description != null) {
           chaosGameFileHandler.writeToFile(description, newFilePath);
           updateFeedback(feedbackTextArea, "New fractal file created successfully: " + newFileName + ".txt");
-          updateFileComboBox(fileComboBox);
+          mediatorController.updateFileComboBox(fileComboBox);
         }
       } catch (NumberFormatException e) {
         updateFeedback(feedbackTextArea, "Invalid number of transformations entered.");
@@ -241,14 +243,6 @@ public class ActionController {
     updateFeedback(feedbackTextArea, "Error occurred while handling file: " + fileName);
   }
 
-  private void updateFileComboBox(ComboBox<String> fileComboBox) {
-    List<String> files = listFilesInDirectory(TEXT_FILES_DIR, name -> name.endsWith(".txt"));
-    files.forEach(name -> {
-      if (!fileComboBox.getItems().contains(name)) {
-        fileComboBox.getItems().add(name);
-      }
-    });
-  }
 
   public void createEmptyFractalComboAction(ComboBox<String> createEmptyFractalCombo, HBox nameNumField, TextField numTransformationsField) {
     String selectedType = createEmptyFractalCombo.getValue();

@@ -2,6 +2,7 @@ package edu.ntnu.stud.view;
 
 import edu.ntnu.stud.controller.ActionController;
 import edu.ntnu.stud.controller.KeyboardController;
+import edu.ntnu.stud.controller.MediatorController;
 import edu.ntnu.stud.controller.ParameterController;
 import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
@@ -41,8 +42,9 @@ public class AppInitializer {
   }
 
   private static ChaosGameDisplay getDisplay(ParameterElements parameterElements) {
-    ParameterController parameterController = new ParameterController(parameterElements);
-    ActionController actionController = new ActionController(parameterController);
+    MediatorController mediatorController  = new MediatorController();
+    ParameterController parameterController = new ParameterController(parameterElements, mediatorController);
+    ActionController actionController = new ActionController(parameterController, mediatorController);
     ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
     ChaosGameDescription chaosGameDescription = new ChaosGameDescription(
             new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<>());

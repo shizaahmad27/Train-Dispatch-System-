@@ -9,6 +9,7 @@ import edu.ntnu.stud.view.panels.ParameterElements;
 import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
@@ -29,9 +30,12 @@ public class ParameterController {
   private ChaosGameDescription description;
   private final Stage editorStage = new Stage();
   private String originalFilePath;
+  private final MediatorController mediatorController;
+  private final ComboBox<String> fileComboBox = new ComboBox<>();
 
-  public ParameterController(ParameterElements parameterElements) {
+  public ParameterController(ParameterElements parameterElements, MediatorController mediatorController) {
     this.parameterElements = parameterElements;
+    this.mediatorController = mediatorController;
   }
 
   public void setDescription(ChaosGameDescription description, String originalFilePath) {
@@ -40,7 +44,7 @@ public class ParameterController {
   }
 
   public void changeParameter(String title, List<TextField> textFields, TextArea feedbackTextArea,
-                              BiConsumer<List<TextField>, TextArea> action, HBox buttonBox, TextField fileNameField) {
+                              BiConsumer<List<TextField>, TextArea> action, HBox buttonBox, TextField fileNameField, ComboBox<String> fileComboBox) {
     editorStage.setTitle(title);
     editorStage.setAlwaysOnTop(true);
 
@@ -56,6 +60,7 @@ public class ParameterController {
       String path = fileName.isEmpty() ? originalFilePath : "src/main/resources/textFiles/" + fileName + ".txt";
       chaosGameFileHandler.writeToFile(description, path);
       feedbackTextArea.appendText("Changes saved to " + (fileName.isEmpty() ? "existing file." : "new file: " + fileName + ".txt\n"));
+      Platform.runLater(() -> mediatorController.updateFileComboBox(fileComboBox)); // update the fileComboBox immediately after file creation
     } catch (FileOperationException e) {
       feedbackTextArea.appendText(FILE_ERROR + (fileName.isEmpty() ? "" : ": " + fileName + ".txt\n"));
     }
@@ -74,7 +79,7 @@ public class ParameterController {
       changeParameter("Edit Constant C Value", textFields, feedbackTextArea, (fields, feedbackArea) -> {
         description.updateJuliaConstant(Double.parseDouble(fields.get(0).getText()), Double.parseDouble(fields.get(1).getText()));
         writeChangesToFile(feedbackTextArea, fileNameField.getText().trim());
-      }, new HBox(), fileNameField);
+      }, new HBox(), fileNameField, fileComboBox);
     } catch (Exception ex) {
       feedbackTextArea.appendText(REQUIRED_VALUES_ERROR);
     }
@@ -93,7 +98,7 @@ public class ParameterController {
       changeParameter("Edit Min Coordinates", textFields, feedbackTextArea, (fields, feedbackArea) -> {
         description.setMinCoords(new Vector2D(Double.parseDouble(fields.get(0).getText()), Double.parseDouble(fields.get(1).getText())));
         writeChangesToFile(feedbackTextArea, fileNameField.getText().trim());
-      }, new HBox(), fileNameField);
+      }, new HBox(), fileNameField, fileComboBox);
     } catch (Exception ex) {
       feedbackTextArea.appendText(FILE_ERROR);
     }
@@ -112,7 +117,7 @@ public class ParameterController {
       changeParameter("Edit Max Coordinates", textFields, feedbackTextArea, (fields, feedbackArea) -> {
         description.setMaxCoords(new Vector2D(Double.parseDouble(fields.get(0).getText()), Double.parseDouble(fields.get(1).getText())));
         writeChangesToFile(feedbackTextArea, fileNameField.getText().trim());
-      }, new HBox(), fileNameField);
+      }, new HBox(), fileNameField, fileComboBox);
     } catch (Exception ex) {
       feedbackTextArea.appendText(FILE_ERROR);
     }
@@ -121,7 +126,7 @@ public class ParameterController {
   public void changeVector(TextArea feedbackTextArea) {
     executeTransformationChange(feedbackTextArea, "Edit Vector Values",
             index -> description.getVector(index),
-            (index, fields) -> description.updateVector(index, Double.parseDouble(fields.get(0).getText()), Double.parseDouble(fields.get(1).getText())),
+            (index, fields) -> description.updateVector(index, Double.parseDouble(fields.getFirst().getText()), Double.parseDouble(fields.get(1).getText())),
             2);
   }
 
@@ -129,7 +134,7 @@ public class ParameterController {
     executeTransformationChange(feedbackTextArea, "Edit Matrix Values",
             index -> description.getMatrix().get(index),
             (index, fields) -> description.updateMatrix(index,
-                    Double.parseDouble(fields.get(0).getText()),
+                    Double.parseDouble(fields.getFirst().getText()),
                     Double.parseDouble(fields.get(1).getText()),
                     Double.parseDouble(fields.get(2).getText()),
                     Double.parseDouble(fields.get(3).getText())),
@@ -150,7 +155,7 @@ public class ParameterController {
       changeParameter(title, textFields, feedbackTextArea, (fields, feedbackArea) -> {
         updateTransform.accept(counter[0], fields);
         writeChangesToFile(feedbackTextArea, fileNameField.getText().trim());
-      }, buttonBox, fileNameField);
+      }, buttonBox, fileNameField, fileComboBox);
     } catch (Exception ex) {
       feedbackTextArea.appendText(REQUIRED_VALUES_ERROR);
     }
