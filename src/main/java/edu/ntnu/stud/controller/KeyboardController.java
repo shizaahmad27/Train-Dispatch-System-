@@ -1,9 +1,6 @@
 package edu.ntnu.stud.controller;
-
-import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.interfaces.KeyboardObserver;
 import edu.ntnu.stud.view.display.ChaosGameDisplay;
-import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 
 public class KeyboardController implements KeyboardObserver {

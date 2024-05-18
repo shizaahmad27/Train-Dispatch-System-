@@ -156,7 +156,7 @@ public class ActionController {
       game.runSteps(iterationsInt);
       feedbackTextArea.appendText("Iterations completed successfully.\n");
     } else {
-      feedbackTextArea.appendText("No iterations entered or no fractal data available.\n");
+      feedbackTextArea.appendText("No iterations entered or no fractal data available. Make sure to read file first.\n");
     }
   }
 
