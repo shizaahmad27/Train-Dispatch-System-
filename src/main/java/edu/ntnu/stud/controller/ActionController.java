@@ -1,5 +1,6 @@
 package edu.ntnu.stud.controller;
 
+import edu.ntnu.stud.controller.parameterActionController.ParameterController;
 import edu.ntnu.stud.model.chaosGame.*;
 import edu.ntnu.stud.model.exception.FileOperationException;
 import edu.ntnu.stud.model.interfaces.Transform2D;
@@ -219,13 +220,21 @@ public class ActionController {
   }
 
   public void confirmIterationsButton(TextArea feedbackTextArea, TextField iterationsField) {
+    try {
+      runIterations(feedbackTextArea, iterationsField);
+    } catch (NumberFormatException e) {
+      updateFeedback(feedbackTextArea, "Invalid number of iterations entered. Must be an integer in the range [1, 10000000].\n");
+    }
+  }
+
+  private void runIterations(TextArea feedbackTextArea, TextField iterationsField) {
     String iterations = iterationsField.getText();
     if (!iterations.isEmpty() && this.description != null) {
       int iterationsInt = Integer.parseInt(iterations);
       game.runSteps(iterationsInt);
-      updateFeedback(feedbackTextArea, "Iterations completed successfully.");
+      updateFeedback(feedbackTextArea, "Iterations completed successfully.\n");
     } else {
-      updateFeedback(feedbackTextArea, "No iterations entered or no fractal data available.");
+      updateFeedback(feedbackTextArea, "No iterations entered or no fractal data available.\n");
     }
   }
 

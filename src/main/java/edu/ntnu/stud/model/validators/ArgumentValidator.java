@@ -2,11 +2,12 @@ package edu.ntnu.stud.model.validators;
 
 import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
+import edu.ntnu.stud.model.exception.InvalidFormatException;
+import edu.ntnu.stud.model.exception.NullArgumentException;
 import edu.ntnu.stud.model.interfaces.ChaosGameObserver;
 import edu.ntnu.stud.model.interfaces.KeyboardObserver;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Complex;
-import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
 
 import java.io.File;
@@ -57,7 +58,7 @@ public class ArgumentValidator {
     if (Double.isNaN(x0) || Double.isNaN(x1)) {
       throw new IllegalArgumentException("NaN is not allowed");
     }
-    if (x0 < -1e5 || x0 > 1e5 || x1 < -1e5 || x1 > 1e5) {
+    if (x0 < -1e6 || x0 > 1e6 || x1 < -1e6 || x1 > 1e6) {
       throw new IllegalArgumentException("Coordinates must be within the range -1e5 to 1e5.");
     }
   }
@@ -141,7 +142,7 @@ public class ArgumentValidator {
 
   public static void validateFilePath(String filePath) {
     if (filePath == null || filePath.trim().isEmpty()) {
-      throw new IllegalArgumentException("File path cannot be null or empty");
+      throw new NullArgumentException("File path cannot be null or empty");
     }
   }
 
@@ -160,19 +161,19 @@ public class ArgumentValidator {
 
   public static void validateVectorValues(double x, double y) {
     if (Double.isNaN(x) || Double.isNaN(y) || Double.isInfinite(x) || Double.isInfinite(y)) {
-      throw new IllegalArgumentException("Vector values must be valid numbers");
+      throw new InvalidFormatException("Vector values must be valid numbers");
     }
   }
 
   public static void validateCoordinate(Vector2D coordinate, String message) {
     if (coordinate == null) {
-      throw new IllegalArgumentException(message);
+      throw new NullArgumentException(message);
     }
   }
 
   public static void validateMinMaxCoordinates(Vector2D minCoords, Vector2D maxCoords) {
     if (minCoords == null || maxCoords == null) {
-      throw new IllegalArgumentException("Coordinates cannot be null");
+      throw new NullArgumentException("Coordinates cannot be null");
     }
   }
 
@@ -184,7 +185,7 @@ public class ArgumentValidator {
 
   public static void validateCoordinatesCanvas(Vector2D minCoords, Vector2D maxCoords) {
     if (minCoords == null || maxCoords == null) {
-      throw new IllegalArgumentException("MinCoords and MaxCoords cannot be null");
+      throw new NullArgumentException("MinCoords and MaxCoords cannot be null");
     }
     if (minCoords.getX0() > maxCoords.getX0() || minCoords.getX1() > maxCoords.getX1()) {
       throw new IllegalArgumentException("MinCoords must be less than MaxCoords");
@@ -203,9 +204,6 @@ public class ArgumentValidator {
     if (canvas == null) {
       throw new IllegalArgumentException("Canvas cannot be null");
     }
-    if (description.getTransforms().isEmpty()) {
-      throw new IllegalArgumentException("Description must contain at least one transformation");
-    }
   }
 
   public static void validateSteps(int steps) {
@@ -217,6 +215,11 @@ public class ArgumentValidator {
   public static void validateObserver(ChaosGameObserver observer) {
     if (observer == null) {
       throw new IllegalArgumentException("Observer cannot be null");
+    }
+  }
+  public static void validateNonNullParameterController(boolean parameterElements, String s) {
+    if (parameterElements) {
+      throw new IllegalArgumentException(s);
     }
   }
 }

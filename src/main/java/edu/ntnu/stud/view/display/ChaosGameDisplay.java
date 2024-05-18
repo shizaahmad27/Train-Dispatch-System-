@@ -2,20 +2,16 @@ package edu.ntnu.stud.view.display;
 
 import edu.ntnu.stud.controller.ActionController;
 
-import edu.ntnu.stud.controller.ParameterController;
+import edu.ntnu.stud.controller.parameterActionController.ParameterController;
 import edu.ntnu.stud.model.chaosGame.ChaosGame;
 import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
 import edu.ntnu.stud.model.interfaces.ChaosGameObserver;
-import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.view.panels.BottomPanel;
 import edu.ntnu.stud.view.panels.PanelCreator;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
-
-import java.io.FileNotFoundException;
-import java.util.ArrayList;
 
 public class ChaosGameDisplay implements ChaosGameObserver {
 

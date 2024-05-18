@@ -1,9 +1,9 @@
 package edu.ntnu.stud.view;
 
-import edu.ntnu.stud.controller.ActionController;
-import edu.ntnu.stud.controller.KeyboardController;
-import edu.ntnu.stud.controller.MediatorController;
-import edu.ntnu.stud.controller.ParameterController;
+import edu.ntnu.stud.controller.*;
+import edu.ntnu.stud.controller.parameterActionController.FileOperations;
+import edu.ntnu.stud.controller.parameterActionController.ParameterChangeHandler;
+import edu.ntnu.stud.controller.parameterActionController.ParameterController;
 import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
@@ -21,15 +21,35 @@ import java.util.ArrayList;
 
 public class AppInitializer {
 
-  public void initialize(Stage primaryStage) {
-    TextArea feedbackTextArea = new TextArea();
-    ParameterElements parameterElements = new ParameterElements(feedbackTextArea);
-    ChaosGameDisplay display = getDisplay(parameterElements);
+  private final TextArea feedbackTextArea;
+  private final ParameterElements parameterElements;
+  private final ChaosGameDisplay display;
+  private final KeyboardsControls keyboardsControls;
+  private final KeyboardController keyboardController;
 
-    KeyboardsControls keyboardsControls = new KeyboardsControls();
-    KeyboardController keyboardController = new KeyboardController(display);
+  public AppInitializer() {
+    feedbackTextArea = new TextArea();
+    parameterElements = new ParameterElements(feedbackTextArea);
+    MediatorController mediatorController  = new MediatorController();
+    FileOperations fileOperations = new FileOperations(mediatorController);
+    ChaosGameDescription chaosGameDescription = new ChaosGameDescription(
+            new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<>());
+    ParameterChangeHandler parameterChangeHandler = new ParameterChangeHandler(chaosGameDescription);
+    ParameterController parameterController = new ParameterController(parameterElements, mediatorController, fileOperations, parameterChangeHandler);
+    ActionController actionController = new ActionController(parameterController, mediatorController);
+    ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
+    ChaosGameCanvas chaosGameCanvas = new ChaosGameCanvas(
+            ChaosGameDisplay.WIDTH, ChaosGameDisplay.HEIGHT, new Vector2D(-1, -1), new Vector2D(1, 1));
+    PanelCreator panelCreator = new PanelCreator(actionController);
+
+    display = getDisplay(parameterElements, mediatorController, parameterController, actionController, chaosGameFileHandler, chaosGameDescription, chaosGameCanvas, panelCreator);
+
+    keyboardsControls = new KeyboardsControls();
+    keyboardController = new KeyboardController(display);
     keyboardsControls.addObserver(keyboardController);
+  }
 
+  public void initialize(Stage primaryStage) {
     Scene scene = new Scene(display.getLayout());
 
     scene.addEventHandler(KeyEvent.KEY_PRESSED, keyboardsControls);
@@ -41,17 +61,7 @@ public class AppInitializer {
     primaryStage.show();
   }
 
-  private static ChaosGameDisplay getDisplay(ParameterElements parameterElements) {
-    MediatorController mediatorController  = new MediatorController();
-    ParameterController parameterController = new ParameterController(parameterElements, mediatorController);
-    ActionController actionController = new ActionController(parameterController, mediatorController);
-    ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
-    ChaosGameDescription chaosGameDescription = new ChaosGameDescription(
-            new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<>());
-    ChaosGameCanvas chaosGameCanvas = new ChaosGameCanvas(
-            ChaosGameDisplay.WIDTH, ChaosGameDisplay.HEIGHT, new Vector2D(-1, -1), new Vector2D(1, 1));
-    PanelCreator panelCreator = new PanelCreator(actionController);
-
+  private static ChaosGameDisplay getDisplay(ParameterElements parameterElements, MediatorController mediatorController, ParameterController parameterController, ActionController actionController, ChaosGameFileHandler chaosGameFileHandler, ChaosGameDescription chaosGameDescription, ChaosGameCanvas chaosGameCanvas, PanelCreator panelCreator) {
     return new ChaosGameDisplay(
             actionController,
             parameterController,
