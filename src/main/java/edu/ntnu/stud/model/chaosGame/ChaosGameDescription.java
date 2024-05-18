@@ -6,6 +6,7 @@ import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.model.transformation.AffineTransform2D;
 import edu.ntnu.stud.model.transformation.JuliaTransform;
 import edu.ntnu.stud.model.interfaces.Transform2D;
+import edu.ntnu.stud.model.validators.ArgumentValidator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +21,7 @@ public class ChaosGameDescription {
   private Vector2D minCoords;
   private Vector2D maxCoords;
   private final List<Transform2D> transforms;
-  private String filePath; // Add this field
+  private String filePath;
 
   /**
    * Constructs a new ChaosGameDescription with the given minimum and maximum coordinates,
@@ -31,11 +32,13 @@ public class ChaosGameDescription {
    * @param transforms List of Vector2D for the transformations
    */
   public ChaosGameDescription(Vector2D minCoords, Vector2D maxCoords, List<Transform2D> transforms) {
+    ArgumentValidator.validateTransforms(transforms);
+    ArgumentValidator.validateMinMaxCoordinates(minCoords, maxCoords);
+
     this.minCoords = minCoords;
     this.maxCoords = maxCoords;
     this.transforms = transforms;
   }
-
 
   /**
    * Get-method for the minimum coordinates.
@@ -69,6 +72,7 @@ public class ChaosGameDescription {
    * @param minCoords the minimum coordinates
    */
   public void setMinCoords(Vector2D minCoords) {
+    ArgumentValidator.validateCoordinate(minCoords, "Minimum coordinates cannot be null");
     this.minCoords = minCoords;
   }
 
@@ -77,14 +81,12 @@ public class ChaosGameDescription {
    * @param maxCoords the maximum coordinates
    */
   public void setMaxCoords(Vector2D maxCoords) {
+    ArgumentValidator.validateCoordinate(maxCoords, "Maximum coordinates cannot be null");
     this.maxCoords = maxCoords;
   }
 
-  public String getFilePath() {
-    return filePath;
-  }
-
   public void setFilePath(String filePath) {
+    ArgumentValidator.validateFilePath(filePath);
     this.filePath = filePath;
   }
 
@@ -96,16 +98,6 @@ public class ChaosGameDescription {
       }
     }
     return matrices;
-  }
-
-  public List<Vector2D> getVectors() {
-    List<Vector2D> vectors = new ArrayList<>();
-    for (Transform2D transform : this.transforms) {
-      if (transform instanceof AffineTransform2D affine) {
-        vectors.add(affine.getVector());
-      }
-    }
-    return vectors;
   }
 
   public void updateJuliaConstant(double realPart, double imaginaryPart) {
@@ -126,29 +118,28 @@ public class ChaosGameDescription {
   }
 
   public void updateMatrix(int index, double a, double b, double c, double d) {
-    if (index >= 0 && index < transforms.size()) {
-      Transform2D transform = transforms.get(index);
-      if (transform instanceof AffineTransform2D affine) {
-        affine.setMatrix(new Matrix2x2(a, b, c, d));
-      }
+    ArgumentValidator.validateIndex(index, transforms.size());
+    ArgumentValidator.validateMatrixValues(a, b, c, d);
+    Transform2D transform = transforms.get(index);
+    if (transform instanceof AffineTransform2D affine) {
+      affine.setMatrix(new Matrix2x2(a, b, c, d));
     }
   }
 
   public void updateVector(int index, double x, double y) {
-    if (index >= 0 && index < transforms.size()) {
-      Transform2D transform = transforms.get(index);
-      if (transform instanceof AffineTransform2D affine) {
-        affine.setVector(new Vector2D(x, y));
-      }
+    ArgumentValidator.validateIndex(index, transforms.size());
+    ArgumentValidator.validateVectorValues(x, y);
+    Transform2D transform = transforms.get(index);
+    if (transform instanceof AffineTransform2D affine) {
+      affine.setVector(new Vector2D(x, y));
     }
   }
 
   public Vector2D getVector(int index) {
-    if (index >= 0 && index < transforms.size()) {
-      Transform2D transform = transforms.get(index);
-      if (transform instanceof AffineTransform2D affine) {
-        return affine.getVector();
-      }
+    ArgumentValidator.validateIndex(index, transforms.size());
+    Transform2D transform = transforms.get(index);
+    if (transform instanceof AffineTransform2D affine) {
+      return affine.getVector();
     }
     return null;
   }

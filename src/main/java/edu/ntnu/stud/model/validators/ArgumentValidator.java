@@ -1,9 +1,14 @@
 package edu.ntnu.stud.model.validators;
 
 import edu.ntnu.stud.model.interfaces.KeyboardObserver;
+import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.List;
 
 public class ArgumentValidator {
 
@@ -100,6 +105,71 @@ public class ArgumentValidator {
   public static void observerNotNullValidator(KeyboardObserver observer) {
     if (observer == null) {
       throw new IllegalArgumentException("Observer cannot be null");
+    }
+  }
+
+
+  public static void readFractalFileValidator(String filePath, File file) throws FileNotFoundException {
+    if (!file.exists() || !file.canRead()) {
+      throw new FileNotFoundException("File not found or cannot be read: " + filePath);
+    }
+  }
+
+  /**
+   * Validates the list of Transform2D objects.
+   * @param transforms the list of Transform2D objects to validate.
+   */
+  public static void validateTransforms(List<Transform2D> transforms) {
+    if (transforms == null) {
+      throw new IllegalArgumentException("Transforms list cannot be null");
+    }
+    for (Transform2D transform : transforms) {
+      if (transform == null) {
+        throw new IllegalArgumentException("Transform2D object cannot be null");
+      }
+    }
+  }
+
+  public static void createFractalFractalTypeValidator(String fractalType) {
+    if (fractalType == null || fractalType.trim().isEmpty()) {
+      throw new IllegalArgumentException("Fractal type cannot be null or empty");
+    }
+  }
+
+  public static void validateFilePath(String filePath) {
+    if (filePath == null || filePath.trim().isEmpty()) {
+      throw new IllegalArgumentException("File path cannot be null or empty");
+    }
+  }
+
+  public static void validateIndex(int index, int size) {
+    if (index < 0 || index >= size) {
+      throw new IndexOutOfBoundsException("Invalid index: " + index);
+    }
+  }
+
+  public static void validateMatrixValues(double a, double b, double c, double d) {
+    if (Double.isNaN(a) || Double.isNaN(b) || Double.isNaN(c) || Double.isNaN(d) ||
+            Double.isInfinite(a) || Double.isInfinite(b) || Double.isInfinite(c) || Double.isInfinite(d)) {
+      throw new IllegalArgumentException("Matrix values must be valid numbers");
+    }
+  }
+
+  public static void validateVectorValues(double x, double y) {
+    if (Double.isNaN(x) || Double.isNaN(y) || Double.isInfinite(x) || Double.isInfinite(y)) {
+      throw new IllegalArgumentException("Vector values must be valid numbers");
+    }
+  }
+
+  public static void validateCoordinate(Vector2D coordinate, String message) {
+    if (coordinate == null) {
+      throw new IllegalArgumentException(message);
+    }
+  }
+
+  public static void validateMinMaxCoordinates(Vector2D minCoords, Vector2D maxCoords) {
+    if (minCoords == null || maxCoords == null) {
+      throw new IllegalArgumentException("Coordinates cannot be null");
     }
   }
 }
