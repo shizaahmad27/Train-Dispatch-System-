@@ -2,18 +2,17 @@ package edu.ntnu.stud.model.transformation;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;
 import javafx.scene.paint.Color;
+import edu.ntnu.stud.model.validators.ArgumentValidator;
 
 public class MandelbrotSet {
   private final int width;
   private final int height;
-  private final double zoom;
   private final int maxIterations;
-  private final ColorUtils colorUtils = new ColorUtils();
 
-  public MandelbrotSet(int width, int height, double zoom, int maxIterations) {
+  public MandelbrotSet(int width, int height, int maxIterations) {
+    ArgumentValidator.mandelbrotSetConstructorValidator(width, height, maxIterations);
     this.width = width;
     this.height = height;
-    this.zoom = zoom;
     this.maxIterations = maxIterations;
   }
 
@@ -23,15 +22,15 @@ public class MandelbrotSet {
 
     for (int x = 0; x < width; x++) {
       for (int y = 0; y < height; y++) {
-        double zx = 0;
-        double zy = 0;
-        double cX = (x - width / 2) / (0.5 * zoom * width);
-        double cY = (y - height / 2) / (0.5 * zoom * height);
+        double zReal = 0;
+        double zImag = 0;
+        double cReal = (x - width / 2) / (0.35 * width);
+        double cImag = (y - height / 2) / (0.35 * height);
         int iter = maxIterations;
-        while (zx * zx + zy * zy < 4 && iter > 0) {
-          double tmp = zx * zx - zy * zy + cX;
-          zy = 2.0 * zx * zy + cY;
-          zx = tmp;
+        while (zReal * zReal + zImag * zImag < 4 && iter > 0) {
+          double tmp = zReal * zReal - zImag * zImag + cReal;
+          zImag = 2.0 * zReal * zImag + cImag;
+          zReal = tmp;
           iter--;
         }
         int rgb = ColorUtils.hsbToRgb((float) iter / maxIterations, 1, iter > 0 ? 1 : 0);

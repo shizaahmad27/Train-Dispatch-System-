@@ -1,5 +1,6 @@
 package edu.ntnu.stud.view.panels;
-import edu.ntnu.stud.controller.ActionController;
+import edu.ntnu.stud.controller.fractalActionController.ActionController;
+import edu.ntnu.stud.model.chaosGame.ChaosGameFractalFactory;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
@@ -13,8 +14,7 @@ import javafx.scene.text.Text;
 import java.io.File;
 
 public class PanelCreator {
-  private final ActionController actionController;
-
+  private final ChaosGameFractalFactory fractalFactory;
   private static File folder;
   private static Button changeMatrix;
   private static Button changeVector;
@@ -35,8 +35,8 @@ public class PanelCreator {
 
   private ImageView imageView;
 
-  public PanelCreator(ActionController actionController) {
-    this.actionController = actionController;
+  public PanelCreator(ChaosGameFractalFactory fractalFactory) {
+    this.fractalFactory = fractalFactory;
   }
 
   public Button getConfirmNameEmptyFractalFile() {
@@ -157,7 +157,8 @@ public class PanelCreator {
     Pane imagePane = new Pane();
 
     // Create the text object
-    Text topLeftText = new Text("Key X: Change color \nKey Y: Default color");
+    Text topLeftText =
+        new Text("Key X: Change color \nKey Y: Default color \nKey P: Increase mandelbrot iterations \nKey M: Decrease mandelbrot iterations");
     topLeftText.setFill(Color.WHITE); // Set the color of the text
     topLeftText.setFont(new Font(15)); // Set the font size of the text
 
@@ -273,7 +274,7 @@ public class PanelCreator {
     fileComboBox = new ComboBox<>();
     fileComboBox.setPromptText("Select a file");
     fileComboBox.setPrefWidth(110);
-    folder = actionController.getFiles(fileComboBox);
+    folder = fractalFactory.getFiles(fileComboBox);
 
     confirmButton = new Button("Confirm text file");
     confirmButton.setStyle(
@@ -341,7 +342,7 @@ public class PanelCreator {
     nameNumField.getChildren().add(emptyFractalName);
 
     createEmptyFractalCombo.setOnAction(e -> {
-      actionController.createEmptyFractalComboAction(createEmptyFractalCombo, nameNumField, numTransformationsField);
+      fractalFactory.createEmptyFractalComboAction(createEmptyFractalCombo, nameNumField, numTransformationsField);
     });
 
     confirmButton();

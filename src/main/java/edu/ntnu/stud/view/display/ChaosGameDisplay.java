@@ -1,23 +1,20 @@
 package edu.ntnu.stud.view.display;
 
-import edu.ntnu.stud.controller.ActionController;
+import edu.ntnu.stud.controller.fractalActionController.ActionController;
 
-import edu.ntnu.stud.controller.ParameterController;
+import edu.ntnu.stud.controller.parameterActionController.ParameterController;
 import edu.ntnu.stud.model.chaosGame.ChaosGame;
 import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
 import edu.ntnu.stud.model.interfaces.ChaosGameObserver;
-import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.view.panels.BottomPanel;
 import edu.ntnu.stud.view.panels.PanelCreator;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
-import java.io.FileNotFoundException;
-import java.util.ArrayList;
-
 public class ChaosGameDisplay implements ChaosGameObserver {
+
 
   public static final int HEIGHT = 1000;
   public static final int WIDTH = 1000;
@@ -29,20 +26,25 @@ public class ChaosGameDisplay implements ChaosGameObserver {
   private final PanelCreator panelCreator;
   private final BottomPanel bottomPanel = new BottomPanel();
 
-  // todo: fix this constructor somehow
-  public ChaosGameDisplay(ActionController actionController, ParameterController parameterController) {
+  // Improved constructor with dependency injection
+  public ChaosGameDisplay(
+          ActionController actionController,
+          ParameterController parameterController,
+          ChaosGameFileHandler chaosGameFileHandler,
+          ChaosGameDescription chaosGameDescription,
+          ChaosGameCanvas chaosGameCanvas,
+          PanelCreator panelCreator) {
     this.actionController = actionController;
     this.parameterController = parameterController;
-    ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
+    this.chaosGame = new ChaosGame(chaosGameDescription, chaosGameCanvas);
+    this.panelCreator = panelCreator;
+
+    initialize(chaosGameFileHandler);
+  }
+
+  private void initialize(ChaosGameFileHandler chaosGameFileHandler) {
     this.actionController.setChaosGameFileHandler(chaosGameFileHandler);
-    ChaosGameDescription description =
-            new ChaosGameDescription(new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<>());
-    this.chaosGame =
-            new ChaosGame(
-                    description,
-                    new ChaosGameCanvas(WIDTH, HEIGHT, new Vector2D(-1, -1), new Vector2D(1, 1)));
     this.chaosGame.addObserver(this);
-    this.panelCreator = new PanelCreator(actionController);
     createDisplayLayout();
   }
 
@@ -117,6 +119,14 @@ public class ChaosGameDisplay implements ChaosGameObserver {
     chaosGame.notifyObservers("RESET_COLOR");
   }
 
+  public void pPressed() {
+    chaosGame.notifyObservers("ADD_ITER");
+  }
+
+  public void mPressed() {
+    chaosGame.notifyObservers("SUB_ITER");
+  }
+
   @Override
   public void update(String action) {
     switch (action) {
@@ -128,6 +138,16 @@ public class ChaosGameDisplay implements ChaosGameObserver {
                 panelCreator.getEmptyFractalName(),
                 panelCreator.getNumTransformationsField()
         );
+        break;
+      case "ADD_ITER":
+        actionController.increaseIterations();
+        actionController.displayFractalsCombo(panelCreator.getFeedbackTextArea(),
+                panelCreator.getImageView(), panelCreator.getDisplayFractalsCombo());
+        break;
+      case "SUB_ITER":
+        actionController.decreaseIterations();
+        actionController.displayFractalsCombo(panelCreator.getFeedbackTextArea(),
+                panelCreator.getImageView(), panelCreator.getDisplayFractalsCombo());
         break;
       case "READ_FILE":
         actionController.confirmButton(

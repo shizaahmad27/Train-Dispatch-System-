@@ -1,7 +1,10 @@
 package edu.ntnu.stud.view.panels;
 
+import edu.ntnu.stud.model.math.Matrix2x2;
+import edu.ntnu.stud.model.math.Vector2D;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
@@ -9,11 +12,13 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 import java.util.List;
 import java.util.function.BiConsumer;
 
 public record ParameterElements(TextArea feedbackTextArea) {
+  private static final Stage editorStage = new Stage();
 
   public GridPane getGridPane(List<TextField> textFields) {
     GridPane grid = new GridPane();
@@ -82,5 +87,35 @@ public record ParameterElements(TextArea feedbackTextArea) {
     Button prevButton = createButton("Previous Transformation");
     prevButton.setOnAction(e -> action.accept(null, null));
     return prevButton;
+  }
+
+  public static HBox getNextPrevTransformationButtonBox(Button nextButton, Button prevButton) {
+    HBox buttonBox = new HBox(10, nextButton, prevButton);
+    buttonBox.setStyle("-fx-padding: 10; -fx-spacing: 10; -fx-alignment: center; -fx-background-color: #f0f0f0; -fx-border-color: #d0d0d0; -fx-border-width: 2px;");
+    return buttonBox;
+  }
+
+
+  public List<TextField> createTextFields(Object transform, int textFieldCount) {
+    if (transform instanceof Vector2D vector) {
+      return List.of(new TextField(String.valueOf(vector.getX0())), new TextField(String.valueOf(vector.getX1())));
+    } else if (transform instanceof Matrix2x2 matrix) {
+      return List.of(
+              new TextField(String.valueOf(matrix.getA00())),
+              new TextField(String.valueOf(matrix.getA01())),
+              new TextField(String.valueOf(matrix.getA10())),
+              new TextField(String.valueOf(matrix.getA11()))
+      );
+    }
+    throw new IllegalArgumentException("Unknown transformation type");
+  }
+  public void setupEditorStage(String title) {
+    editorStage.setTitle(title);
+    editorStage.setAlwaysOnTop(true);
+  }
+
+  public void setScene(VBox vbox) {
+    editorStage.setScene(new Scene(vbox));
+    editorStage.show();
   }
 }

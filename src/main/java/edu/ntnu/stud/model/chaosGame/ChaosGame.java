@@ -1,6 +1,6 @@
 package edu.ntnu.stud.model.chaosGame;
 
-import javafx.scene.paint.Color;
+import edu.ntnu.stud.model.validators.ArgumentValidator;
 import edu.ntnu.stud.model.interfaces.ChaosGameObserver;
 import edu.ntnu.stud.model.math.Vector2D;
 
@@ -31,9 +31,7 @@ public class ChaosGame {
      * @param canvas The canvas to draw the fractal on.
      */
     public ChaosGame(ChaosGameDescription description, ChaosGameCanvas canvas) throws IllegalArgumentException {
-        if (description == null) {
-            throw new IllegalArgumentException("Description cannot be null");
-        }
+        ArgumentValidator.validateChaosGameArguments(description, canvas);
         this.description = description;
         this.canvas = canvas;
         this.currentPosition = new Vector2D(0, 0);
@@ -48,7 +46,8 @@ public class ChaosGame {
      * @param steps The number of steps to run.
      */
     public void runSteps(int steps) {
-            for (int i = 0; i < steps; i++) {
+        ArgumentValidator.validateSteps(steps);
+        for (int i = 0; i < steps; i++) {
                 int randomIndex = random.nextInt(description.getTransforms().size());
                 Vector2D newPoint = description.getTransforms().get(randomIndex).transform(currentPosition);
                 canvas.putPixel(newPoint);
@@ -57,6 +56,7 @@ public class ChaosGame {
     }
 
     public void addObserver(ChaosGameObserver observer) {
+        ArgumentValidator.validateObserver(observer);
         observers.add(observer);
     }
 

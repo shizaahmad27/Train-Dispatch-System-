@@ -1,9 +1,6 @@
 package edu.ntnu.stud.controller;
-
-import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.interfaces.KeyboardObserver;
 import edu.ntnu.stud.view.display.ChaosGameDisplay;
-import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 
 public class KeyboardController implements KeyboardObserver {
@@ -22,12 +19,13 @@ public class KeyboardController implements KeyboardObserver {
     if (e.getCode() == javafx.scene.input.KeyCode.Y) {
       display.yPressed();
     }
-  }
 
-  @Override
-  public void onKeyReleased(KeyEvent e) {
-    if (e.getCode() == javafx.scene.input.KeyCode.X) {
-      System.out.println("X is released");
+    if (e.getCode() == javafx.scene.input.KeyCode.P) {
+      display.pPressed();
+    }
+
+    if (e.getCode() == javafx.scene.input.KeyCode.M) {
+      display.mPressed();
     }
   }
 }
