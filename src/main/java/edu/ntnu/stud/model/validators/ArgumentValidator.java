@@ -1,5 +1,8 @@
 package edu.ntnu.stud.model.validators;
 
+import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
+import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
+import edu.ntnu.stud.model.interfaces.ChaosGameObserver;
 import edu.ntnu.stud.model.interfaces.KeyboardObserver;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Complex;
@@ -191,6 +194,29 @@ public class ArgumentValidator {
   public static void validateCoordinateDifferencesCanvas(Vector2D minCoords, Vector2D maxCoords) {
     if (minCoords.getX0() == maxCoords.getX0() || minCoords.getX1() == maxCoords.getX1()) {
       throw new IllegalArgumentException("Coordinate differences must be non-zero");
+    }
+  }
+  public static void validateChaosGameArguments(ChaosGameDescription description, ChaosGameCanvas canvas) {
+    if (description == null) {
+      throw new IllegalArgumentException("Description cannot be null");
+    }
+    if (canvas == null) {
+      throw new IllegalArgumentException("Canvas cannot be null");
+    }
+    if (description.getTransforms().isEmpty()) {
+      throw new IllegalArgumentException("Description must contain at least one transformation");
+    }
+  }
+
+  public static void validateSteps(int steps) {
+    if (steps < 0) {
+      throw new IllegalArgumentException("Number of steps must be non-negative");
+    }
+  }
+
+  public static void validateObserver(ChaosGameObserver observer) {
+    if (observer == null) {
+      throw new IllegalArgumentException("Observer cannot be null");
     }
   }
 }
