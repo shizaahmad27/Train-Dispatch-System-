@@ -4,6 +4,7 @@ import edu.ntnu.stud.config.AppInitializer;
 import javafx.application.Application;
 import javafx.stage.Stage;
 /**
+ * <h3>Main</h3>
  * <p> Main class that initialized the program by calling the <code>AppInitializer<code>
  * class. The class extends <code>Application<code> and overrides the start method. <p>
  *

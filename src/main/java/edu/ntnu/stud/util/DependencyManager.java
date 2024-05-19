@@ -6,7 +6,6 @@ import edu.ntnu.stud.controller.fractalActionController.ActionController;
 import edu.ntnu.stud.controller.fractalActionController.MandelbrotController;
 import edu.ntnu.stud.controller.fractalActionController.UIHandler;
 import edu.ntnu.stud.controller.parameterActionController.FileOperations;
-import edu.ntnu.stud.controller.parameterActionController.ParameterChangeHandler;
 import edu.ntnu.stud.controller.parameterActionController.ParameterController;
 import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
@@ -22,6 +21,7 @@ import javafx.scene.control.ComboBox;
 import java.util.ArrayList;
 
 /**
+ * <h3> DependencyManager</h3>
  * <p>DependencyManager class that creates instances of the classes in the project.
  * This class manages the creation and injection of dependencies for various components
  * used throughout the application.</p>

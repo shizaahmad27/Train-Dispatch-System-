@@ -1,5 +1,6 @@
 package edu.ntnu.stud;
 /**
+ * <h3>Chaos Game Application</h3>
  * <p> App class to start the main method in Main class.
  * This is needed to start the JavaFX application. <p>
  *
