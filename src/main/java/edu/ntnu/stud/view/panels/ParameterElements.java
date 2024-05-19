@@ -34,11 +34,13 @@ public class ParameterElements {
   }
   public GridPane getGridPane(List<TextField> textFields) {
     GridPane grid = new GridPane();
-    grid.setHgap(10);
-    grid.setVgap(10);
-    grid.setPadding(new Insets(10, 10, 10, 10));
+    grid.setHgap(20);
+    grid.setVgap(20);
+    grid.setPadding(new Insets(10, 20, 20, 20));
 
     for (int i = 0; i < textFields.size(); i++) {
+      TextField textField = textFields.get(i);
+      textField.getStyleClass().add("text-field");
       grid.add(textFields.get(i), i % 2, i / 2);
     }
     return grid;
@@ -53,9 +55,9 @@ public class ParameterElements {
       BiConsumer<List<TextField>, TextArea> action) {
     Label instructions = getLabel();
     Button submitButton = getSubmitButton(textFields, feedbackTextArea, action);
-    HBox fileBox = gethBox(new HBox(10, fileNameField, submitButton));
+    HBox fileBox = gethBox(new HBox(20, fileNameField, submitButton));
 
-    VBox vbox = new VBox(10, instructions, grid, fileBox, buttonBox);
+    VBox vbox = new VBox(20, instructions, grid, fileBox, buttonBox);
     vbox.setAlignment(Pos.CENTER);
     return vbox;
   }
@@ -69,7 +71,8 @@ public class ParameterElements {
       List<TextField> textFields,
       TextArea feedbackTextArea,
       BiConsumer<List<TextField>, TextArea> action) {
-    Button submitButton = new Button("Submit Changes");
+    Button submitButton = new Button("Submit Chages");
+    submitButton.getStyleClass().add("button-submit");
     submitButton.setOnAction(l -> action.accept(textFields, feedbackTextArea));
     return submitButton;
   }
@@ -81,8 +84,9 @@ public class ParameterElements {
   }
 
   public Label getLabel() {
-    return new Label(
-        "To save changes in a new file, enter name.\nTo save in the read file, just press submit.");
+    Label label = new Label("To save changes in a new file, enter name.\nTo save in the read file, just press submit.");
+    label.getStyleClass().add("label-instructions");
+    return label;
   }
 
   public Button createButton(String text) {
@@ -91,19 +95,22 @@ public class ParameterElements {
 
   public Button createNextTransformationButton(BiConsumer<Void, Void> action) {
     Button nextButton = createButton("Next Transformation");
+    nextButton.getStyleClass().add("button-nav");
+
     nextButton.setOnAction(e -> action.accept(null, null));
     return nextButton;
   }
 
   public Button createPrevTransformationButton(BiConsumer<Void, Void> action) {
     Button prevButton = createButton("Previous Transformation");
+    prevButton.getStyleClass().add("button-nav");
     prevButton.setOnAction(e -> action.accept(null, null));
     return prevButton;
   }
 
   public static HBox getNextPrevTransformationButtonBox(Button nextButton, Button prevButton) {
     HBox buttonBox = new HBox(10, nextButton, prevButton);
-    buttonBox.setStyle("-fx-padding: 10; -fx-spacing: 10; -fx-alignment: center; -fx-background-color: #f0f0f0; -fx-border-color: #d0d0d0; -fx-border-width: 2px;");
+    buttonBox.getStyleClass().add("hbox-bottom");
     return buttonBox;
   }
 
@@ -127,7 +134,11 @@ public class ParameterElements {
   }
 
   public void setScene(VBox vbox) {
-    editorStage.setScene(new Scene(vbox));
+    Scene scene = new Scene(vbox);
+    String css = getClass().getResource("/stylesheets/displayStyles.css").toExternalForm();
+    scene.getStylesheets().add(css);
+    editorStage.setScene(scene);
     editorStage.show();
   }
+
 }

@@ -15,7 +15,7 @@ public class FeedbackPanel {
     TextArea feedbackTextArea = new TextArea();
     feedbackTextArea.setPrefSize(200, 150);
     feedbackTextArea.setEditable(false);
-    feedbackTextArea.setStyle("-fx-background-color: #f0f0f0;");
+    feedbackTextArea.getStyleClass().add("text-area-feedback");
     feedbackTextArea.setPadding(new Insets(10, 10, 10, 10));
     feedbackTextArea.setWrapText(true);
 

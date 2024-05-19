@@ -31,9 +31,7 @@ public class BottomPanel {
   public static HBox createBottomHBox() {
     clearCanvasButton = createButton("Clear canvas");
     exitButton = createButton("Exit application");
-
-    exitButton.setStyle(
-            "-fx-background-color: rgba(56, 20, 20, 0.8); -fx-text-fill: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 0);");
+    exitButton.getStyleClass().add("button-exit");
     exitButton.setPrefWidth(220);
 
     HBox bottomHBox = new HBox(160);

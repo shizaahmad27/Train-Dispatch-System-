@@ -1,8 +1,6 @@
 package edu.ntnu.stud.view.panels;
-import edu.ntnu.stud.controller.fractalActionController.ActionController;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFractalFactory;
 import javafx.geometry.Insets;
-import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
@@ -158,9 +156,9 @@ public class PanelCreator {
 
     // Create the text object
     Text topLeftText =
-        new Text("Key X: Change color \nKey Y: Default color \nKey P: Increase mandelbrot iterations \nKey M: Decrease mandelbrot iterations");
-    topLeftText.setFill(Color.WHITE); // Set the color of the text
-    topLeftText.setFont(new Font(15)); // Set the font size of the text
+        new Text("Key P: Increase mandelbrot iterations \nKey M: Decrease mandelbrot iterations \nKey X: Change color \nKey Y: Default color");
+    topLeftText.setFill(Color.WHITE);
+    topLeftText.setFont(new Font(15));
 
     // Position the text in the top left corner
     topLeftText.setTranslateX(10); // 10 pixels from the left edge
@@ -277,8 +275,7 @@ public class PanelCreator {
     folder = fractalFactory.getFiles(fileComboBox);
 
     confirmButton = new Button("Confirm text file");
-    confirmButton.setStyle(
-            "-fx-text-fill: white; -fx-background-color: rgba(20,56,22,0.9); -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 0);");
+    confirmButton.getStyleClass().add("button-confirm");
     confirmButton.setPrefWidth(120);
 
     HBox displayFractalBox = new HBox(20);
@@ -306,8 +303,7 @@ public class PanelCreator {
     iterationsField.setPrefWidth(110);
 
     confirmIterationsButton = new Button("Confirm Iterations");
-    confirmIterationsButton.setStyle(
-            "-fx-background-color: rgba(20,56,22,0.9); -fx-text-fill: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 0);");
+    confirmIterationsButton.getStyleClass().add("button-confirm");
     confirmIterationsButton.setPrefWidth(120);
 
     printAsciiButton = new Button("Print ASCII fractal");
@@ -356,8 +352,7 @@ public class PanelCreator {
 
   private void confirmButton() {
     confirmNameEmptyFractalFile = new Button("Confirm new fractal file");
-    confirmNameEmptyFractalFile.setStyle(
-            "-fx-background-color: rgba(20,56,22,0.9); -fx-text-fill: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 0);");
+    confirmNameEmptyFractalFile.getStyleClass().add("button-confirm");
     confirmNameEmptyFractalFile.setPrefWidth(220);
   }
 
@@ -379,15 +374,11 @@ public class PanelCreator {
 
   private static Separator createDivider() {
     Separator separator = new Separator();
-    separator.setOrientation(Orientation.HORIZONTAL);
-    separator.setStyle("-fx-background-color: white;");
+    separator.getStyleClass().add("separator-divider");
     return separator;
   }
 
   private static Button createButton(String text) {
-    Button button = new Button(text);
-    button.setPrefWidth(220);
-    return button;
+    return BottomPanel.createButton(text);
   }
-  
 }
