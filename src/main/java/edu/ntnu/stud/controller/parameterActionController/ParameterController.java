@@ -147,7 +147,7 @@ public class ParameterController {
       changeParameter("Edit Constant C Value", textFields, feedbackTextArea,
               (fields, feedbackArea) -> {
                 try {
-                  parameterChangeHandler.updateConstantCAndWriteToFile(fields, feedbackArea, originalFilePath, fileComboBox);
+                  parameterChangeHandler.updateConstantCAndWriteToFile(fields, feedbackArea, originalFilePath, fileNameField, fileComboBox);
                 } catch (IllegalArgumentException e) {
                   feedbackArea.appendText(e.getMessage() + "\n");
                 }
@@ -173,7 +173,7 @@ public class ParameterController {
       changeParameter("Edit Min Coordinates", textFields, feedbackTextArea,
               (fields, feedbackArea) -> {
                 try {
-                  parameterChangeHandler.updateMinCoordsAndWriteToFile(fields, feedbackArea, originalFilePath, fileComboBox);
+                  parameterChangeHandler.updateMinCoordsAndWriteToFile(fields, feedbackArea, originalFilePath, fileNameField,fileComboBox);
                 } catch (IllegalArgumentException e) {
                   feedbackArea.appendText("Invalid input: " + e.getMessage() + "\n");
                 }
@@ -199,7 +199,7 @@ public class ParameterController {
       changeParameter("Edit Max Coordinates", textFields, feedbackTextArea,
               (fields, feedbackArea) -> {
                 try {
-                  parameterChangeHandler.updateMaxCoordsAndWriteToFile(fields, feedbackArea, originalFilePath, fileComboBox);
+                  parameterChangeHandler.updateMaxCoordsAndWriteToFile(fields, feedbackArea, originalFilePath, fileNameField, fileComboBox);
                 } catch (IllegalArgumentException e) {
                   feedbackArea.appendText("Invalid input: " + e.getMessage() + "\n");
                 }

@@ -74,15 +74,16 @@ public class ParameterChangeHandler {
    * @param fields the text fields containing the new Julia constant values
    * @param feedbackArea the text area for providing feedback
    * @param originalFilePath the path of the original file
+   * @param fileNameField the text area for the file name
    * @param fileComboBox the combo box to update with the file name
    * @throws InvalidFormatException if the input values are invalid
    */
 
-  public void updateConstantCAndWriteToFile(List<TextField> fields, TextArea feedbackArea, String originalFilePath, ComboBox<String> fileComboBox) throws InvalidFormatException {
+  public void updateConstantCAndWriteToFile(List<TextField> fields, TextArea feedbackArea, String originalFilePath, TextField fileNameField, ComboBox<String> fileComboBox) throws InvalidFormatException {
     List<String> errors = InputValidator.validateConstantCFields(fields);
     ArgumentValidator.validateErrors(errors);
     description.updateJuliaConstant(Double.parseDouble(fields.get(0).getText()), Double.parseDouble(fields.get(1).getText()));
-    fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fields.get(0).getText().trim(), fileComboBox);
+    fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fileNameField.getText(), fileComboBox);
   }
 
     /**
@@ -108,15 +109,16 @@ public class ParameterChangeHandler {
    * @param fields the text fields containing the new minimum coordinates
    * @param feedbackArea the text area for providing feedback
    * @param originalFilePath the path of the original file
+   * @param fileNameField the text area for the file name
    * @param fileComboBox the combo box to update with the file name
    * @throws InvalidFormatException if the input values are invalid
    */
 
-  public void updateMinCoordsAndWriteToFile(List<TextField> fields, TextArea feedbackArea, String originalFilePath, ComboBox<String> fileComboBox) throws InvalidFormatException {
+  public void updateMinCoordsAndWriteToFile(List<TextField> fields, TextArea feedbackArea, String originalFilePath, TextField fileNameField, ComboBox<String> fileComboBox) throws InvalidFormatException {
     List<String> errors = InputValidator.validateCoordsFields(fields);
     ArgumentValidator.validateErrors(errors);
     description.setMinCoords(new Vector2D(Double.parseDouble(fields.get(0).getText()), Double.parseDouble(fields.get(1).getText())));
-    fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fields.get(0).getText().trim(), fileComboBox);
+    fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fileNameField.getText(), fileComboBox);
   }
 
     /**
@@ -145,11 +147,11 @@ public class ParameterChangeHandler {
      * @param fileComboBox the combo box to update with the file name
      * @throws InvalidFormatException if the input values are invalid
      */
-  public void updateMaxCoordsAndWriteToFile(List<TextField> fields, TextArea feedbackArea, String originalFilePath, ComboBox<String> fileComboBox) throws InvalidFormatException {
+  public void updateMaxCoordsAndWriteToFile(List<TextField> fields, TextArea feedbackArea, String originalFilePath, TextField fileNameField, ComboBox<String> fileComboBox) throws InvalidFormatException {
     List<String> errors = InputValidator.validateCoordsFields(fields);
     ArgumentValidator.validateErrors(errors);
     description.setMaxCoords(new Vector2D(Double.parseDouble(fields.get(0).getText()), Double.parseDouble(fields.get(1).getText())));
-    fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fields.get(0).getText().trim(), fileComboBox);
+    fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fileNameField.getText(), fileComboBox);
   }
 
   /**
