@@ -20,7 +20,6 @@ import javafx.scene.image.ImageView;
 import java.io.File;
 import java.io.FileNotFoundException;
 
-@Component
 public class ActionController {
   public static final int HEIGHT = 1000;
   public static final int WIDTH = 1000;
@@ -36,7 +35,7 @@ public class ActionController {
   private final MediatorController mediatorController;
   private MandelbrotController mandelbrotController;
 
-  @Autowired
+
   public ActionController(
       ParameterController parameterController,
       MediatorController mediatorController,
@@ -66,15 +65,19 @@ public class ActionController {
       File folder,
       TextArea feedbackTextArea,
       Button... controlButtons) {
-    String selectedFileName = fileComboBox.getValue();
-    File file = new File(folder.getAbsolutePath(), selectedFileName);
     try {
-      this.description = chaosGameFileHandler.validateAndLoadFile(file, feedbackTextArea);
-      parameterController.setDescription(this.description, file.getAbsolutePath());
-      initializeCanvasAndGame();
-      uiHandler.updateUI(feedbackTextArea, controlButtons);
-    } catch (FileNotFoundException ex) {
-      FileExceptionValidator.handleFileNotFoundException(ex, feedbackTextArea, file);
+      String selectedFileName = fileComboBox.getValue();
+      File file = new File(folder.getAbsolutePath(), selectedFileName);
+      try {
+        this.description = chaosGameFileHandler.validateAndLoadFile(file, feedbackTextArea);
+        parameterController.setDescription(this.description, file.getAbsolutePath());
+        initializeCanvasAndGame();
+        uiHandler.updateUI(feedbackTextArea, controlButtons);
+      } catch (FileNotFoundException ex) {
+        FileExceptionValidator.handleFileNotFoundException(ex, feedbackTextArea, file);
+      }
+    } catch (Exception e) {
+        feedbackTextArea.appendText("A file must be read first \n");
     }
   }
 

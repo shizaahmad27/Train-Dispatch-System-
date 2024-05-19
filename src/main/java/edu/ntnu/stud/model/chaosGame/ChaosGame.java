@@ -1,8 +1,8 @@
 package edu.ntnu.stud.model.chaosGame;
 
-import edu.ntnu.stud.model.validators.ArgumentValidator;
 import edu.ntnu.stud.model.interfaces.ChaosGameObserver;
 import edu.ntnu.stud.model.math.Vector2D;
+import edu.ntnu.stud.model.validators.ArgumentValidator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +14,7 @@ import java.util.Random;
  *
  * author: Shiza Ahmad
  */
+
 public class ChaosGame {
 
     private final ChaosGameDescription description;
@@ -22,7 +23,6 @@ public class ChaosGame {
     private final Random random;
     private List<ChaosGameObserver> observers = new ArrayList<>();
 
-
     /**
      * Constructs a ChaosGame with a given description and canvas.
      * Initializes the current position at (0,0) by default.
@@ -30,7 +30,7 @@ public class ChaosGame {
      * @param description The game's rules and transformations.
      * @param canvas The canvas to draw the fractal on.
      */
-    public ChaosGame(ChaosGameDescription description, ChaosGameCanvas canvas) throws IllegalArgumentException {
+    public ChaosGame(ChaosGameDescription description, ChaosGameCanvas canvas) {
         ArgumentValidator.validateChaosGameArguments(description, canvas);
         this.description = description;
         this.canvas = canvas;
@@ -48,11 +48,11 @@ public class ChaosGame {
     public void runSteps(int steps) {
         ArgumentValidator.validateSteps(steps);
         for (int i = 0; i < steps; i++) {
-                int randomIndex = random.nextInt(description.getTransforms().size());
-                Vector2D newPoint = description.getTransforms().get(randomIndex).transform(currentPosition);
-                canvas.putPixel(newPoint);
-                currentPosition = newPoint;
-            }
+            int randomIndex = random.nextInt(description.getTransforms().size());
+            Vector2D newPoint = description.getTransforms().get(randomIndex).transform(currentPosition);
+            canvas.putPixel(newPoint);
+            currentPosition = newPoint;
+        }
     }
 
     public void addObserver(ChaosGameObserver observer) {

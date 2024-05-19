@@ -68,7 +68,7 @@ public class ActionControllerJavaFxTests extends ApplicationTest {
   public void setUp() {
     Platform.runLater(() -> {
       parameterElements = new ParameterElements(new TextArea());
-      parameterController = new ParameterController(parameterElements, mediatorController, fileOperations, parameterChangeHandler);
+      parameterController = new ParameterController(parameterElements, mediatorController, fileOperations, chaosGameFileHandler);
       actionController = new ActionController(parameterController, mediatorController,
               fractalFactory,
               uiHandler,

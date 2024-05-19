@@ -1,20 +1,20 @@
-package edu.ntnu.stud.view.display;
+ package edu.ntnu.stud.view.display;
 
-import edu.ntnu.stud.controller.fractalActionController.ActionController;
+ import edu.ntnu.stud.controller.fractalActionController.ActionController;
 
-import edu.ntnu.stud.controller.fractalActionController.MandelbrotController;
-import edu.ntnu.stud.controller.parameterActionController.ParameterController;
-import edu.ntnu.stud.model.chaosGame.ChaosGame;
-import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
-import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
-import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
-import edu.ntnu.stud.model.interfaces.ChaosGameObserver;
-import edu.ntnu.stud.view.panels.BottomPanel;
-import edu.ntnu.stud.view.panels.PanelCreator;
-import javafx.scene.layout.*;
-import javafx.stage.Stage;
+ import edu.ntnu.stud.controller.fractalActionController.MandelbrotController;
+ import edu.ntnu.stud.controller.parameterActionController.ParameterController;
+ import edu.ntnu.stud.model.chaosGame.ChaosGame;
+ import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
+ import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
+ import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
+ import edu.ntnu.stud.model.interfaces.ChaosGameObserver;
+ import edu.ntnu.stud.view.panels.BottomPanel;
+ import edu.ntnu.stud.view.panels.PanelCreator;
+ import javafx.scene.layout.*;
+ import javafx.stage.Stage;
 
-public class ChaosGameDisplay implements ChaosGameObserver {
+ public class ChaosGameDisplay implements ChaosGameObserver {
 
 
   public static final int HEIGHT = 1000;
@@ -83,12 +83,14 @@ public class ChaosGameDisplay implements ChaosGameObserver {
   }
 
   private void setFileActions() {
-    panelCreator.getConfirmNameEmptyFractalFile().setOnAction(e -> chaosGame.notifyObservers("CREATE_FILE"));
+    panelCreator.getConfirmNameEmptyFractalFile().setOnAction(e ->
+ chaosGame.notifyObservers("CREATE_FILE"));
     panelCreator.getConfirmButton().setOnAction(e -> chaosGame.notifyObservers("READ_FILE"));
   }
 
   private void setIterationActions() {
-    panelCreator.getConfirmIterationsButton().setOnAction(e -> chaosGame.notifyObservers("READ_ITERATIONS"));
+    panelCreator.getConfirmIterationsButton().setOnAction(e ->
+ chaosGame.notifyObservers("READ_ITERATIONS"));
   }
 
   private void setAsciiActions() {
@@ -96,20 +98,25 @@ public class ChaosGameDisplay implements ChaosGameObserver {
   }
 
   private void setClearExitActions() {
-    bottomPanel.getClearCanvasButton().setOnAction(e -> chaosGame.notifyObservers("CLEAR_CANVAS"));
+    bottomPanel.getClearCanvasButton().setOnAction(e ->
+ chaosGame.notifyObservers("CLEAR_CANVAS"));
     bottomPanel.getExitButton().setOnAction(e -> chaosGame.notifyObservers("EXIT"));
   }
 
   private void setFractalActions() {
-    panelCreator.getDisplayFractalsCombo().setOnAction(e -> chaosGame.notifyObservers("DISPLAY_FRACTALS"));
+    panelCreator.getDisplayFractalsCombo().setOnAction(e ->
+ chaosGame.notifyObservers("DISPLAY_FRACTALS"));
   }
 
   private void setParameterActions() {
     panelCreator.getChangeMatrix().setOnAction(e -> chaosGame.notifyObservers("CHANGE_MATRIX"));
     panelCreator.getChangeVector().setOnAction(e -> chaosGame.notifyObservers("CHANGE_VECTOR"));
-    panelCreator.getChangeConstantC().setOnAction(e -> chaosGame.notifyObservers("CHANGE_CONSTANT_C"));
-    panelCreator.getChangeMinCoords().setOnAction(e -> chaosGame.notifyObservers("CHANGE_MIN_COORDS"));
-    panelCreator.getChangeMaxCoords().setOnAction(e -> chaosGame.notifyObservers("CHANGE_MAX_COORDS"));
+    panelCreator.getChangeConstantC().setOnAction(e ->
+ chaosGame.notifyObservers("CHANGE_CONSTANT_C"));
+    panelCreator.getChangeMinCoords().setOnAction(e ->
+ chaosGame.notifyObservers("CHANGE_MIN_COORDS"));
+    panelCreator.getChangeMaxCoords().setOnAction(e ->
+ chaosGame.notifyObservers("CHANGE_MAX_COORDS"));
   }
 
   public void xPressed() {
@@ -152,15 +159,19 @@ public class ChaosGameDisplay implements ChaosGameObserver {
         break;
       case "READ_FILE":
         actionController.confirmButton(
-                panelCreator.getFileComboBox(), panelCreator.getFolder(), panelCreator.getFeedbackTextArea(),
-                panelCreator.getChangeMatrix(), panelCreator.getChangeVector(), panelCreator.getChangeMaxCoords(),
+                panelCreator.getFileComboBox(), panelCreator.getFolder(),
+ panelCreator.getFeedbackTextArea(),
+                panelCreator.getChangeMatrix(), panelCreator.getChangeVector(),
+ panelCreator.getChangeMaxCoords(),
                 panelCreator.getChangeMinCoords(), panelCreator.getChangeConstantC());
         break;
       case "READ_ITERATIONS":
-        actionController.confirmIterationsButton(panelCreator.getFeedbackTextArea(), panelCreator.getIterationsField());
+        actionController.confirmIterationsButton(panelCreator.getFeedbackTextArea(),
+ panelCreator.getIterationsField());
         break;
       case "PRINT_ASCII":
-        actionController.printAsciiButton(panelCreator.getFeedbackTextArea(), panelCreator.getImageView());
+        actionController.printAsciiButton(panelCreator.getFeedbackTextArea(),
+ panelCreator.getImageView());
         break;
       case "CHANGE_COLOR":
         actionController.changeColorOfCanvas(panelCreator.getImageView());

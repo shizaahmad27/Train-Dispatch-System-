@@ -8,15 +8,13 @@ import edu.ntnu.stud.model.validators.FileExceptionValidator;
 import javafx.application.Platform;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 
-@Component
+
 public class FileOperations {
   private final ChaosGameFileHandler chaosGameFileHandler;
   private final MediatorController mediatorController;
 
-  @Autowired
+
   public FileOperations(ChaosGameFileHandler chaosGameFileHandler, MediatorController mediatorController) {
     this.chaosGameFileHandler = chaosGameFileHandler;
     this.mediatorController = mediatorController;

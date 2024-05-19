@@ -8,15 +8,18 @@ import edu.ntnu.stud.model.validators.InputValidator;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-
 import java.util.List;
+
 
 public class ParameterChangeHandler {
 
   private final ChaosGameDescription description;
+  private final FileOperations fileOperations;
 
-  public ParameterChangeHandler(ChaosGameDescription description) {
+
+  public ParameterChangeHandler(ChaosGameDescription description, FileOperations fileOperations) {
     this.description = description;
+    this.fileOperations = fileOperations;
   }
 
   public List<TextField> createConstantCTextFields() {
@@ -26,7 +29,7 @@ public class ParameterChangeHandler {
     );
   }
 
-  public void updateConstantCAndWriteToFile(List<TextField> fields, TextArea feedbackArea, FileOperations fileOperations, String originalFilePath, ComboBox<String> fileComboBox) throws IllegalArgumentException {
+  public void updateConstantCAndWriteToFile(List<TextField> fields, TextArea feedbackArea, String originalFilePath, ComboBox<String> fileComboBox) throws InvalidFormatException {
     List<String> errors = InputValidator.validateConstantCFields(fields);
     if (!errors.isEmpty()) {
       throw new InvalidFormatException(String.join("\n", errors));
@@ -42,7 +45,7 @@ public class ParameterChangeHandler {
     );
   }
 
-  public void updateMinCoordsAndWriteToFile(List<TextField> fields, TextArea feedbackArea, FileOperations fileOperations, String originalFilePath, ComboBox<String> fileComboBox) throws IllegalArgumentException {
+  public void updateMinCoordsAndWriteToFile(List<TextField> fields, TextArea feedbackArea, String originalFilePath, ComboBox<String> fileComboBox) throws InvalidFormatException {
     List<String> errors = InputValidator.validateCoordsFields(fields);
     if (!errors.isEmpty()) {
       throw new InvalidFormatException(String.join("\n", errors));
@@ -58,7 +61,7 @@ public class ParameterChangeHandler {
     );
   }
 
-  public void updateMaxCoordsAndWriteToFile(List<TextField> fields, TextArea feedbackArea, FileOperations fileOperations, String originalFilePath, ComboBox<String> fileComboBox) throws IllegalArgumentException {
+  public void updateMaxCoordsAndWriteToFile(List<TextField> fields, TextArea feedbackArea, String originalFilePath, ComboBox<String> fileComboBox) throws InvalidFormatException {
     List<String> errors = InputValidator.validateCoordsFields(fields);
     if (!errors.isEmpty()) {
       throw new InvalidFormatException(String.join("\n", errors));
@@ -78,5 +81,4 @@ public class ParameterChangeHandler {
       textFields.get(1).setText(String.valueOf(vector.getX1()));
     }
   }
-
 }
