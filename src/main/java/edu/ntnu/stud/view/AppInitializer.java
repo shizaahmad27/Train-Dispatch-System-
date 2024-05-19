@@ -60,7 +60,7 @@ public class AppInitializer {
 
   public void initialize(Stage primaryStage) {
     Scene scene = new Scene(display.getLayout());
-
+    scene.getStylesheets().add(getClass().getResource("/stylesheets/displayStyles.css").toExternalForm());
     scene.addEventHandler(KeyEvent.KEY_PRESSED, keyboardsControls);
     scene.addEventHandler(KeyEvent.KEY_RELEASED, keyboardsControls);
 

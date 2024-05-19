@@ -1,0 +1,30 @@
+/* styles.css */
+
+.button-confirm {
+    -fx-text-fill: white;
+    -fx-background-color: rgba(20,56,22,0.9);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 0);
+}
+
+.button-exit {
+    -fx-background-color: rgba(56, 20, 20, 0.8);
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 0);
+}
+
+.text-area-feedback {
+    -fx-background-color: #f0f0f0;
+}
+
+.hbox-bottom {
+    -fx-padding: 10;
+    -fx-spacing: 10;
+    -fx-alignment: center;
+    -fx-background-color: #f0f0f0;
+    -fx-border-color: #d0d0d0;
+    -fx-border-width: 2px;
+}
+
+.separator-divider {
+    -fx-background-color: white;
+}

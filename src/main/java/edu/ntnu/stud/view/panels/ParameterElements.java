@@ -103,7 +103,7 @@ public class ParameterElements {
 
   public static HBox getNextPrevTransformationButtonBox(Button nextButton, Button prevButton) {
     HBox buttonBox = new HBox(10, nextButton, prevButton);
-    buttonBox.setStyle("-fx-padding: 10; -fx-spacing: 10; -fx-alignment: center; -fx-background-color: #f0f0f0; -fx-border-color: #d0d0d0; -fx-border-width: 2px;");
+    buttonBox.getStyleClass().add("hbox-bottom");
     return buttonBox;
   }
 
