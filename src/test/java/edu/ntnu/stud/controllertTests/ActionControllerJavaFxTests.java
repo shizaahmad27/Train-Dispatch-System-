@@ -45,9 +45,6 @@ public class ActionControllerJavaFxTests extends ApplicationTest {
   private UIHandler uiHandler;
 
   @Mock
-  private ChaosGame game;
-
-  @Mock
   private MandelbrotController mandelbrotController;
 
   @Mock
@@ -58,12 +55,6 @@ public class ActionControllerJavaFxTests extends ApplicationTest {
 
   @Mock
   private FileOperations fileOperations;
-
-  @Mock
-  private ParameterChangeHandler parameterChangeHandler;
-
-  @Mock
-  private ChaosGameCanvas canvas;
 
   private ParameterElements parameterElements;
 

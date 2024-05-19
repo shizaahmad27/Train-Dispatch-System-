@@ -35,7 +35,6 @@ public class ActionControllerNonJavaFxTests extends ApplicationTest {
   @Mock
   private ChaosGameFractalFactory fractalFactory;
 
-
   @Mock
   private MandelbrotController mandelbrotController;
 
