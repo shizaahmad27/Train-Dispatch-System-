@@ -1,6 +1,6 @@
 package edu.ntnu.stud.config;
 
-import edu.ntnu.stud.util.DependencyManager;
+import edu.ntnu.stud.utils.DependencyManager;
 import edu.ntnu.stud.controller.KeyboardController;
 import edu.ntnu.stud.controller.MediatorController;
 import edu.ntnu.stud.controller.fractalActionController.ActionController;

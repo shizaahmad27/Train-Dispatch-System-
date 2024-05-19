@@ -1,6 +1,31 @@
-package edu.ntnu.stud.model.transformation;
+package edu.ntnu.stud.utils;
+
+import edu.ntnu.stud.model.transformation.MandelbrotSet;
+
+/**
+ * <h3>Color Utils</h3>
+ * <p>The class {@code ColorUtils} is a utility class for converting HSB color values to RGB color values.
+ * The class has 1 method. It is used in {@link MandelbrotSet}.</p>
+ *
+ * Responsibility: Convert HSB color values to RGB color values.
+ *
+ * @see edu.ntnu.stud.model.transformation.MandelbrotSet
+ * @author Shiza Ahmad
+ * @version 1.0.0
+ * @since 0.1.0
+ */
 
 public class ColorUtils {
+
+  /**
+   * Method for converting HSB color values to RGB color values.
+   *
+   * @param hue the hue value
+   * @param saturation the saturation value
+   * @param brightness the brightness value
+   * @return The RGB color value passed as a single {@code int} with 8 bits per value.
+   */
+
   public static int hsbToRgb(float hue, float saturation, float brightness) {
     int r, g, b;
 

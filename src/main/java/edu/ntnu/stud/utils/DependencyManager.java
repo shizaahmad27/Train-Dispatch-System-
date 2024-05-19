@@ -1,4 +1,4 @@
-package edu.ntnu.stud.util;
+package edu.ntnu.stud.utils;
 
 import edu.ntnu.stud.controller.KeyboardController;
 import edu.ntnu.stud.controller.MediatorController;
