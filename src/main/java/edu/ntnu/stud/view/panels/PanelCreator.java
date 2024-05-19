@@ -156,9 +156,9 @@ public class PanelCreator {
 
     // Create the text object
     Text topLeftText =
-        new Text("Key X: Change color \nKey Y: Default color \nKey P: Increase mandelbrot iterations \nKey M: Decrease mandelbrot iterations");
-    topLeftText.setFill(Color.WHITE); // Set the color of the text
-    topLeftText.setFont(new Font(15)); // Set the font size of the text
+        new Text("Key P: Increase mandelbrot iterations \nKey M: Decrease mandelbrot iterations \nKey X: Change color \nKey Y: Default color");
+    topLeftText.setFill(Color.WHITE);
+    topLeftText.setFont(new Font(15));
 
     // Position the text in the top left corner
     topLeftText.setTranslateX(10); // 10 pixels from the left edge
