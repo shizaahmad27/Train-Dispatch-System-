@@ -96,7 +96,7 @@ public class ArgumentValidator {
    */
   public static void validateImaginaryPartValue(double imaginaryPart) {
     if (imaginaryPart < -10 || imaginaryPart > 10) {
-      throw new InvalidFormatException("Imaginary part must be between -10 and 10");
+      throw new InvalidRangeException("Imaginary part must be between -10 and 10");
     }
   }
 
