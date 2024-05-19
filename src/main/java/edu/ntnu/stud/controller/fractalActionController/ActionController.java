@@ -177,8 +177,12 @@ public class ActionController {
     String iterations = iterationsField.getText();
     if (!iterations.isEmpty() && this.description != null) {
       int iterationsInt = Integer.parseInt(iterations);
-      game.runSteps(iterationsInt);
-      feedbackTextArea.appendText("Iterations completed successfully.\n");
+      try {
+        game.runSteps(iterationsInt);
+        feedbackTextArea.appendText("Iterations completed successfully.\n");
+      } catch (Exception e) {
+        feedbackTextArea.appendText("TransformationsList is empty. Please read txt file again.\n");
+      }
     } else {
       feedbackTextArea.appendText(
           "No iterations entered or no fractal data available. Make sure to read file first.\n");

@@ -5,6 +5,7 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 
+import edu.ntnu.stud.model.exception.FileOperationException;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.model.validators.ArgumentValidator;
@@ -91,9 +92,13 @@ public class ChaosGameDescriptionFactory {
      * @return a new ChaosGameDescription object.
      * @throws FileNotFoundException if the file is not found.
      */
-    private static ChaosGameDescription readFractalFile(String filePath) throws FileNotFoundException {
+    private static ChaosGameDescription readFractalFile(String filePath) throws FileNotFoundException{
         File file = new File(filePath);
         ArgumentValidator.readFractalFileValidator(filePath, file);
+      try {
         return fileHandler.readFromFile(filePath);
+      } catch (FileOperationException e) {
+          throw new RuntimeException("An unexpected error occurred while reading the file: " + filePath, e);
+      }
     }
 }
