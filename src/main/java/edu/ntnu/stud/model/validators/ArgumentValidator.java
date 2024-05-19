@@ -10,12 +10,10 @@ import edu.ntnu.stud.model.interfaces.KeyboardObserver;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Vector2D;
-import org.springframework.stereotype.Component;
 
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.List;
-@Component
 
 public class ArgumentValidator {
 
@@ -149,6 +147,12 @@ public class ArgumentValidator {
     }
   }
 
+  public static void validateDirectoryPathMediator(String textFilesDir) {
+    File dir = new File(textFilesDir);
+    if (!dir.exists() || !dir.isDirectory()) {
+      throw new NullArgumentException("Invalid directory path: " + textFilesDir);
+    }
+  }
   public static void validateIndex(int index, int size) {
     if (index < 0 || index >= size) {
       throw new IndexOutOfBoundsException("Invalid index: " + index);

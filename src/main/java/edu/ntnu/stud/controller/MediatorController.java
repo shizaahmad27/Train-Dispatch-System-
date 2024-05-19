@@ -1,5 +1,4 @@
 package edu.ntnu.stud.controller;
-
 import javafx.scene.control.ComboBox;
 
 import java.io.File;
@@ -8,6 +7,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import edu.ntnu.stud.model.validators.ArgumentValidator;
 
 
 public class MediatorController {
@@ -15,8 +15,10 @@ public class MediatorController {
   private final String textFilesDir;
 
   public MediatorController(String textFilesDir) {
+    ArgumentValidator.validateDirectoryPathMediator(textFilesDir);
     this.textFilesDir = textFilesDir;
   }
+
 
   public void updateFileComboBox(ComboBox<String> fileComboBox) {
     List<String> files = listFilesInDirectory(name -> name.endsWith(".txt"));

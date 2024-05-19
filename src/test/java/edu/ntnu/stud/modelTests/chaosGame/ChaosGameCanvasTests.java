@@ -1,5 +1,6 @@
-package edu.ntnu.stud.model.chaosGame;
+package edu.ntnu.stud.modelTests.chaosGame;
 
+import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.math.Vector2D;
 import javafx.scene.paint.Color;
 import org.junit.jupiter.api.BeforeEach;

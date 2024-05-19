@@ -1,5 +1,6 @@
-package edu.ntnu.stud.model.chaosGame;
+package edu.ntnu.stud.modelTests.chaosGame;
 
+import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;

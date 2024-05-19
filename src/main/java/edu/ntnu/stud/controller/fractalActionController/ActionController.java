@@ -1,7 +1,5 @@
 package edu.ntnu.stud.controller.fractalActionController;
 
-import org.springframework.stereotype.Component;
-import org.springframework.beans.factory.annotation.Autowired;
 import edu.ntnu.stud.controller.MediatorController;
 import edu.ntnu.stud.controller.parameterActionController.ParameterController;
 import edu.ntnu.stud.model.chaosGame.*;
