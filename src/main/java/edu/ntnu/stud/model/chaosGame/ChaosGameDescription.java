@@ -20,7 +20,7 @@ import java.util.List;
 public class ChaosGameDescription {
   private Vector2D minCoords;
   private Vector2D maxCoords;
-  private final List<Transform2D> transforms;
+  private final List<Transform2D> transformationsList;
   private String filePath;
 
   /**
@@ -29,15 +29,15 @@ public class ChaosGameDescription {
    *
    * @param minCoords Vector2D the minimum coordinates (in a vector)
    * @param maxCoords Vector2D the maximum coordinates (in a vector)
-   * @param transforms List of Vector2D for the transformations
+   * @param transformationsList List of Vector2D for the transformations
    */
-  public ChaosGameDescription(Vector2D minCoords, Vector2D maxCoords, List<Transform2D> transforms) {
-    ArgumentValidator.validateTransforms(transforms);
+  public ChaosGameDescription(Vector2D minCoords, Vector2D maxCoords, List<Transform2D> transformationsList) {
+    ArgumentValidator.validateTransforms(transformationsList);
     ArgumentValidator.validateMinMaxCoordinates(minCoords, maxCoords);
 
     this.minCoords = minCoords;
     this.maxCoords = maxCoords;
-    this.transforms = transforms;
+    this.transformationsList = transformationsList;
   }
 
   /**
@@ -63,8 +63,8 @@ public class ChaosGameDescription {
    *
    * @return List of Vector2D representing the transformations
    */
-  public List<Transform2D> getTransforms() {
-    return transforms;
+  public List<Transform2D> getTransformationsList() {
+    return transformationsList;
   }
 
   /**
@@ -92,7 +92,7 @@ public class ChaosGameDescription {
 
   public List<Matrix2x2> getMatrix() {
     List<Matrix2x2> matrices = new ArrayList<>();
-    for (Transform2D transform : this.transforms) {
+    for (Transform2D transform : this.transformationsList) {
       if (transform instanceof AffineTransform2D affine) {
         matrices.add(affine.getMatrix());
       }
@@ -101,7 +101,7 @@ public class ChaosGameDescription {
   }
 
   public void updateJuliaConstant(double realPart, double imaginaryPart) {
-    for (Transform2D transform : this.transforms) {
+    for (Transform2D transform : this.transformationsList) {
       if (transform instanceof JuliaTransform julia) {
         julia.setComplex(new Complex(realPart, imaginaryPart));
       }
@@ -109,7 +109,7 @@ public class ChaosGameDescription {
   }
 
   public Complex getJuliaConstant() {
-    for (Transform2D transform : this.transforms) {
+    for (Transform2D transform : this.transformationsList) {
       if (transform instanceof JuliaTransform julia) {
         return julia.getComplex();
       }
@@ -118,26 +118,26 @@ public class ChaosGameDescription {
   }
 
   public void updateMatrix(int index, double a, double b, double c, double d) {
-    ArgumentValidator.validateIndex(index, transforms.size());
+    ArgumentValidator.validateIndex(index, transformationsList.size());
     ArgumentValidator.validateMatrixValues(a, b, c, d);
-    Transform2D transform = transforms.get(index);
+    Transform2D transform = transformationsList.get(index);
     if (transform instanceof AffineTransform2D affine) {
       affine.setMatrix(new Matrix2x2(a, b, c, d));
     }
   }
 
   public void updateVector(int index, double x, double y) {
-    ArgumentValidator.validateIndex(index, transforms.size());
+    ArgumentValidator.validateIndex(index, transformationsList.size());
     ArgumentValidator.validateVectorValues(x, y);
-    Transform2D transform = transforms.get(index);
+    Transform2D transform = transformationsList.get(index);
     if (transform instanceof AffineTransform2D affine) {
       affine.setVector(new Vector2D(x, y));
     }
   }
 
   public Vector2D getVector(int index) {
-    ArgumentValidator.validateIndex(index, transforms.size());
-    Transform2D transform = transforms.get(index);
+    ArgumentValidator.validateIndex(index, transformationsList.size());
+    Transform2D transform = transformationsList.get(index);
     if (transform instanceof AffineTransform2D affine) {
       return affine.getVector();
     }

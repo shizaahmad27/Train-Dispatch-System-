@@ -79,7 +79,7 @@ public class ChaosGameFileHandler {
   }
 
   private Set<String> extractTransformTypes(ChaosGameDescription description) {
-    return description.getTransforms().stream()
+    return description.getTransformationsList().stream()
             .map(transform -> {
               if (transform instanceof AffineTransform2D) {
                 return "Affine2D";
@@ -99,7 +99,7 @@ public class ChaosGameFileHandler {
 
   private void writeTransformations(BufferedWriter writer, ChaosGameDescription description) throws FileOperationException {
     final boolean[] hasWrittenJulia = {false};
-    description.getTransforms().forEach(transform -> {
+    description.getTransformationsList().forEach(transform -> {
       try {
         if (transform instanceof AffineTransform2D affine) {
           writeAffine(writer, affine);

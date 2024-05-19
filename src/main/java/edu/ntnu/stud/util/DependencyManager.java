@@ -1,4 +1,4 @@
-package edu.ntnu.stud;
+package edu.ntnu.stud.util;
 
 import edu.ntnu.stud.controller.KeyboardController;
 import edu.ntnu.stud.controller.MediatorController;
@@ -37,10 +37,6 @@ public class DependencyManager {
 
   public ChaosGameDescription createChaosGameDescription() {
     return new ChaosGameDescription(new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<>());
-  }
-
-  public ParameterChangeHandler createParameterChangeHandler(ChaosGameDescription chaosGameDescription, FileOperations fileOperations) {
-    return new ParameterChangeHandler(chaosGameDescription, fileOperations);
   }
 
   public ParameterController createParameterController(ParameterElements parameterElements, MediatorController mediatorController, FileOperations fileOperations, ChaosGameFileHandler chaosGameFileHandler) {

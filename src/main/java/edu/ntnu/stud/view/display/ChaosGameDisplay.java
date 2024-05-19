@@ -3,7 +3,6 @@
  import edu.ntnu.stud.controller.MediatorController;
  import edu.ntnu.stud.controller.fractalActionController.ActionController;
 
- import edu.ntnu.stud.controller.fractalActionController.MandelbrotController;
  import edu.ntnu.stud.controller.parameterActionController.ParameterController;
  import edu.ntnu.stud.model.chaosGame.ChaosGame;
  import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
@@ -178,7 +177,7 @@
  panelCreator.getImageView());
         break;
       case "CHANGE_COLOR":
-        actionController.changeColorOfCanvas(panelCreator.getImageView());
+        actionController.cycleCanvasColor(panelCreator.getImageView());
         break;
       case "RESET_COLOR":
         actionController.resetColorOfCanvas(panelCreator.getImageView());

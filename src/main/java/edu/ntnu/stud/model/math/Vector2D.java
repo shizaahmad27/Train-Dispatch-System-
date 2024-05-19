@@ -13,7 +13,7 @@ public class Vector2D {
    * @param x1 the x 1
    */
   public Vector2D(double x0, double x1) {
-    ArgumentValidator.vector2DConctructorValidator(x0, x1);
+    ArgumentValidator.vector2DConstructorValidator(x0, x1);
     this.x0 = x0;
     this.x1 = x1;
   }

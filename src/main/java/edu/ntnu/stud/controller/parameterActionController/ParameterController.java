@@ -187,11 +187,11 @@ public class ParameterController {
 
   private <T> HBox createButtonBox(int[] counter, Function<Integer, T> getTransform, List<TextField> textFields) {
     Button nextButton = parameterElements.createNextTransformationButton((v1, v2) -> {
-      counter[0] = (counter[0] + 1) % description.getTransforms().size();
+      counter[0] = (counter[0] + 1) % description.getTransformationsList().size();
       transformationIterator(counter, getTransform, textFields);
     });
     Button prevButton = parameterElements.createPrevTransformationButton((v1, v2) -> {
-      counter[0] = (counter[0] - 1 + description.getTransforms().size()) % description.getTransforms().size();
+      counter[0] = (counter[0] - 1 + description.getTransformationsList().size()) % description.getTransformationsList().size();
       transformationIterator(counter, getTransform, textFields);
     });
 

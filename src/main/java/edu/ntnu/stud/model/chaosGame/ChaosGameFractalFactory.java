@@ -7,7 +7,6 @@ import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.model.transformation.AffineTransform2D;
 import edu.ntnu.stud.model.transformation.JuliaTransform;
 import edu.ntnu.stud.model.interfaces.Transform2D;
-import edu.ntnu.stud.model.validators.InputValidator;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
@@ -41,7 +40,7 @@ public class ChaosGameFractalFactory {
     return new ChaosGameDescription(minCoords, maxCoords, transforms);
   }
 
-  public void createEmptyFractalComboAction(ComboBox<String> createEmptyFractalCombo, HBox nameNumField, TextField numTransformationsField) {
+  public void handleFractalComboBoxAction(ComboBox<String> createEmptyFractalCombo, HBox nameNumField, TextField numTransformationsField) {
     String selectedType = createEmptyFractalCombo.getValue();
     if ("Affine".equals(selectedType)) {
       numTransformationsField.setVisible(true);
@@ -70,7 +69,7 @@ public class ChaosGameFractalFactory {
   }
 
 
-  public File getFiles(ComboBox<String> fileComboBox) {
+  public File populateFileComboBox(ComboBox<String> fileComboBox) {
     List<String> files = listFilesInDirectory(TEXT_FILES_DIR, name -> name.endsWith(".txt"));
     files.forEach(fileComboBox.getItems()::add);
     return new File(TEXT_FILES_DIR);

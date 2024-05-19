@@ -139,7 +139,7 @@
                 <version>${javafx.maven.plugin.version}</version>
                 <configuration>
                     <!-- Main class of the JavaFX application -->
-                    <mainClass>edu.ntnu.stud.view.Main</mainClass>
+                    <mainClass>edu.ntnu.stud.Main</mainClass>
                 </configuration>
             </plugin>
 

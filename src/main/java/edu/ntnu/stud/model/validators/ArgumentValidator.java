@@ -55,7 +55,7 @@ public class ArgumentValidator {
     }
   }
 
-  public static void vector2DConctructorValidator(double x0, double x1) {
+  public static void vector2DConstructorValidator(double x0, double x1) {
     if (Double.isNaN(x0) || Double.isNaN(x1)) {
       throw new IllegalArgumentException("NaN is not allowed");
     }
