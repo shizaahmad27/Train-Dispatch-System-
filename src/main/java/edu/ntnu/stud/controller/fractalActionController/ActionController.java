@@ -23,6 +23,7 @@ public class ActionController {
   public static final int WIDTH = 1000;
   private static final String TEXT_FILES_DIR = "src/main/resources/textFiles/";
   private static final int MAX_STEPS = 10000000;
+
   private final UIHandler uiHandler;
   private final ParameterController parameterController;
   public ChaosGameDescription description;
