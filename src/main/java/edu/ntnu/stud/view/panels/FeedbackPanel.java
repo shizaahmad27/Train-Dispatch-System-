@@ -10,9 +10,6 @@ public class FeedbackPanel {
     feedbackTextArea = createFeedbackTextArea();
   }
 
-  public TextArea getFeedbackTextArea() {
-    return feedbackTextArea;
-  }
 
   public static TextArea createFeedbackTextArea() {
     TextArea feedbackTextArea = new TextArea();

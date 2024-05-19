@@ -3,6 +3,7 @@ package edu.ntnu.stud.model.validators;
 import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.exception.InvalidFormatException;
+import edu.ntnu.stud.model.exception.InvalidRangeException;
 import edu.ntnu.stud.model.exception.NullArgumentException;
 import edu.ntnu.stud.model.interfaces.ChaosGameObserver;
 import edu.ntnu.stud.model.interfaces.KeyboardObserver;
@@ -44,7 +45,7 @@ public class ArgumentValidator {
       throw new IllegalArgumentException("Height must be 1000");
     }
     if (maxIterations <= 0 || maxIterations > 1000) {
-      throw new IllegalArgumentException("Max iterations must be greater than zero");
+      throw new InvalidRangeException("Max iterations must be greater than zero");
     }
   }
 
@@ -59,7 +60,7 @@ public class ArgumentValidator {
       throw new IllegalArgumentException("NaN is not allowed");
     }
     if (x0 < -1e6 || x0 > 1e6 || x1 < -1e6 || x1 > 1e6) {
-      throw new IllegalArgumentException("Coordinates must be within the range -1e5 to 1e5.");
+      throw new InvalidRangeException("Coordinates must be within the range -1e5 to 1e5.");
     }
   }
 
@@ -83,7 +84,7 @@ public class ArgumentValidator {
    */
   public static void validateRealPartValue(double realPart) {
     if (realPart < -10 || realPart > 10) {
-      throw new IllegalArgumentException("Real part must be between -10 and 10");
+      throw new InvalidRangeException("Real part must be between -10 and 10");
     }
   }
 
@@ -94,8 +95,8 @@ public class ArgumentValidator {
    * @throws IllegalArgumentException if the imaginary part is not within the valid range
    */
   public static void validateImaginaryPartValue(double imaginaryPart) {
-    if (imaginaryPart < -5 || imaginaryPart > 5) {
-      throw new IllegalArgumentException("Imaginary part must be between -5 and 5");
+    if (imaginaryPart < -10 || imaginaryPart > 10) {
+      throw new InvalidFormatException("Imaginary part must be between -10 and 10");
     }
   }
 
@@ -179,7 +180,7 @@ public class ArgumentValidator {
 
   public static void validateDimensionsCanvas(int width, int height) {
     if (width <= 0 || height <= 0) {
-      throw new IllegalArgumentException("Width and height must be greater than zero");
+      throw new InvalidRangeException("Width and height must be greater than zero");
     }
   }
 
@@ -194,7 +195,7 @@ public class ArgumentValidator {
 
   public static void validateCoordinateDifferencesCanvas(Vector2D minCoords, Vector2D maxCoords) {
     if (minCoords.getX0() == maxCoords.getX0() || minCoords.getX1() == maxCoords.getX1()) {
-      throw new IllegalArgumentException("Coordinate differences must be non-zero");
+      throw new IllegalArgumentException("Coordinates must have a difference");
     }
   }
   public static void validateChaosGameArguments(ChaosGameDescription description, ChaosGameCanvas canvas) {
@@ -208,7 +209,7 @@ public class ArgumentValidator {
 
   public static void validateSteps(int steps) {
     if (steps < 0) {
-      throw new IllegalArgumentException("Number of steps must be non-negative");
+      throw new InvalidRangeException("Number of steps must be non-negative");
     }
   }
 
@@ -220,6 +221,12 @@ public class ArgumentValidator {
   public static void validateNonNullParameterController(boolean parameterElements, String s) {
     if (parameterElements) {
       throw new IllegalArgumentException(s);
+    }
+  }
+
+  public static void validatePoint(Vector2D point) {
+    if (point == null) {
+      throw new IllegalArgumentException("Point cannot be null");
     }
   }
 }

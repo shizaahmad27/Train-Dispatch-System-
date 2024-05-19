@@ -30,6 +30,7 @@ public class ChaosGameCanvas {
   }
 
     public void putPixel(Vector2D point) {
+        ArgumentValidator.validatePoint(point);
         Vector2D transformedPoint = transformCoordsToIndices.transform(point);
         int i = (int) transformedPoint.getX0();
         int j = (int) transformedPoint.getX1();
@@ -38,6 +39,7 @@ public class ChaosGameCanvas {
             canvas[i][j] = 1;
         }
     }
+
 
     private AffineTransform2D transformCoordsToIndices() {
       ArgumentValidator.validateCoordinateDifferencesCanvas(minCoords, maxCoords);

@@ -190,9 +190,4 @@ public class ChaosGameFileHandler {
     return readFromFile(file.getAbsolutePath());
   }
 
-
-  public void handleFileOperationError(Exception e, TextArea feedbackTextArea, String fileName) {
-    FileExceptionValidator.logException(e, "Error handling file: " + fileName);
-    feedbackTextArea.appendText("Error occurred while handling file: " + fileName + "\n");
-  }
 }

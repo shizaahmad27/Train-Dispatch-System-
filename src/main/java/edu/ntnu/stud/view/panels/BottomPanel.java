@@ -12,13 +12,13 @@ public class BottomPanel {
     return clearCanvasButton;
   }
 
-  public  Button getExitButton() {
+  public Button getExitButton() {
     return exitButton;
   }
 
   public BottomPanel() {
-    this.clearCanvasButton = createButton("Clear canvas");
-    this.exitButton = createButton("Exit application");
+    clearCanvasButton = createButton("Clear canvas");
+    exitButton = createButton("Exit application");
   }
 
   public static Button createButton(String text) {

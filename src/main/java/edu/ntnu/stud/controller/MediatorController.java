@@ -11,7 +11,7 @@ import java.util.stream.Collectors;
 
 /**
  * Use of the mediator design pattern for a critical method to be used in both
- * action and parameter controller
+ * action and parameter controller classes.
  */
 public class MediatorController {
   private static final String TEXT_FILES_DIR = "src/main/resources/textFiles/";
@@ -25,12 +25,17 @@ public class MediatorController {
     });
   }
 
-  private List<String> listFilesInDirectory(Predicate<String> filter) {
-    File folder = new File(MediatorController.TEXT_FILES_DIR);
+  public List<String> listFilesInDirectory(Predicate<String> filter) {
+    File folder = createFolder();
     return Arrays.stream(Optional.ofNullable(folder.listFiles()).orElse(new File[0]))
             .filter(File::isFile)
             .map(File::getName)
             .filter(filter)
             .collect(Collectors.toList());
+  }
+
+  // Method to create a folder, which can be overridden in tests
+  public File createFolder() {
+    return new File(MediatorController.TEXT_FILES_DIR);
   }
 }

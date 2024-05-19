@@ -56,6 +56,9 @@ public class ChaosGame {
     }
 
     public void addObserver(ChaosGameObserver observer) {
+        if (observers.contains(observer)) {
+            throw new IllegalArgumentException("Observer already added");
+        }
         ArgumentValidator.validateObserver(observer);
         observers.add(observer);
     }
@@ -64,5 +67,9 @@ public class ChaosGame {
         for (ChaosGameObserver observer : observers) {
             observer.update(action);
         }
+    }
+
+    public List<ChaosGameObserver> getObservers() {
+        return observers;
     }
 }
