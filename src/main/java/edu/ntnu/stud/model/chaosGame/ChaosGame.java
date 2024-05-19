@@ -47,6 +47,7 @@ public class ChaosGame {
      */
     public void runSteps(int steps) {
         ArgumentValidator.validateSteps(steps);
+        ArgumentValidator.validateTransformationsList(description.getTransformationsList());
         for (int i = 0; i < steps; i++) {
             int randomIndex = random.nextInt(description.getTransformationsList().size());
             Vector2D newPoint = description.getTransformationsList().get(randomIndex).transform(currentPosition);

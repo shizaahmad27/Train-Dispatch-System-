@@ -235,4 +235,10 @@ public class ArgumentValidator {
       throw new IllegalArgumentException("Point cannot be null");
     }
   }
+
+  public static void validateTransformationsList(List<Transform2D> transformationsList) {
+    if (transformationsList.isEmpty()) {
+      throw new IllegalArgumentException("TransformationsList is empty");
+    }
+  }
 }
