@@ -1,18 +1,12 @@
-package edu.ntnu.stud.controller.fractalActionController;
+package edu.ntnu.stud.controllerTests.fractalActionController;
 
 import edu.ntnu.stud.controller.MediatorController;
-import edu.ntnu.stud.controller.parameterActionController.FileOperations;
-import edu.ntnu.stud.controller.parameterActionController.ParameterChangeHandler;
-import edu.ntnu.stud.controller.parameterActionController.ParameterController;
+import edu.ntnu.stud.controller.fractalActionController.ActionController;
+import edu.ntnu.stud.controller.fractalActionController.MandelbrotController;
 import edu.ntnu.stud.model.chaosGame.*;
 import edu.ntnu.stud.model.exception.FileOperationException;
 import edu.ntnu.stud.model.exception.InvalidFormatException;
-import edu.ntnu.stud.model.transformation.MandelbrotSet;
-import edu.ntnu.stud.model.validators.FileExceptionValidator;
 import edu.ntnu.stud.model.validators.InputValidator;
-import edu.ntnu.stud.view.panels.ParameterElements;
-import javafx.application.Platform;
-import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;

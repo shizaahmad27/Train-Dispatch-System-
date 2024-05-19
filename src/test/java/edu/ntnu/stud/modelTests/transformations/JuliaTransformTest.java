@@ -1,4 +1,4 @@
-package edu.ntnu.stud.model.transformations;
+package edu.ntnu.stud.modelTests.transformations;
 
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Vector2D;

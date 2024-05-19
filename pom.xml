@@ -4,132 +4,155 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
+    <!-- Project coordinates -->
     <groupId>edu.ntnu.stud</groupId>
     <artifactId>Mappe_IDATT2003_2024</artifactId>
     <version>1.0-SNAPSHOT</version>
 
+    <!-- Properties for version management and encoding settings -->
     <properties>
+        <!-- Java compiler version -->
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
+        <!-- Source encoding -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Dependency versions -->
+        <javafx.version>21.0.1</javafx.version>
+        <junit.version>5.10.1</junit.version>
+        <mockito.version>4.6.1</mockito.version>
+        <testfx.version>4.0.16-alpha</testfx.version>
+        <bytebuddy.version>1.14.15</bytebuddy.version>
+        <!-- Plugin versions -->
+        <maven.compiler.plugin.version>3.12.1</maven.compiler.plugin.version>
+        <maven.surefire.plugin.version>3.2.3</maven.surefire.plugin.version>
+        <javafx.maven.plugin.version>0.0.8</javafx.maven.plugin.version>
+        <maven.javadoc.plugin.version>3.4.1</maven.javadoc.plugin.version>
     </properties>
 
+    <!-- Dependencies for the project -->
     <dependencies>
-        <!-- Spring Framework dependencies -->
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-context</artifactId>
-            <version>6.0.9</version> <!-- Use the latest version available -->
-        </dependency>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-beans</artifactId>
-            <version>6.0.9</version> <!-- Use the latest version available -->
-        </dependency>
-        <dependency>
-            <groupId>org.springframework</groupId>
-            <artifactId>spring-core</artifactId>
-            <version>6.0.9</version> <!-- Use the latest version available -->
-        </dependency>
-
-        <!-- JavaFX dependencies -->
+        <!-- JavaFX dependencies for creating graphical user interfaces -->
+        <!-- Provides JavaFX Swing interoperability -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-swing</artifactId>
-            <version>21.0.1</version>
+            <version>${javafx.version}</version>
         </dependency>
+        <!-- Provides JavaFX controls like buttons, text fields, etc. -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
-            <version>21.0.1</version>
+            <version>${javafx.version}</version>
         </dependency>
 
-        <!-- JUnit Jupiter -->
+        <!-- JUnit Jupiter for unit testing -->
+        <!-- Provides core JUnit 5 functionality for writing and running tests -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>5.10.1</version>
+            <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
 
-        <!-- Mockito for Mocking -->
+        <!-- Mockito for mocking dependencies in tests -->
+        <!-- Core Mockito library for creating mock objects in unit tests -->
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-core</artifactId>
-            <version>4.6.1</version>
+            <version>${mockito.version}</version>
             <scope>test</scope>
         </dependency>
+        <!-- Allows inline mocking, useful for creating partial mocks and spies -->
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-inline</artifactId>
-            <version>4.6.1</version>
+            <version>${mockito.version}</version>
             <scope>test</scope>
         </dependency>
+        <!-- Integration between Mockito and JUnit Jupiter for smoother testing experience -->
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-junit-jupiter</artifactId>
-            <version>4.6.1</version>
+            <version>${mockito.version}</version>
             <scope>test</scope>
         </dependency>
 
-        <!-- TestFX for JavaFX testing -->
+        <!-- TestFX for testing JavaFX applications -->
+        <!-- Core TestFX library for writing tests for JavaFX applications -->
         <dependency>
             <groupId>org.testfx</groupId>
             <artifactId>testfx-core</artifactId>
-            <version>4.0.16-alpha</version>
+            <version>${testfx.version}</version>
             <scope>test</scope>
         </dependency>
+        <!-- Provides JUnit 5 integration for TestFX -->
         <dependency>
             <groupId>org.testfx</groupId>
             <artifactId>testfx-junit5</artifactId>
-            <version>4.0.16-alpha</version>
+            <version>${testfx.version}</version>
             <scope>test</scope>
         </dependency>
-        <dependency>
-            <groupId>javax.annotation</groupId>
-            <artifactId>javax.annotation-api</artifactId>
-            <version>1.3.2</version>
-        </dependency>
+
+        <!-- ByteBuddy for runtime code generation and manipulation -->
+        <!-- Allows dynamic creation and manipulation of Java classes at runtime -->
         <dependency>
             <groupId>net.bytebuddy</groupId>
             <artifactId>byte-buddy</artifactId>
-            <version>1.14.15</version> <!-- or the latest version available -->
+            <version>${bytebuddy.version}</version>
         </dependency>
+        <!-- Agent for ByteBuddy, necessary for runtime class loading and manipulation -->
         <dependency>
             <groupId>net.bytebuddy</groupId>
             <artifactId>byte-buddy-agent</artifactId>
-            <version>1.14.15</version> <!-- or the latest version available -->
+            <version>${bytebuddy.version}</version>
         </dependency>
     </dependencies>
 
+    <!-- Build configuration for the project -->
     <build>
         <plugins>
+            <!-- Maven Compiler Plugin for compiling Java code -->
+            <!-- Configures the compiler to use the specified Java version -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.12.1</version>
+                <version>${maven.compiler.plugin.version}</version>
                 <configuration>
-                    <source>21</source>
-                    <target>21</target>
+                    <source>${maven.compiler.source}</source>
+                    <target>${maven.compiler.target}</target>
                 </configuration>
             </plugin>
+
+            <!-- Maven Surefire Plugin for running unit tests -->
+            <!-- Configures the plugin to run unit tests using JUnit -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.2.3</version>
+                <version>${maven.surefire.plugin.version}</version>
             </plugin>
+
+            <!-- JavaFX Maven Plugin for JavaFX applications -->
+            <!-- Facilitates building and running JavaFX applications with Maven -->
             <plugin>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
-                <version>0.0.8</version>
+                <version>${javafx.maven.plugin.version}</version>
                 <configuration>
+                    <!-- Main class of the JavaFX application -->
                     <mainClass>edu.ntnu.stud.view.Main</mainClass>
                 </configuration>
             </plugin>
+
+            <!-- Maven Javadoc Plugin for generating project documentation -->
+            <!-- Configures the plugin to generate JavaDoc using the specified encoding and Java version -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.4.1</version>
+                <version>${maven.javadoc.plugin.version}</version>
+                <configuration>
+                    <source>${maven.compiler.source}</source>
+                    <encoding>${project.build.sourceEncoding}</encoding>
+                </configuration>
             </plugin>
         </plugins>
     </build>

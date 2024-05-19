@@ -1,6 +1,9 @@
-package edu.ntnu.stud.controller.fractalActionController;
+package edu.ntnu.stud.controllerTests.fractalActionController;
 
 import edu.ntnu.stud.controller.MediatorController;
+import edu.ntnu.stud.controller.fractalActionController.ActionController;
+import edu.ntnu.stud.controller.fractalActionController.MandelbrotController;
+import edu.ntnu.stud.controller.fractalActionController.UIHandler;
 import edu.ntnu.stud.controller.parameterActionController.FileOperations;
 import edu.ntnu.stud.controller.parameterActionController.ParameterChangeHandler;
 import edu.ntnu.stud.controller.parameterActionController.ParameterController;
