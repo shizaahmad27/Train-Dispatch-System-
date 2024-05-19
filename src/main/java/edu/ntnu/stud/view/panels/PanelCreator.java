@@ -1,5 +1,7 @@
 package edu.ntnu.stud.view.panels;
+import edu.ntnu.stud.controller.fractalActionController.ActionController;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFractalFactory;
+import edu.ntnu.stud.view.display.ChaosGameDisplay;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -10,6 +12,24 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
 import java.io.File;
+
+/**
+ * The {@code PanelCreator} class is responsible for creating the different panels
+ * that are used in the application.
+ *
+ * <p>
+ * The class contains methods that create the different panels such as the title panel,
+ * the content panel, and the control panel.
+ * </p>
+ *
+ * Responsibility: Create the different panels used in the application.
+ *
+ * @see FeedbackPanel
+ * @see BottomPanel
+ * @author Shiza Ahmad
+ * @version v1.0.0
+ * @since v0.1.0
+ */
 
 public class PanelCreator {
   private final ChaosGameFractalFactory fractalFactory;
@@ -33,83 +53,199 @@ public class PanelCreator {
 
   private ImageView imageView;
 
+/**
+   * <p>Constructor for the {@code PanelCreator} class.</p>
+   *
+   * <p>Creates a new {@code PanelCreator} object with the given {@code ChaosGameFractalFactory} object.</p>
+   *
+   * @param fractalFactory The {@code ChaosGameFractalFactory} object that is used to create the fractals.
+   */
   public PanelCreator(ChaosGameFractalFactory fractalFactory) {
     this.fractalFactory = fractalFactory;
   }
 
+  /**
+   * <p>Returns the {@code Button} object that is used to confirm the creation of an empty fractal file.
+   * This method is called when {@link ChaosGameDisplay} will set the action of this button.</p>
+   *
+   * @return The {@code Button} object that is used to confirm the creation of an empty fractal file.
+   */
+
   public Button getConfirmNameEmptyFractalFile() {
     return confirmNameEmptyFractalFile;
   }
-
+  /**
+   * <p>Returns the {@code Button} object that is used to confirm the file to be read.
+   * This method is called when {@link ChaosGameDisplay} will set the action of this button.</p>
+   *
+   * @return the {@code Button} object that is used to confirm the file to be read.
+   */
   public Button getConfirmButton() {
     return confirmButton;
   }
-  
+  /**
+   * <p>Returns the {@code Button} object that is used to confirm the number of iterations.
+   * This method is called when {@link ChaosGameDisplay} will set the action of this button.</p>
+   *
+   * @return the {@code Button} object that is used to confirm the number of iterations.
+   */
   public Button getConfirmIterationsButton() {
         return confirmIterationsButton;
   }
-    
+  /**
+   * <p>Returns the {@code Button} object that is used to print the fractal.
+   * This method is called when {@link ChaosGameDisplay} will set the action of this button.</p>
+   *
+   * @return the {@code Button} object that is used to print the fractal.
+   */
   public Button getPrintAsciiButton() {
         return printAsciiButton;
   }
-    
+  /**
+   * <p>Returns the {@code Button} object that is used to open a panel to change matrix values in
+   * affine transform. This method is called when {@link ChaosGameDisplay} will set the action of
+   * this button or change its visibility.</p>
+   *
+   * @return the {@code Button} object that is used to open a panel to change matrix values.
+   */
   public Button getChangeMatrix() {
             return changeMatrix;
   }
-    
+  /**
+   * <p>Returns the {@code Button} object that is used to open a panel to change vector values
+   * in affine transform. This method is called when {@link ChaosGameDisplay} will set the
+   * action of this button or change its visibility.</p>
+   *
+   * @return the {@code Button} object that is used to open a panel to change vector values.
+   */
   public Button getChangeVector() {
             return changeVector;
   }
-  
-    
+  /**
+   * <p> Returns the {@code Button} object that is used to open a panel to change the constant C
+   * value in Julia Transforms. This method is called when {@link ChaosGameDisplay} will set the
+   * action of this button or change its visibility.</p>
+   *
+   * @return the {@code Button} object that is used to open a panel to change the constant C.
+   */
   public Button getChangeConstantC() {
     return changeConstantC;
   }
-  
+  /**
+   * <p>Returns the {@code Button} object that is used to open a panel to change the minimum coordinates.
+   * This method is called when {@link ChaosGameDisplay} will set the action of this button or change
+   * its visibility.</p>
+   *
+   * @return the {@code Button} object that is used to open a panel to change the minimum coordinates.
+   */
     public Button getChangeMinCoords() {
         return changeMinCoords;
     }
-
+  /**
+   * <p>Returns the {@code TextField} object that the user will enter the name of the empty fractal file.
+   * This method is called in {@link ChaosGameDisplay} when it will get the name that the user has entered
+   * and pass it to the {@link ActionController} </p>
+   *
+   * @return the {@code TextField} object that is used to enter the name of the empty fractal file.
+   */
   public  TextField getEmptyFractalName() {
     return emptyFractalName;
   }
-
+  /**
+   * <p>Returns the {@code ComboBox} object that is used to select the type of empty fractal to be created.
+   * The selected type will be passed to the {@link ActionController} to create the empty fractal file.</p>
+   *
+   * @return the {@code ComboBox} object that is used to select the type of empty fractal to be created.
+   */
   public  ComboBox<String> getCreateEmptyFractalCombo() {
     return createEmptyFractalCombo;
   }
 
+  /**
+   * <p>Returns the {@code File} object that is used to get the folder where the fractal files are stored.
+   * The method is called by {@link ChaosGameDisplay} to get the folder where the fractal files are stored.</p>
+   *
+   * @return the {@code File} object that is used to get the folder where the fractal files are stored.
+   */
   public  File getFolder() {
     return folder;
   }
-
+  /**
+   * <p>Returns the {@code Button} object that is used to open a panel to change the maximum coordinates.
+   * This method is called when {@link ChaosGameDisplay} will set the action of this button or change
+   * its visibility.</p>
+   *
+   * @return the {@code Button} object that is used to open a panel to change the maximum coordinates.
+   */
   public  Button getChangeMaxCoords() {
     return changeMaxCoords;
   }
 
+  /**
+   * <p>Returns the {@code ComboBox} object where the user selects the predefined fractal to print.
+   * This method is called when {@link ChaosGameDisplay} will set the action of this button
+   * or when the {@code ComboBox} is passed to {@link ActionController} to print the fractal.</p>
+   *
+   * @return the {@code ComboBox} object where the user selects the predefined fractal to print.
+   */
   public  ComboBox<String> getDisplayFractalsCombo() {
     return displayFractalsCombo;
   }
-
+  /**
+   * <p>Returns the {@code ComboBox} object where the user selects the file to be read. This method
+   * is called when {@link ChaosGameDisplay} will set the action of this button or when the {@code ComboBox}
+   * is passed to {@link ActionController} to get the value to print the file.</p>
+   *
+   * @return the {@code ComboBox} object where the user selects the file to be read.
+   */
   public  ComboBox<String> getFileComboBox() {
     return fileComboBox;
   }
-
+  /**
+   * <p>Returns the {@code TextField} object where the user enters the number of iterations to
+   * generate the fractal. this method is called when {@link ChaosGameDisplay} will pass {@code TextField}
+   * to {@link ActionController} to get the number of iterations to generate the fractal.</p>
+   *
+   * @return the {@code TextField} object where the user enters the number of iterations.
+   */
   public TextField getIterationsField() {
     return iterationsField;
   }
-
+  /**
+   * <p>Returns the {@code TextField} object where the user enters the number of transformations in the
+   * fractal file for Affine transformation. This method is called when {@link ChaosGameDisplay} will pass
+   * {@code TextField} to {@link ActionController} to get the number of transformations to create the empty fractal file.</p>
+   *
+   * @return the {@code TextField} object where the user enters the number of transformations.
+   */
   public TextField getNumTransformationsField() {
     return numTransformationsField;
   }
-
+  /**
+   * <p>Returns the {@code ImageView} object that displays the fractal image. This method is called when
+   * The display will change/reset the color of the image or print a new fractal.</p>
+   *
+   * @return the {@code ImageView} object that displays the fractal image.
+   */
   public ImageView getImageView() {
     return imageView;
   }
-
+  /**
+   * <p>Returns the {@code TextArea} object that displays the feedback messages. This method is called when
+   * The display will pass the {@code TextArea} to {@link ActionController} to display a new
+   * feedback message.</p>
+   * @return the {@code TextArea} object that displays the feedback messages.
+   */
   public TextArea getFeedbackTextArea() {
     return feedbackTextArea;
   }
-
+  /**
+   * <p>Creates a {@code HBox} object that contains the title of the application.
+   * It sets a style for the HBox. This method is called by {@link ChaosGameDisplay} to
+   * place the HBox in the display.</p>
+   *
+   * @return new styled {@code HBox} object that contains the title of the application.
+   */
   public static HBox getTitleHBox() {
     HBox titleHBox = new HBox();
     titleHBox.setAlignment(Pos.CENTER);
@@ -137,7 +273,13 @@ public class PanelCreator {
     titleHBox.getChildren().add(titleText);
     return titleHBox;
   }
-
+  /**
+   * <p>Creates a {@code HBox} object that contains the content of the application.
+   * It sets a style for the HBox. This method is called by {@link ChaosGameDisplay} to
+   * place the HBox in the display.</p>
+   *
+   * @return new styled {@code HBox} object that contains the content of the application.
+   */
   public HBox createContentHBox() {
     HBox contentHBox = new HBox(10);
     contentHBox.setPadding(new Insets(40, 30, 40, 30));
@@ -150,7 +292,13 @@ public class PanelCreator {
 
     return contentHBox;
   }
-
+  /**
+   * <p>Creates a {@code Pane} object that contains the image of the fractal.
+   * It sets a style for the Pane. This method is called by {@link ChaosGameDisplay} to
+   * place the Pane in the display.</p>
+   *
+   * @return new styled {@code Pane} object that contains the image of the fractal.
+   */
   public Pane createImagePane() {
     Pane imagePane = new Pane();
 
@@ -174,7 +322,13 @@ public class PanelCreator {
 
     return imagePane;
   }
-
+  /**
+   * <p>Creates a {@code VBox} object that contains the feedback panel and control items of
+   * the application. This method is called by {@link #createContentHBox} to place the
+   * {@code VBox} in the {@code HBox} that it creates.</p>
+   *
+   * @return new {@code VBox} object that contains the feedback panel and control items of the application.
+   */
   public VBox createPanelItemsBox() {
     VBox panelItemsBox = new VBox(35);
     panelItemsBox.setAlignment(Pos.TOP_CENTER);
@@ -188,7 +342,13 @@ public class PanelCreator {
 
     return panelItemsBox;
   }
-
+  /**
+   * <p>Creates a {@code HBox} object that contains the control items of the application. This
+   * method is called by {@link #createPanelItemsBox} to place the {@code HBox} in the {@code VBox}
+   * that it returns.</p>
+   *
+   * @return new {@code HBox} object that contains the control items of the application.
+   */
   public HBox createControlHBox() {
     HBox controlHBox = new HBox(20);
     controlHBox.setPrefSize(440, 470);
@@ -199,7 +359,13 @@ public class PanelCreator {
     controlHBox.getChildren().addAll(controlVBox1, controlVBox2);
     return controlHBox;
   }
-
+  /**
+   * <p>Creates a {@code VBox} object that contains the left side of the control panel. This side
+   * contains the fractal-actions. This method is called by {@link #createControlHBox} to place the
+   * {@code VBox} in the {@code HBox} that it returns.</p>
+   *
+   * @return new {@code VBox} object that contains the left side of the control panel.
+   */
   public VBox createControlVBox1() {
     VBox controlVBox1 = new VBox(20);
     controlVBox1.setAlignment(Pos.TOP_CENTER);
@@ -222,7 +388,13 @@ public class PanelCreator {
 
     return controlVBox1;
   }
-
+  /**
+   * <p>Creates a {@code VBox} object that contains the right side of the control panel. This side
+   * contains the parameter-buttons of the application. This method is called by
+   * {@link #createControlHBox} to place the {@code VBox} in the {@code HBox} that it returns.<7p>
+   *
+   * @return new {@code VBox} object that contains the right side of the control panel.
+   */
   public static VBox createControlVBox2() {
     VBox controlVBox2 = new VBox(20);
     controlVBox2.setAlignment(Pos.TOP_CENTER);
@@ -261,7 +433,13 @@ public class PanelCreator {
 
     return controlVBox2;
   }
-
+  /**
+   * <p>Create a {@code VBox} object that contains the predefined fractal actions.
+   * This method is called by {@link #createControlVBox1} to place the {@code VBox} in the {@code VBox}
+   * that it returns.
+   *
+   * @return new {@code VBox} object that contains the predefined fractal actions.
+   */
   private VBox createPredifinedBox() {
     displayFractalsCombo = new ComboBox<>();
     displayFractalsCombo.setPrefSize(245, 25);
@@ -289,7 +467,13 @@ public class PanelCreator {
 
     return predifinedBox;
   }
-
+  /**
+   * <p>Create a {@code VBox} object that contains the generate fractal from read file.
+   * This method is called by {@link #createControlVBox1} to place the {@code VBox} in the {@code VBox}
+   * that it returns.
+   *
+   * @return new {@code VBox} object that contains the generate fractal from read file.
+   */
   private static VBox createGenerateFractalBox() {
     Separator divider4 = createDivider();
     Separator divider1 = createDivider();
@@ -322,7 +506,13 @@ public class PanelCreator {
 
     return generateFractalBox;
   }
-
+  /**
+   * <p>Create a {@code VBox} object that contains the create empty fractal actions.
+   * This method is called by {@link #createControlVBox1} to place the {@code VBox} in the {@code VBox}
+   * that it returns.
+   *
+   * @return new {@code VBox} object that contains the create empty fractal actions.
+   */
   public VBox createEmptyFractalBox() {
     createEmptyFractalComboBox();
 
@@ -350,19 +540,30 @@ public class PanelCreator {
     return createEmptyFractalBox;
   }
 
+  /**
+   * <p>Creates a {@code Button} object with the text "Confirm new fractal file". The method
+   * is called by {@link #createEmptyFractalBox} to place the button int the {@code VBox}.</p>
+   */
   private void confirmButton() {
     confirmNameEmptyFractalFile = new Button("Confirm new fractal file");
     confirmNameEmptyFractalFile.getStyleClass().add("button-confirm");
     confirmNameEmptyFractalFile.setPrefWidth(220);
   }
-
+  /**
+   * <p>Create a {@code TextField} object where the user enters the number of transformations
+   * in the fractal file for Affine transformation. This method is called by {@link #createEmptyFractalBox}
+   * to place the {@code TextField} in the {@code VBox}.</p>
+   */
   private void numTransformationsTextField() {
     numTransformationsField = new TextField();
     numTransformationsField.setMaxWidth(210);
     numTransformationsField.setPromptText("Number of transformations");
     numTransformationsField.setVisible(false);
   }
-
+  /**
+   * <p>Create a {@code ComboBox} object where the user selects the type of empty fractal to be created.
+   * The method is called by {@link #createEmptyFractalBox} to place the {@code ComboBox} in the {@code VBox}.</p>
+   */
 
   private static void createEmptyFractalComboBox() {
     createEmptyFractalCombo = new ComboBox<>();
@@ -371,13 +572,24 @@ public class PanelCreator {
     createEmptyFractalCombo.getItems().addAll("Julia", "Affine");
   }
 
-
+  /**
+   * <p>Creates a {@code Separator} object that is used to separate the different sections of the control panel.
+   * This method is called by {@link #createControlVBox1} to place the {@code Separator} in the {@code VBox}.</p>
+   *
+   * @return new {@code Separator} object that separates the sections in the control panel.
+   */
   private static Separator createDivider() {
     Separator separator = new Separator();
     separator.getStyleClass().add("separator-divider");
     return separator;
   }
-
+  /**
+   * <p>Creates a {@code Button} object with the given text, {@code text}. The method is called by
+   * the functions in called by many functions in this class to create buttons.</p>
+   *
+   * @param text, the {@code String}, text, that the button will display.
+   * @return new {@code Button} object with the given text.
+   */
   private static Button createButton(String text) {
     return BottomPanel.createButton(text);
   }

@@ -24,8 +24,6 @@ public class ParameterController {
 
   private static final String REQUIRED_VALUES_ERROR = "Transform type of read file does not include the required values\n";
   private static final String FILE_ERROR = "An error occurred while writing to the file";
-  private static final int VECTOR_FIELD_COUNT = 2;
-  private static final int MATRIX_FIELD_COUNT = 4;
 
   private final ChaosGameFileHandler chaosGameFileHandler;
   private final ParameterElements parameterElements;
@@ -124,8 +122,7 @@ public class ParameterController {
   public void changeVector(TextArea feedbackTextArea) {
     executeTransformationChange(feedbackTextArea, "Edit Vector Values",
             index -> description.getVector(index),
-            this::updateVectorAndWriteToFile,
-            VECTOR_FIELD_COUNT);
+            this::updateVectorAndWriteToFile);
   }
 
   private void updateVectorAndWriteToFile(int index, List<TextField> fields) {
@@ -140,8 +137,7 @@ public class ParameterController {
   public void changeMatrix(TextArea feedbackTextArea) {
     executeTransformationChange(feedbackTextArea, "Edit Matrix Values",
             index -> description.getMatrix().get(index),
-            this::updateMatrixAndWriteToFile,
-            MATRIX_FIELD_COUNT);
+            this::updateMatrixAndWriteToFile);
   }
 
   private void updateMatrixAndWriteToFile(int index, List<TextField> fields) {
@@ -159,12 +155,11 @@ public class ParameterController {
 
   private <T> void executeTransformationChange(TextArea feedbackTextArea, String title,
                                                Function<Integer, T> getTransform,
-                                               BiConsumer<Integer, List<TextField>> updateTransform,
-                                               int textFieldCount) {
+                                               BiConsumer<Integer, List<TextField>> updateTransform) {
     try {
       int[] transformIndex = {0};
       T transform = getTransform.apply(transformIndex[0]);
-      List<TextField> textFields = parameterElements.createTextFields(transform, textFieldCount);
+      List<TextField> textFields = parameterElements.createTextFields(transform);
       TextField fileNameField = parameterElements.getTextField();
       HBox buttonBox = createButtonBox(transformIndex, getTransform, textFields);
       changeParameter(title, textFields, feedbackTextArea, createUpdateAndWriteToFileFunction(updateTransform, transformIndex, fileNameField), buttonBox, fileNameField, fileComboBox);
