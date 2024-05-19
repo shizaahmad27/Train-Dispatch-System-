@@ -1,7 +1,5 @@
-package edu.ntnu.stud.model;
+package edu.ntnu.stud.model.math;
 
-import edu.ntnu.stud.model.math.Matrix2x2;
-import edu.ntnu.stud.model.math.Vector2D;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

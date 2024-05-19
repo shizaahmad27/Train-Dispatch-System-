@@ -127,7 +127,7 @@ public class ActionController {
     mandelbrotController.decreaseIterations();
   }
 
-  private Image generateFractalImage(String selectedFractal) {
+  public Image generateFractalImage(String selectedFractal) {
     if (selectedFractal.equals("Mandelbrot")) {
       mandelbrotController.setActive(true);
       int mandelbrotIterations = mandelbrotController.getMandelbrotIterations();

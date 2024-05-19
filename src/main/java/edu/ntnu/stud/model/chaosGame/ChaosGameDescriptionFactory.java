@@ -22,7 +22,7 @@ public class ChaosGameDescriptionFactory {
     /**
      * Switch method for choosing the fractal to be generated.
      */
-    public static ChaosGameDescription createFractal(String fractalType) throws IllegalArgumentException, FileNotFoundException{
+    public static ChaosGameDescription createFractal(String fractalType) throws FileNotFoundException{
         ArgumentValidator.createFractalFractalTypeValidator(fractalType);
 
         ChaosGameDescription description;
@@ -33,7 +33,7 @@ public class ChaosGameDescriptionFactory {
             case "Barnsley leaf" -> description = createBarnsleyFern();
             case "Sierpinski triangle" -> description = createSierpinskiTriangle();
             case "Mandelbrot" -> description = createMandelbrot();
-            default -> throw new IllegalArgumentException("Invalid fractal type: " + fractalType);
+            default -> throw new FileNotFoundException("Invalid fractal type: " + fractalType);
         }
         return description;
     }
@@ -49,7 +49,7 @@ public class ChaosGameDescriptionFactory {
      * Create a new ChaosGameDescription object for the Sierpinski triangle fractal.
      * @return a new ChaosGameDescription object for the Sierpinski triangle fractal.
      */
-    public static ChaosGameDescription createSierpinskiTriangle() throws FileNotFoundException {
+    private static ChaosGameDescription createSierpinskiTriangle() throws FileNotFoundException {
         return readFractalFile("src/main/resources/textFiles/sierpinski.txt");
     }
 

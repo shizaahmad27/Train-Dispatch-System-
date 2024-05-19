@@ -96,10 +96,8 @@ public class ChaosGameTests {
     @Test
     @DisplayName("Test adding the same observer twice")
     void testAddObserverTwice() {
-      // Act
       chaosGame.addObserver(mockObserver);
 
-      // Assert
       assertThrows(IllegalArgumentException.class, () -> chaosGame.addObserver(mockObserver));
     }
 
@@ -114,17 +112,14 @@ public class ChaosGameTests {
     @Test
     @DisplayName("Test notifying observers when there are no observers")
     void testNotifyObserversNoObservers() {
-      // Act & Assert
       assertDoesNotThrow(() -> chaosGame.notifyObservers("test"));
     }
 
     @Test
     @DisplayName("Test getting observers")
     void testGetObservers() {
-      // Act
       List<ChaosGameObserver> observers = chaosGame.getObservers();
 
-      // Assert
       assertNotNull(observers);
       assertEquals(0, observers.size());
     }

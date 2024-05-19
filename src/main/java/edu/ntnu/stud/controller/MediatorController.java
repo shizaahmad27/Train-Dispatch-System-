@@ -25,12 +25,17 @@ public class MediatorController {
     });
   }
 
-  private List<String> listFilesInDirectory(Predicate<String> filter) {
-    File folder = new File(MediatorController.TEXT_FILES_DIR);
+  public List<String> listFilesInDirectory(Predicate<String> filter) {
+    File folder = createFolder();
     return Arrays.stream(Optional.ofNullable(folder.listFiles()).orElse(new File[0]))
             .filter(File::isFile)
             .map(File::getName)
             .filter(filter)
             .collect(Collectors.toList());
+  }
+
+  // Method to create a folder, which can be overridden in tests
+  public File createFolder() {
+    return new File(MediatorController.TEXT_FILES_DIR);
   }
 }
