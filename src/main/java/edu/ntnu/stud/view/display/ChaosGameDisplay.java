@@ -1,5 +1,6 @@
  package edu.ntnu.stud.view.display;
 
+ import edu.ntnu.stud.controller.MediatorController;
  import edu.ntnu.stud.controller.fractalActionController.ActionController;
 
  import edu.ntnu.stud.controller.fractalActionController.MandelbrotController;
@@ -11,6 +12,7 @@
  import edu.ntnu.stud.model.interfaces.ChaosGameObserver;
  import edu.ntnu.stud.view.panels.BottomPanel;
  import edu.ntnu.stud.view.panels.PanelCreator;
+ import javafx.scene.control.ComboBox;
  import javafx.scene.layout.*;
  import javafx.stage.Stage;
 
@@ -26,19 +28,22 @@
   private AnchorPane layout;
   private final PanelCreator panelCreator;
   private final BottomPanel bottomPanel = new BottomPanel();
+  private final MediatorController mediatorController;
+  private ComboBox<String> fileComboBox;
 
-  // Improved constructor with dependency injection
   public ChaosGameDisplay(
           ActionController actionController,
           ParameterController parameterController,
           ChaosGameFileHandler chaosGameFileHandler,
           ChaosGameDescription chaosGameDescription,
           ChaosGameCanvas chaosGameCanvas,
-          PanelCreator panelCreator) {
+          PanelCreator panelCreator, ComboBox<String> fileComboBox, MediatorController mediatorController) {
     this.actionController = actionController;
     this.parameterController = parameterController;
     this.chaosGame = new ChaosGame(chaosGameDescription, chaosGameCanvas);
     this.panelCreator = panelCreator;
+    this.fileComboBox = fileComboBox;
+    this.mediatorController = mediatorController;
 
     initialize(chaosGameFileHandler);
   }
@@ -83,8 +88,7 @@
   }
 
   private void setFileActions() {
-    panelCreator.getConfirmNameEmptyFractalFile().setOnAction(e ->
- chaosGame.notifyObservers("CREATE_FILE"));
+    panelCreator.getConfirmNameEmptyFractalFile().setOnAction(e -> chaosGame.notifyObservers("CREATE_FILE"));
     panelCreator.getConfirmButton().setOnAction(e -> chaosGame.notifyObservers("READ_FILE"));
   }
 
@@ -193,12 +197,18 @@
         break;
       case "CHANGE_MATRIX":
         parameterController.changeMatrix(panelCreator.getFeedbackTextArea());
+        mediatorController.updateFileComboBox(fileComboBox);
+
         break;
       case "CHANGE_VECTOR":
         parameterController.changeVector(panelCreator.getFeedbackTextArea());
+        mediatorController.updateFileComboBox(fileComboBox);
+
         break;
       case "CHANGE_CONSTANT_C":
         parameterController.changeConstantC(panelCreator.getFeedbackTextArea());
+        mediatorController.updateFileComboBox(fileComboBox);
+
         break;
       case "CHANGE_MIN_COORDS":
         parameterController.changeMinCoords(panelCreator.getFeedbackTextArea());

@@ -17,6 +17,7 @@ import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.view.display.ChaosGameDisplay;
 import edu.ntnu.stud.view.panels.ParameterElements;
 import edu.ntnu.stud.view.panels.PanelCreator;
+import javafx.scene.control.ComboBox;
 
 import java.util.ArrayList;
 
@@ -30,8 +31,8 @@ public class DependencyManager {
     return new ChaosGameFileHandler();
   }
 
-  public FileOperations createFileOperations(ChaosGameFileHandler chaosGameFileHandler, MediatorController mediatorController) {
-    return new FileOperations(chaosGameFileHandler, mediatorController);
+  public FileOperations createFileOperations(ChaosGameFileHandler chaosGameFileHandler) {
+    return new FileOperations(chaosGameFileHandler);
   }
 
   public ChaosGameDescription createChaosGameDescription() {
@@ -70,8 +71,8 @@ public class DependencyManager {
     return new PanelCreator(chaosGameFractalFactory);
   }
 
-  public ChaosGameDisplay createChaosGameDisplay(ActionController actionController, ParameterController parameterController, ChaosGameFileHandler chaosGameFileHandler, ChaosGameDescription chaosGameDescription, ChaosGameCanvas chaosGameCanvas, PanelCreator panelCreator) {
-    return new ChaosGameDisplay(actionController, parameterController, chaosGameFileHandler, chaosGameDescription, chaosGameCanvas, panelCreator);
+  public ChaosGameDisplay createChaosGameDisplay(ActionController actionController, ParameterController parameterController, ChaosGameFileHandler chaosGameFileHandler, ChaosGameDescription chaosGameDescription, ChaosGameCanvas chaosGameCanvas, PanelCreator panelCreator, ComboBox<String> fileComboBox, MediatorController mediatorController) {
+    return new ChaosGameDisplay(actionController, parameterController, chaosGameFileHandler, chaosGameDescription, chaosGameCanvas, panelCreator, fileComboBox, mediatorController);
   }
 
   public KeyboardsControls createKeyboardsControls() {

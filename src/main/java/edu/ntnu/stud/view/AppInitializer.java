@@ -24,26 +24,23 @@ import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class AppInitializer {
 
-  private final TextArea feedbackTextArea;
-  private final ParameterElements parameterElements;
   private final ChaosGameDisplay display;
   private final KeyboardsControls keyboardsControls;
-  private final KeyboardController keyboardController;
 
   public AppInitializer() {
-    feedbackTextArea = new TextArea();
-    parameterElements = new ParameterElements(feedbackTextArea);
+    TextArea feedbackTextArea = new TextArea();
+    ParameterElements parameterElements = new ParameterElements(feedbackTextArea);
 
     DependencyManager dependencyManager = new DependencyManager();
 
     MediatorController mediatorController = dependencyManager.createMediatorController();
     ChaosGameFileHandler chaosGameFileHandler = dependencyManager.createChaosGameFileHandler();
-    FileOperations fileOperations = dependencyManager.createFileOperations(chaosGameFileHandler, mediatorController);
+    FileOperations fileOperations = dependencyManager.createFileOperations(chaosGameFileHandler);
     ChaosGameDescription chaosGameDescription = dependencyManager.createChaosGameDescription();
-    ParameterChangeHandler parameterChangeHandler = dependencyManager.createParameterChangeHandler(chaosGameDescription, fileOperations);
     ParameterController parameterController = dependencyManager.createParameterController(parameterElements, mediatorController, fileOperations, chaosGameFileHandler);
     ChaosGameFractalFactory chaosGameFractalFactory = dependencyManager.createChaosGameFractalFactory();
     UIHandler uiHandler = dependencyManager.createUIHandler();
@@ -52,15 +49,15 @@ public class AppInitializer {
     ChaosGameCanvas chaosGameCanvas = dependencyManager.createChaosGameCanvas();
     PanelCreator panelCreator = dependencyManager.createPanelCreator(chaosGameFractalFactory);
 
-    display = dependencyManager.createChaosGameDisplay(actionController, parameterController, chaosGameFileHandler, chaosGameDescription, chaosGameCanvas, panelCreator);
+    display = dependencyManager.createChaosGameDisplay(actionController, parameterController, chaosGameFileHandler, chaosGameDescription, chaosGameCanvas, panelCreator, parameterElements.getFileComboBox(), mediatorController);
 
     keyboardsControls = dependencyManager.createKeyboardsControls();
-    keyboardController = dependencyManager.createKeyboardController(display, keyboardsControls);
+    KeyboardController keyboardController = dependencyManager.createKeyboardController(display, keyboardsControls);
   }
 
   public void initialize(Stage primaryStage) {
     Scene scene = new Scene(display.getLayout());
-    scene.getStylesheets().add(getClass().getResource("/stylesheets/displayStyles.css").toExternalForm());
+    scene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/stylesheets/displayStyles.css")).toExternalForm());
     scene.addEventHandler(KeyEvent.KEY_PRESSED, keyboardsControls);
     scene.addEventHandler(KeyEvent.KEY_RELEASED, keyboardsControls);
 
