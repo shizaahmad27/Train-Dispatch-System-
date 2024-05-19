@@ -67,7 +67,7 @@ public class MandelbrotController {
   public void increaseIterations() {
     if (isActive) {
       MANDELBROT_ITERATIONS = INCREASE_MANDELBROT_ITERATIONS.get(MANDELBROT_ITERATIONS);
-      }
+    }
   }
 
   public void decreaseIterations() {

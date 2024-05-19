@@ -9,11 +9,14 @@ import javafx.application.Platform;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 
+
 public class FileOperations {
-  private final ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
+  private final ChaosGameFileHandler chaosGameFileHandler;
   private final MediatorController mediatorController;
 
-  public FileOperations(MediatorController mediatorController) {
+
+  public FileOperations(ChaosGameFileHandler chaosGameFileHandler, MediatorController mediatorController) {
+    this.chaosGameFileHandler = chaosGameFileHandler;
     this.mediatorController = mediatorController;
   }
 
@@ -22,8 +25,8 @@ public class FileOperations {
       String path = fileName.isEmpty() ? originalFilePath : "src/main/resources/textFiles/" + fileName + ".txt";
       chaosGameFileHandler.writeToFile(description, path);
       feedbackTextArea.appendText(
-          "Changes saved to "
-              + (fileName.isEmpty() ? "existing file.\n" : "new file: " + fileName + ".txt\n"));
+              "Changes saved to "
+                      + (fileName.isEmpty() ? "existing file.\n" : "new file: " + fileName + ".txt\n"));
       Platform.runLater(() -> mediatorController.updateFileComboBox(fileComboBox)); // update the fileComboBox immediately after file creation
     } catch (FileOperationException e) {
       feedbackTextArea.appendText("An error occurred while writing to the file" + (fileName.isEmpty() ? "" : ": " + fileName + ".txt\n"));

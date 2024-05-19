@@ -1,5 +1,7 @@
 package edu.ntnu.stud.controller.fractalActionController;
 
+import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
 import edu.ntnu.stud.controller.MediatorController;
 import edu.ntnu.stud.controller.parameterActionController.ParameterController;
 import edu.ntnu.stud.model.chaosGame.*;
@@ -33,6 +35,7 @@ public class ActionController {
   private final MediatorController mediatorController;
   private MandelbrotController mandelbrotController;
 
+
   public ActionController(
       ParameterController parameterController,
       MediatorController mediatorController,
@@ -62,15 +65,19 @@ public class ActionController {
       File folder,
       TextArea feedbackTextArea,
       Button... controlButtons) {
-    String selectedFileName = fileComboBox.getValue();
-    File file = new File(folder.getAbsolutePath(), selectedFileName);
     try {
-      this.description = chaosGameFileHandler.validateAndLoadFile(file, feedbackTextArea);
-      parameterController.setDescription(this.description, file.getAbsolutePath());
-      initializeCanvasAndGame();
-      uiHandler.updateUI(feedbackTextArea, controlButtons);
-    } catch (FileNotFoundException ex) {
-      FileExceptionValidator.handleFileNotFoundException(ex, feedbackTextArea, file);
+      String selectedFileName = fileComboBox.getValue();
+      File file = new File(folder.getAbsolutePath(), selectedFileName);
+      try {
+        this.description = chaosGameFileHandler.validateAndLoadFile(file, feedbackTextArea);
+        parameterController.setDescription(this.description, file.getAbsolutePath());
+        initializeCanvasAndGame();
+        uiHandler.updateUI(feedbackTextArea, controlButtons);
+      } catch (FileNotFoundException ex) {
+        FileExceptionValidator.handleFileNotFoundException(ex, feedbackTextArea, file);
+      }
+    } catch (Exception e) {
+        feedbackTextArea.appendText("A file must be read first \n");
     }
   }
 

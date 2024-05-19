@@ -9,12 +9,14 @@ import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
-/**
- * Use of the mediator design pattern for a critical method to be used in both
- * action and parameter controller classes.
- */
+
 public class MediatorController {
-  private static final String TEXT_FILES_DIR = "src/main/resources/textFiles/";
+
+  private final String textFilesDir;
+
+  public MediatorController(String textFilesDir) {
+    this.textFilesDir = textFilesDir;
+  }
 
   public void updateFileComboBox(ComboBox<String> fileComboBox) {
     List<String> files = listFilesInDirectory(name -> name.endsWith(".txt"));
@@ -36,6 +38,6 @@ public class MediatorController {
 
   // Method to create a folder, which can be overridden in tests
   public File createFolder() {
-    return new File(MediatorController.TEXT_FILES_DIR);
+    return new File(this.textFilesDir);
   }
 }

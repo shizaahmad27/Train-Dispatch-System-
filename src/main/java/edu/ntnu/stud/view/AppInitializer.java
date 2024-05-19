@@ -1,6 +1,8 @@
 package edu.ntnu.stud.view;
 
-import edu.ntnu.stud.controller.*;
+import edu.ntnu.stud.DependencyManager;
+import edu.ntnu.stud.controller.KeyboardController;
+import edu.ntnu.stud.controller.MediatorController;
 import edu.ntnu.stud.controller.fractalActionController.ActionController;
 import edu.ntnu.stud.controller.fractalActionController.MandelbrotController;
 import edu.ntnu.stud.controller.fractalActionController.UIHandler;
@@ -34,26 +36,26 @@ public class AppInitializer {
   public AppInitializer() {
     feedbackTextArea = new TextArea();
     parameterElements = new ParameterElements(feedbackTextArea);
-    MediatorController mediatorController  = new MediatorController();
-    FileOperations fileOperations = new FileOperations(mediatorController);
-    ChaosGameDescription chaosGameDescription = new ChaosGameDescription(
-            new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<>());
-    ParameterChangeHandler parameterChangeHandler = new ParameterChangeHandler(chaosGameDescription);
-    ParameterController parameterController = new ParameterController(parameterElements, mediatorController, fileOperations, parameterChangeHandler);
-    ChaosGameFractalFactory chaosGameFractalFactory = new ChaosGameFractalFactory();
-    UIHandler uiHandler = new UIHandler();
-    MandelbrotController mandelbrotController = new MandelbrotController();
-    ActionController actionController = new ActionController(parameterController, mediatorController,chaosGameFractalFactory, uiHandler, mandelbrotController);
-    ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
-    ChaosGameCanvas chaosGameCanvas = new ChaosGameCanvas(
-            ChaosGameDisplay.WIDTH, ChaosGameDisplay.HEIGHT, new Vector2D(-1, -1), new Vector2D(1, 1));
-    PanelCreator panelCreator = new PanelCreator(chaosGameFractalFactory);
 
-    display = getDisplay(parameterElements, mediatorController, parameterController, actionController, chaosGameFileHandler, chaosGameDescription, chaosGameCanvas, panelCreator);
+    DependencyManager dependencyManager = new DependencyManager();
 
-    keyboardsControls = new KeyboardsControls();
-    keyboardController = new KeyboardController(display);
-    keyboardsControls.addObserver(keyboardController);
+    MediatorController mediatorController = dependencyManager.createMediatorController();
+    ChaosGameFileHandler chaosGameFileHandler = dependencyManager.createChaosGameFileHandler();
+    FileOperations fileOperations = dependencyManager.createFileOperations(chaosGameFileHandler, mediatorController);
+    ChaosGameDescription chaosGameDescription = dependencyManager.createChaosGameDescription();
+    ParameterChangeHandler parameterChangeHandler = dependencyManager.createParameterChangeHandler(chaosGameDescription, fileOperations);
+    ParameterController parameterController = dependencyManager.createParameterController(parameterElements, mediatorController, fileOperations, chaosGameFileHandler);
+    ChaosGameFractalFactory chaosGameFractalFactory = dependencyManager.createChaosGameFractalFactory();
+    UIHandler uiHandler = dependencyManager.createUIHandler();
+    MandelbrotController mandelbrotController = dependencyManager.createMandelbrotController();
+    ActionController actionController = dependencyManager.createActionController(parameterController, mediatorController, chaosGameFractalFactory, uiHandler, mandelbrotController);
+    ChaosGameCanvas chaosGameCanvas = dependencyManager.createChaosGameCanvas();
+    PanelCreator panelCreator = dependencyManager.createPanelCreator(chaosGameFractalFactory);
+
+    display = dependencyManager.createChaosGameDisplay(actionController, parameterController, chaosGameFileHandler, chaosGameDescription, chaosGameCanvas, panelCreator);
+
+    keyboardsControls = dependencyManager.createKeyboardsControls();
+    keyboardController = dependencyManager.createKeyboardController(display, keyboardsControls);
   }
 
   public void initialize(Stage primaryStage) {
@@ -66,15 +68,5 @@ public class AppInitializer {
     primaryStage.setScene(scene);
     primaryStage.setFullScreen(true);
     primaryStage.show();
-  }
-
-  private static ChaosGameDisplay getDisplay(ParameterElements parameterElements, MediatorController mediatorController, ParameterController parameterController, ActionController actionController, ChaosGameFileHandler chaosGameFileHandler, ChaosGameDescription chaosGameDescription, ChaosGameCanvas chaosGameCanvas, PanelCreator panelCreator) {
-    return new ChaosGameDisplay(
-            actionController,
-            parameterController,
-            chaosGameFileHandler,
-            chaosGameDescription,
-            chaosGameCanvas,
-            panelCreator);
   }
 }

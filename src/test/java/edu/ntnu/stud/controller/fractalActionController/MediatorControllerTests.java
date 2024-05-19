@@ -25,10 +25,15 @@ import static org.mockito.Mockito.*;
 public class MediatorControllerTests extends ApplicationTest {
 
   private MediatorController mediatorController;
+  private final String textFilesDir;
+
+  public MediatorControllerTests(String textFilesDir) {
+    this.textFilesDir = textFilesDir;
+  }
 
   @BeforeEach
   void setUp() {
-    mediatorController = new MediatorController();
+    mediatorController = new MediatorController(textFilesDir);
   }
 
   @Nested

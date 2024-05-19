@@ -1,10 +1,12 @@
 package edu.ntnu.stud.controller;
+
 import edu.ntnu.stud.model.interfaces.KeyboardObserver;
 import edu.ntnu.stud.view.display.ChaosGameDisplay;
 import javafx.scene.input.KeyEvent;
 
+
 public class KeyboardController implements KeyboardObserver {
-  ChaosGameDisplay display;
+  private final ChaosGameDisplay display;
 
   public KeyboardController(ChaosGameDisplay display) {
     this.display = display;
@@ -12,20 +14,12 @@ public class KeyboardController implements KeyboardObserver {
 
   @Override
   public void onKeyPressed(KeyEvent e) {
-    if (e.getCode() == javafx.scene.input.KeyCode.X) {
-      display.xPressed();
-    }
-
-    if (e.getCode() == javafx.scene.input.KeyCode.Y) {
-      display.yPressed();
-    }
-
-    if (e.getCode() == javafx.scene.input.KeyCode.P) {
-      display.pPressed();
-    }
-
-    if (e.getCode() == javafx.scene.input.KeyCode.M) {
-      display.mPressed();
+    switch (e.getCode()) {
+      case X -> display.xPressed();
+      case Y -> display.yPressed();
+      case P -> display.pPressed();
+      case M -> display.mPressed();
     }
   }
 }
+

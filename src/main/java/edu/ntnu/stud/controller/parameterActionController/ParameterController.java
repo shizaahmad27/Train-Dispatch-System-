@@ -1,4 +1,5 @@
 package edu.ntnu.stud.controller.parameterActionController;
+
 import edu.ntnu.stud.controller.MediatorController;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
@@ -6,7 +7,6 @@ import edu.ntnu.stud.model.validators.ArgumentValidator;
 import edu.ntnu.stud.model.validators.InputValidator;
 import edu.ntnu.stud.view.panels.ParameterElements;
 import javafx.application.Platform;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
@@ -14,10 +14,11 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
+
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
+
 
 public class ParameterController {
 
@@ -25,30 +26,32 @@ public class ParameterController {
   private static final String FILE_ERROR = "An error occurred while writing to the file";
   private static final int VECTOR_FIELD_COUNT = 2;
   private static final int MATRIX_FIELD_COUNT = 4;
-  private final ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
+
+  private final ChaosGameFileHandler chaosGameFileHandler;
   private final ParameterElements parameterElements;
-  private ChaosGameDescription description;
-  private final Stage editorStage = new Stage();
-  private String originalFilePath;
-  private MediatorController mediatorController;
-  private final ComboBox<String> fileComboBox = new ComboBox<>();
   private final FileOperations fileOperations;
+  private final MediatorController mediatorController;
+
+  private ChaosGameDescription description;
+  private String originalFilePath;
+  private final ComboBox<String> fileComboBox = new ComboBox<>();
   private ParameterChangeHandler parameterChangeHandler;
 
-  public ParameterController(ParameterElements parameterElements, MediatorController mediatorController, FileOperations fileOperations, ParameterChangeHandler parameterChangeHandler) {
+
+  public ParameterController(ParameterElements parameterElements, MediatorController mediatorController, FileOperations fileOperations, ChaosGameFileHandler chaosGameFileHandler) {
     ArgumentValidator.validateNonNullParameterController(parameterElements == null || mediatorController == null, "ParameterElements and MediatorController cannot be null");
     this.parameterElements = parameterElements;
     this.fileOperations = fileOperations;
-    this.parameterChangeHandler = parameterChangeHandler;
+    this.mediatorController = mediatorController;
+    this.chaosGameFileHandler = chaosGameFileHandler;
   }
 
   public void setDescription(ChaosGameDescription description, String originalFilePath) {
     ArgumentValidator.validateNonNullParameterController(description == null || originalFilePath == null, "Description and originalFilePath cannot be null");
     this.description = description;
     this.originalFilePath = originalFilePath;
-    parameterChangeHandler = new ParameterChangeHandler(description);
+    this.parameterChangeHandler = new ParameterChangeHandler(description, fileOperations);
   }
-
 
   public void changeParameter(String title, List<TextField> textFields, TextArea feedbackTextArea,
                               BiConsumer<List<TextField>, TextArea> action, HBox buttonBox, TextField fileNameField, ComboBox<String> fileComboBox) {
@@ -71,9 +74,9 @@ public class ParameterController {
       changeParameter("Edit Constant C Value", textFields, feedbackTextArea,
               (fields, feedbackArea) -> {
                 try {
-                  parameterChangeHandler.updateConstantCAndWriteToFile(fields, feedbackArea, fileOperations, originalFilePath, fileComboBox);
+                  parameterChangeHandler.updateConstantCAndWriteToFile(fields, feedbackArea, originalFilePath, fileComboBox);
                 } catch (IllegalArgumentException e) {
-                  feedbackArea.appendText( e.getMessage() + "\n");
+                  feedbackArea.appendText(e.getMessage() + "\n");
                 }
               },
               new HBox(), fileNameField, fileComboBox);
@@ -89,7 +92,7 @@ public class ParameterController {
       changeParameter("Edit Min Coordinates", textFields, feedbackTextArea,
               (fields, feedbackArea) -> {
                 try {
-                  parameterChangeHandler.updateMinCoordsAndWriteToFile(fields, feedbackArea, fileOperations, originalFilePath, fileComboBox);
+                  parameterChangeHandler.updateMinCoordsAndWriteToFile(fields, feedbackArea, originalFilePath, fileComboBox);
                 } catch (IllegalArgumentException e) {
                   feedbackArea.appendText("Invalid input: " + e.getMessage() + "\n");
                 }
@@ -107,7 +110,7 @@ public class ParameterController {
       changeParameter("Edit Max Coordinates", textFields, feedbackTextArea,
               (fields, feedbackArea) -> {
                 try {
-                  parameterChangeHandler.updateMaxCoordsAndWriteToFile(fields, feedbackArea, fileOperations, originalFilePath, fileComboBox);
+                  parameterChangeHandler.updateMaxCoordsAndWriteToFile(fields, feedbackArea, originalFilePath, fileComboBox);
                 } catch (IllegalArgumentException e) {
                   feedbackArea.appendText("Invalid input: " + e.getMessage() + "\n");
                 }
@@ -125,11 +128,6 @@ public class ParameterController {
             VECTOR_FIELD_COUNT);
   }
 
-  /**
-   * Had to keep this method to avoid a bug.
-   * @param index
-   * @param fields
-   */
   private void updateVectorAndWriteToFile(int index, List<TextField> fields) {
     List<String> errors = InputValidator.validateCoordsFields(fields);
     if (errors.isEmpty()) {
@@ -145,10 +143,6 @@ public class ParameterController {
             this::updateMatrixAndWriteToFile,
             MATRIX_FIELD_COUNT);
   }
-
-  /**
-   * Had to keep this method to avoid a bug.
-   */
 
   private void updateMatrixAndWriteToFile(int index, List<TextField> fields) {
     List<String> errors = InputValidator.validateMatrixFields(fields);
@@ -209,6 +203,4 @@ public class ParameterController {
       parameterChangeHandler.updateTextFields(textFields, transform);
     });
   }
-
-
 }
