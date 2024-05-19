@@ -312,7 +312,7 @@ public class ActionController {
 
   /**
    * <p>This method will run the iterations for the chaos game. It will get the number of iterations from the text field,
-   * parse it to an integer and run the iterations. It will also give feedback in the {@code feedbackTextArea}. The method is called in {@link #confirmIterationsButton()}.</p>
+   * parse it to an integer and run the iterations. It will also give feedback in the {@code feedbackTextArea}. The method is called in {@link #confirmIterationsButton(TextArea, TextField)} ()}.</p>
    *
    * @param feedbackTextArea The text area to show the feedback.
    * @param iterationsField The text field to get the number of iterations from.
