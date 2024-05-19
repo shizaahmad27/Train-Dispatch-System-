@@ -5,15 +5,26 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 
+import edu.ntnu.stud.controller.fractalActionController.ActionController;
 import edu.ntnu.stud.model.exception.FileOperationException;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.model.validators.ArgumentValidator;
 
 /**
- * A factory for creating ChaosGameDescription objects.
- * The class can create a few predefined fractals.
- * @author: Shiza Ahmad
+ * <p>A factory for creating {@link ChaosGameDescription} objects. The class can create
+ * a few predefined fractals. The methods are mostly called in {@link ActionController}.</p>
+ *
+ * Responsibility: Create ChaosGameDescription objects for different fractals.
+ *
+ * @see ChaosGameDescription
+ * @see ChaosGameFileHandler
+ * @see ArgumentValidator
+ * @see Transform2D
+ * @see Vector2D
+ * @author Shiza Ahmad
+ * @version 1.0.0
+ * @since 0.1.0
  */
 
 public class ChaosGameDescriptionFactory {
@@ -21,7 +32,12 @@ public class ChaosGameDescriptionFactory {
     public static ChaosGameFileHandler fileHandler = new ChaosGameFileHandler();
 
     /**
-     * Switch method for choosing the fractal to be generated.
+     * <p>Method for choosing the fractal to be generated. Uses submethods to create the fractal
+     * that is determined.</p>
+     *
+     * @param fractalType {@code String} the type of fractal to be generated.
+     * @return a new {@code ChaosGameDescription} object for the chosen fractal.
+     * @throws FileNotFoundException if the file is not found.
      */
     public static ChaosGameDescription createFractal(String fractalType) throws FileNotFoundException{
         ArgumentValidator.createFractalFractalTypeValidator(fractalType);
@@ -38,6 +54,12 @@ public class ChaosGameDescriptionFactory {
         }
         return description;
     }
+
+    /**
+     * Create a new ChaosGameDescription object for the Mandelbrot fractal.
+     *
+     * @return a new ChaosGameDescription object for the Mandelbrot fractal.
+     */
     public static ChaosGameDescription createMandelbrot() {
         Vector2D minCoords = new Vector2D(-2, -2);
         Vector2D maxCoords = new Vector2D(2, 2);
@@ -45,10 +67,11 @@ public class ChaosGameDescriptionFactory {
         ArgumentValidator.validateTransforms(transforms);
         return new ChaosGameDescription(minCoords, maxCoords, transforms);
     }
-
     /**
      * Create a new ChaosGameDescription object for the Sierpinski triangle fractal.
+     *
      * @return a new ChaosGameDescription object for the Sierpinski triangle fractal.
+     * @throws FileNotFoundException if the file is not found.
      */
     private static ChaosGameDescription createSierpinskiTriangle() throws FileNotFoundException {
         return readFractalFile("src/main/resources/textFiles/sierpinski.txt");
@@ -56,31 +79,43 @@ public class ChaosGameDescriptionFactory {
 
     /**
      * Create a new ChaosGameDescription object for the Barnsley fern fractal.
+     *
      * @return a new ChaosGameDescription object for the Barnsley fern fractal.
+     * @throws FileNotFoundException if the file is not found.
      */
+
     private static ChaosGameDescription createBarnsleyFern() throws FileNotFoundException {
         return readFractalFile("src/main/resources/textFiles/barnsley.txt");
     }
 
     /**
      * Method that generates a julia fractal from a given point.
+     *
      * @return a new ChaosGameDescription object for the Julia fractal.
+     * @throws FileNotFoundException if the file is not found.
      */
+
     private static ChaosGameDescription createJulia() throws FileNotFoundException {
         return readFractalFile("src/main/resources/textFiles/julia_one.txt");
     }
 
+
     /**
      * Method that generates a julia fractal from a given point.
+     *
      * @return a new ChaosGameDescription object for the Julia fractal.
+     * @throws FileNotFoundException if the file is not found.
      */
+
     private static ChaosGameDescription createJuliaTwo() throws FileNotFoundException {
         return readFractalFile("src/main/resources/textFiles/julia_two.txt");
     }
 
     /**
      * Method that generates a julia fractal from a given point.
+     *
      * @return a new ChaosGameDescription object for the Julia fractal.
+     * @throws FileNotFoundException if the file is not found.
      */
     private static ChaosGameDescription createJuliaThree() throws FileNotFoundException {
         return readFractalFile("src/main/resources/textFiles/julia_three.txt");
@@ -88,10 +123,12 @@ public class ChaosGameDescriptionFactory {
 
     /**
      * Reads a fractal file and returns the ChaosGameDescription.
+     *
      * @param filePath the path to the fractal file.
      * @return a new ChaosGameDescription object.
      * @throws FileNotFoundException if the file is not found.
      */
+
     private static ChaosGameDescription readFractalFile(String filePath) throws FileNotFoundException{
         File file = new File(filePath);
         ArgumentValidator.readFractalFileValidator(filePath, file);

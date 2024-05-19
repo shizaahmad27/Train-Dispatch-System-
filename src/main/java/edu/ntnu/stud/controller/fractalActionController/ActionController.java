@@ -26,14 +26,14 @@ public class ActionController {
 
   private final UIHandler uiHandler;
   private final ParameterController parameterController;
+  private final ChaosGameFractalFactory fractalFactory;
+  private final MediatorController mediatorController;
+
+  private MandelbrotController mandelbrotController;
   public ChaosGameDescription description;
   private ChaosGameFileHandler chaosGameFileHandler;
-  private final ChaosGameFractalFactory fractalFactory;
   public ChaosGameCanvas canvas;
   public ChaosGame game;
-  private final MediatorController mediatorController;
-  private MandelbrotController mandelbrotController;
-
 
   public ActionController(
       ParameterController parameterController,
