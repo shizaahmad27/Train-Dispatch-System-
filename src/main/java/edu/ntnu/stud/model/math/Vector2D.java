@@ -1,7 +1,21 @@
 package edu.ntnu.stud.model.math;
 import edu.ntnu.stud.model.validators.ArgumentValidator;
 
-/** The class Vector2D represents a 2D vector with x and y components. */
+/**
+ * <h3>Vector2D</h3>
+ * <p>The class Vector2D represents a 2D vector with x and y components. The class contains
+ * a method for adding two vectors.</p>
+ *
+ * Responsibility: Represent a 2D vector and add two vectors.
+ *
+ * @see edu.ntnu.stud.model.math.Matrix2x2
+ * @see edu.ntnu.stud.model.validators.ArgumentValidator
+ * @see edu.ntnu.stud.model.transformation.AffineTransform2D
+ * @see edu.ntnu.stud.model.transformation.JuliaTransform
+ * @author Shiza Ahmad
+ * @version 1.0.0
+ * @since 0.1.0
+ */
 public class Vector2D {
   private final double x0;
   private final double x1;
