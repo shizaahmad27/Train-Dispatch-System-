@@ -1,4 +1,4 @@
-package edu.ntnu.stud.controllerTests.fractalActionController;
+package edu.ntnu.stud.controllertTests;
 
 import edu.ntnu.stud.controller.MediatorController;
 import edu.ntnu.stud.controller.fractalActionController.ActionController;
