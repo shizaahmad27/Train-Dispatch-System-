@@ -178,6 +178,7 @@ public class ParameterController {
       try {
         updateTransform.accept(transformIndex[0], fields);
         fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fileNameField.getText().trim(), fileComboBox);
+        mediatorController.updateFileComboBox(fileComboBox); // Add this line here
       } catch (IllegalArgumentException e) {
         feedbackArea.appendText("Invalid input: " + e.getMessage() + "\n");
       }
