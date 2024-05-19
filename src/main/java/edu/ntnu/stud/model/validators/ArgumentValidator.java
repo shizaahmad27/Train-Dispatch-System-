@@ -459,4 +459,17 @@ public class ArgumentValidator {
       throw new IllegalArgumentException("TransformationsList is empty");
     }
   }
+
+    /**
+     * Validates that the provided errors list is empty.
+     *
+     * @param errors the list of errors to validate
+     * @throws InvalidFormatException if the list is not empty
+     */
+
+  public static void validateErrors(List<String> errors) throws InvalidFormatException {
+    if (!errors.isEmpty()) {
+      throw new InvalidFormatException(String.join("\n", errors));
+    }
+  }
 }

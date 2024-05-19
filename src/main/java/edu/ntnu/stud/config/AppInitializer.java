@@ -62,7 +62,7 @@ public class AppInitializer {
     ChaosGameFileHandler chaosGameFileHandler = dependencyManager.createChaosGameFileHandler();
     FileOperations fileOperations = dependencyManager.createFileOperations(chaosGameFileHandler);
     ChaosGameDescription chaosGameDescription = dependencyManager.createChaosGameDescription();
-    ParameterController parameterController = dependencyManager.createParameterController(parameterElements, mediatorController, fileOperations, chaosGameFileHandler);
+    ParameterController parameterController = dependencyManager.createParameterController(parameterElements, mediatorController, fileOperations);
     ChaosGameFractalFactory chaosGameFractalFactory = dependencyManager.createChaosGameFractalFactory();
     UIHandler uiHandler = dependencyManager.createUIHandler();
     MandelbrotController mandelbrotController = dependencyManager.createMandelbrotController();

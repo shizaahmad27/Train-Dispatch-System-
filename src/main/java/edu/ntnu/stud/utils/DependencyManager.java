@@ -77,11 +77,10 @@ public class DependencyManager {
     * @param parameterElements the ParameterElements instance to be used.
    * @param mediatorController  the MediatorController instance to be used.
    * @param fileOperations the FileOperations instance to be used.
-   * @param chaosGameFileHandler the ChaosGameFileHandler instance to be used.
    * @return a new instance of ParameterChangeHandler.
    */
-  public ParameterController createParameterController(ParameterElements parameterElements, MediatorController mediatorController, FileOperations fileOperations, ChaosGameFileHandler chaosGameFileHandler) {
-    return new ParameterController(parameterElements, mediatorController, fileOperations, chaosGameFileHandler);
+  public ParameterController createParameterController(ParameterElements parameterElements, MediatorController mediatorController, FileOperations fileOperations) {
+    return new ParameterController(parameterElements, mediatorController, fileOperations);
   }
 
     /**
