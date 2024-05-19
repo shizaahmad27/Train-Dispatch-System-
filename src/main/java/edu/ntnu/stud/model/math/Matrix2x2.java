@@ -5,8 +5,19 @@ import edu.ntnu.stud.model.validators.ArgumentValidator;
 import java.util.Objects;
 
 /**
- * The class Matrix2x2 represents a 2x2 matrix with four values. The class contains a method for
- * multiplying the matrix with a vector.
+ * <h3>Matrix2x2</h3>
+ * <p>The class Matrix2x2 represents a 2x2 matrix with four values. The class contains a method for
+ * multiplying the matrix with a vector.</p>
+ *
+ * Responsibility: Represent a 2x2 matrix and multiply it with a vector.
+ *
+ * @see edu.ntnu.stud.model.math.Vector2D
+ * @see edu.ntnu.stud.model.validators.ArgumentValidator
+ * @see edu.ntnu.stud.model.transformation.AffineTransform2D
+ * @author Shiza Ahmad
+ * @author Matteus Mitei
+ * @version 1.0.0
+ * @since 0.1.0
  */
 public class Matrix2x2 {
   private final double a00;
@@ -15,7 +26,7 @@ public class Matrix2x2 {
   private final double a11;
 
   /**
-   * Constructor for the Matrix2x2 class.
+   * Constructor for the {@code Matrix2x2} class.
    *
    * @param a00 value of first row and first column.
    * @param a01 value of first row and second column.
@@ -54,6 +65,7 @@ public class Matrix2x2 {
     return a00;
   }
 
+
   /**
    * Method for getting the value of the first row and second column.
    *
@@ -82,9 +94,11 @@ public class Matrix2x2 {
   }
 
   /**
-   * Implemented for testing purposes.
-   * @param o
-   * @return
+   * Equals method for the {@code Matrix2x2} class.
+   * <p>Compares the object with another object. Returns true if the object is the same as the
+   * object being compared with.Implemented for testing purposes. </p>
+   * @param o the object to compare with.
+   * @return boolean true if the object is the same as the object being compared with.
    */
 
   @Override

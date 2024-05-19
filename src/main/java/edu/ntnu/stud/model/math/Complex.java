@@ -1,7 +1,19 @@
 package edu.ntnu.stud.model.math;
 import edu.ntnu.stud.model.validators.ArgumentValidator;
 
-/** The class Complex represents a complex number with a real and an imaginary part. */
+
+/**
+ * <h3>Complex</h3>
+ * The class {@code Complex} represents a complex number with a real and an imaginary part.
+ * Responsibility: Represent a complex number.
+ *
+ * @see edu.ntnu.stud.model.math.Vector2D
+ * @see edu.ntnu.stud.model.validators.ArgumentValidator
+ * @author Shiza Ahmad
+ * @version 1.0.0
+ * @since 0.1.0
+ */
+
 public class Complex extends Vector2D {
 
   /**
@@ -16,6 +28,7 @@ public class Complex extends Vector2D {
     ArgumentValidator.validateRealPartValue(realPart);
     ArgumentValidator.validateImaginaryPartValue(imaginaryPart);
   }
+
 
   /**
    * Method for getting the real part of the complex number.
@@ -36,15 +49,17 @@ public class Complex extends Vector2D {
   }
 
   /**
-   * Calculates the principal square root of the complex number. The principal square root is the
+   * <p>Calculates the principal square root of the complex number. The principal square root is the
    * one with the non-negative real part. If both square roots have a real part of zero, the one
-   * with positive imaginary part is considered principal.
+   * with positive imaginary part is considered principal.</p>
    *
-   * @return Complex - The principal square root of the complex number. This is a new Complex object
-   *     whose real part is the square root of the magnitude (modulus) of the original complex
-   *     number multiplied by the cosine of half the angle, and whose imaginary part is the square
-   *     root of the magnitude of the original complex number multiplied by the sine of half the
-   *     angle.
+   * <p>The principal square root of the complex number. This is a new Complex object
+   * whose real part is the square root of the magnitude (modulus) of the original complex
+   * number multiplied by the cosine of half the angle, and whose imaginary part is the square
+   * root of the magnitude of the original complex number multiplied by the sine of half the
+   * angle.</p>
+   *
+   * @return Complex - The principal square root of the complex number.
    */
   public Complex sqrt() {
     double magnitude = Math.sqrt(Math.sqrt(Math.pow(getX0(), 2) + Math.pow(getX1(), 2)));
@@ -59,7 +74,7 @@ public class Complex extends Vector2D {
    * Method for subtracting two complex numbers.
    *
    * @param otherComplexNum the other complex number to add to this complex number
-   * @return Complex The sum of the two complex numbers.
+   * @return {@code Complex} The sum of the two complex numbers.
    * @throws IllegalArgumentException if the other complex number is null
    */
   public Complex subtract(Complex otherComplexNum) {
