@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 public class ChaosGameFractalFactory {
   private static final String TEXT_FILES_DIR = "src/main/resources/textFiles/";
@@ -25,12 +26,12 @@ public class ChaosGameFractalFactory {
   public ChaosGameDescription createEmptyAffineDescription(int numTransformations) {
     Vector2D minCoords = new Vector2D(0.0, 0.0);
     Vector2D maxCoords = new Vector2D(1.0, 1.0);
-    List<Transform2D> transforms = new ArrayList<>();
-    for (int i = 0; i < numTransformations; i++) {
-      transforms.add(new AffineTransform2D(new Matrix2x2(0.0, 0.0, 0.0, 0.0), new Vector2D(0.0, 0.0)));
-    }
-    return new ChaosGameDescription(minCoords, maxCoords, transforms);
+    List<Transform2D> transformationList = IntStream.range(0, numTransformations)
+            .mapToObj(i -> new AffineTransform2D(new Matrix2x2(0.0, 0.0, 0.0, 0.0), new Vector2D(0.0, 0.0)))
+            .collect(Collectors.toList());
+    return new ChaosGameDescription(minCoords, maxCoords, transformationList);
   }
+
 
   public ChaosGameDescription createEmptyJuliaDescription() {
     Vector2D minCoords = new Vector2D(0.0, 0.0);
