@@ -1,5 +1,7 @@
 package edu.ntnu.stud.controller.fractalActionController;
 
+import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
 import edu.ntnu.stud.controller.MediatorController;
 import edu.ntnu.stud.controller.parameterActionController.ParameterController;
 import edu.ntnu.stud.model.chaosGame.*;
@@ -18,6 +20,7 @@ import javafx.scene.image.ImageView;
 import java.io.File;
 import java.io.FileNotFoundException;
 
+@Component
 public class ActionController {
   public static final int HEIGHT = 1000;
   public static final int WIDTH = 1000;
@@ -33,6 +36,7 @@ public class ActionController {
   private final MediatorController mediatorController;
   private MandelbrotController mandelbrotController;
 
+  @Autowired
   public ActionController(
       ParameterController parameterController,
       MediatorController mediatorController,

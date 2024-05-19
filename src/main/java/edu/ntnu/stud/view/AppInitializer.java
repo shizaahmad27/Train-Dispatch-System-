@@ -35,7 +35,8 @@ public class AppInitializer {
     feedbackTextArea = new TextArea();
     parameterElements = new ParameterElements(feedbackTextArea);
     MediatorController mediatorController  = new MediatorController();
-    FileOperations fileOperations = new FileOperations(mediatorController);
+    ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
+    FileOperations fileOperations = new FileOperations(chaosGameFileHandler, mediatorController);
     ChaosGameDescription chaosGameDescription = new ChaosGameDescription(
             new Vector2D(-1, -1), new Vector2D(1, 1), new ArrayList<>());
     ParameterChangeHandler parameterChangeHandler = new ParameterChangeHandler(chaosGameDescription);
@@ -44,7 +45,6 @@ public class AppInitializer {
     UIHandler uiHandler = new UIHandler();
     MandelbrotController mandelbrotController = new MandelbrotController();
     ActionController actionController = new ActionController(parameterController, mediatorController,chaosGameFractalFactory, uiHandler, mandelbrotController);
-    ChaosGameFileHandler chaosGameFileHandler = new ChaosGameFileHandler();
     ChaosGameCanvas chaosGameCanvas = new ChaosGameCanvas(
             ChaosGameDisplay.WIDTH, ChaosGameDisplay.HEIGHT, new Vector2D(-1, -1), new Vector2D(1, 1));
     PanelCreator panelCreator = new PanelCreator(chaosGameFractalFactory);

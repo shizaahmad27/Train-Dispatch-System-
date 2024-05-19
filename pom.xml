@@ -80,7 +80,11 @@
             <artifactId>byte-buddy-agent</artifactId>
             <version>1.14.15</version> <!-- or the latest version available -->
         </dependency>
-
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-context</artifactId>
+            <version>5.3.19</version>
+        </dependency>
     </dependencies>
 
     <build>
