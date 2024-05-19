@@ -48,8 +48,8 @@ public class ChaosGame {
     public void runSteps(int steps) {
         ArgumentValidator.validateSteps(steps);
         for (int i = 0; i < steps; i++) {
-            int randomIndex = random.nextInt(description.getTransforms().size());
-            Vector2D newPoint = description.getTransforms().get(randomIndex).transform(currentPosition);
+            int randomIndex = random.nextInt(description.getTransformationsList().size());
+            Vector2D newPoint = description.getTransformationsList().get(randomIndex).transform(currentPosition);
             canvas.putPixel(newPoint);
             currentPosition = newPoint;
         }

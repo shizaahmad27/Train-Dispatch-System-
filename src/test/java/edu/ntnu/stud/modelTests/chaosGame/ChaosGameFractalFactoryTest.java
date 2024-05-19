@@ -52,8 +52,8 @@ public class ChaosGameFractalFactoryTest extends ApplicationTest {
     public void testCreateEmptyAffineDescription() {
       ChaosGameDescription description = factory.createEmptyAffineDescription(3);
       assertNotNull(description);
-      assertEquals(3, description.getTransforms().size());
-      for (Transform2D transform : description.getTransforms()) {
+      assertEquals(3, description.getTransformationsList().size());
+      for (Transform2D transform : description.getTransformationsList()) {
         assertTrue(transform instanceof AffineTransform2D);
       }
     }
@@ -63,8 +63,8 @@ public class ChaosGameFractalFactoryTest extends ApplicationTest {
     public void testCreateEmptyJuliaDescription() {
       ChaosGameDescription description = factory.createEmptyJuliaDescription();
       assertNotNull(description);
-      assertEquals(1, description.getTransforms().size());
-      assertTrue(description.getTransforms().get(0) instanceof JuliaTransform);
+      assertEquals(1, description.getTransformationsList().size());
+      assertTrue(description.getTransformationsList().get(0) instanceof JuliaTransform);
     }
 
     @Test
@@ -72,7 +72,7 @@ public class ChaosGameFractalFactoryTest extends ApplicationTest {
     public void testCreateEmptyFractalComboActionAffine() {
       comboBox.getItems().addAll("Affine", "Julia");
       comboBox.setValue("Affine");
-      factory.createEmptyFractalComboAction(comboBox, nameNumField, numTransformationsField);
+      factory.handleFractalComboBoxAction(comboBox, nameNumField, numTransformationsField);
       assertTrue(numTransformationsField.isVisible());
       assertTrue(nameNumField.getChildren().contains(numTransformationsField));
     }
@@ -82,7 +82,7 @@ public class ChaosGameFractalFactoryTest extends ApplicationTest {
     public void testCreateEmptyFractalComboActionJulia() {
       comboBox.getItems().addAll("Affine", "Julia");
       comboBox.setValue("Julia");
-      factory.createEmptyFractalComboAction(comboBox, nameNumField, numTransformationsField);
+      factory.handleFractalComboBoxAction(comboBox, nameNumField, numTransformationsField);
       assertFalse(numTransformationsField.isVisible());
       assertFalse(nameNumField.getChildren().contains(numTransformationsField));
     }
@@ -91,7 +91,7 @@ public class ChaosGameFractalFactoryTest extends ApplicationTest {
     @DisplayName("Get Files")
     public void testGetFiles() {
       ComboBox<String> fileComboBox = new ComboBox<>();
-      factory.getFiles(fileComboBox);
+      factory.populateFileComboBox(fileComboBox);
       assertFalse(fileComboBox.getItems().isEmpty());
     }
 
@@ -112,7 +112,7 @@ public class ChaosGameFractalFactoryTest extends ApplicationTest {
     public void testCreateEmptyAffineDescriptionNegative() {
       ChaosGameDescription description = factory.createEmptyAffineDescription(0);
       assertNotNull(description);
-      assertEquals(0, description.getTransforms().size());
+      assertEquals(0, description.getTransformationsList().size());
     }
 
     @Test

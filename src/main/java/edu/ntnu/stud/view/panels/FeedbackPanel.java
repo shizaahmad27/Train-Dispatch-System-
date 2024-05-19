@@ -4,7 +4,7 @@ import javafx.geometry.Insets;
 import javafx.scene.control.TextArea;
 
 public class FeedbackPanel {
-  private static TextArea feedbackTextArea;
+  private TextArea feedbackTextArea;
 
   public FeedbackPanel() {
     feedbackTextArea = createFeedbackTextArea();

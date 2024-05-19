@@ -59,7 +59,7 @@ public class ChaosGameTests {
       // Arrange
       List<Transform2D> mockTransforms = new ArrayList<>();
       Transform2D mockTransform = mock(Transform2D.class);
-      when(mockDescription.getTransforms()).thenReturn(mockTransforms);
+      when(mockDescription.getTransformationsList()).thenReturn(mockTransforms);
       mockTransforms.add(mockTransform);
 
       Vector2D initialPosition = new Vector2D(0, 0);

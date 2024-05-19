@@ -1,5 +1,6 @@
-package edu.ntnu.stud.view;
+package edu.ntnu.stud;
 
+import edu.ntnu.stud.config.AppInitializer;
 import javafx.application.Application;
 import javafx.stage.Stage;
 

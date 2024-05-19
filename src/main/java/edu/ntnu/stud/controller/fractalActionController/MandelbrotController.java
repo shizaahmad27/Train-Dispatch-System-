@@ -3,7 +3,7 @@ package edu.ntnu.stud.controller.fractalActionController;
 import java.util.HashMap;
 
 public class MandelbrotController {
-  private static final HashMap<Integer, Integer> INCREASE_MANDELBROT_ITERATIONS =
+  private final HashMap<Integer, Integer> INCREASE_MANDELBROT_ITERATIONS =
           new HashMap<>() {
             {
               put(5, 6);

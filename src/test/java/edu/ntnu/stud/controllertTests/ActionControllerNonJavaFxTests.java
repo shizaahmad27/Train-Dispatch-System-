@@ -1,4 +1,4 @@
-package edu.ntnu.stud.controllerTests.fractalActionController;
+package edu.ntnu.stud.controllertTests;
 
 import edu.ntnu.stud.controller.MediatorController;
 import edu.ntnu.stud.controller.fractalActionController.ActionController;
@@ -34,7 +34,6 @@ public class ActionControllerNonJavaFxTests extends ApplicationTest {
 
   @Mock
   private ChaosGameFractalFactory fractalFactory;
-
 
   @Mock
   private MandelbrotController mandelbrotController;
@@ -129,7 +128,7 @@ public class ActionControllerNonJavaFxTests extends ApplicationTest {
       // Ensure the mock canvas returns this image
       when(actionController.canvas.generateFractalImage()).thenReturn(mockImage);
 
-      runOnFxThread(() -> actionController.changeColorOfCanvas(imageView));
+      runOnFxThread(() -> actionController.cycleCanvasColor(imageView));
       WaitForAsyncUtils.waitForFxEvents();
 
       // Verify the image view has been updated with the mock image

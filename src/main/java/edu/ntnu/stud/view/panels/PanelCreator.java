@@ -272,7 +272,7 @@ public class PanelCreator {
     fileComboBox = new ComboBox<>();
     fileComboBox.setPromptText("Select a file");
     fileComboBox.setPrefWidth(110);
-    folder = fractalFactory.getFiles(fileComboBox);
+    folder = fractalFactory.populateFileComboBox(fileComboBox);
 
     confirmButton = new Button("Confirm text file");
     confirmButton.getStyleClass().add("button-confirm");
@@ -338,7 +338,7 @@ public class PanelCreator {
     nameNumField.getChildren().add(emptyFractalName);
 
     createEmptyFractalCombo.setOnAction(e -> {
-      fractalFactory.createEmptyFractalComboAction(createEmptyFractalCombo, nameNumField, numTransformationsField);
+      fractalFactory.handleFractalComboBoxAction(createEmptyFractalCombo, nameNumField, numTransformationsField);
     });
 
     confirmButton();

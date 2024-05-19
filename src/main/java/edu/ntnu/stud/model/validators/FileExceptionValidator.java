@@ -1,7 +1,6 @@
 package edu.ntnu.stud.model.validators;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.exception.FileOperationException;
-import edu.ntnu.stud.model.exception.InvalidFormatException;
 import javafx.scene.control.TextArea;
 
 import java.io.File;
@@ -45,7 +44,7 @@ public class FileExceptionValidator {
     if (description.getMinCoords() == null || description.getMaxCoords() == null) {
       throw new IllegalArgumentException("Min and max coordinates cannot be null");
     }
-    if (description.getTransforms() == null || description.getTransforms().isEmpty()) {
+    if (description.getTransformationsList() == null || description.getTransformationsList().isEmpty()) {
       throw new IllegalArgumentException("Transforms cannot be null or empty");
     }
   }

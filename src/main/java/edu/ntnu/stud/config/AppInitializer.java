@@ -1,20 +1,18 @@
-package edu.ntnu.stud.view;
+package edu.ntnu.stud.config;
 
-import edu.ntnu.stud.DependencyManager;
+import edu.ntnu.stud.util.DependencyManager;
 import edu.ntnu.stud.controller.KeyboardController;
 import edu.ntnu.stud.controller.MediatorController;
 import edu.ntnu.stud.controller.fractalActionController.ActionController;
 import edu.ntnu.stud.controller.fractalActionController.MandelbrotController;
 import edu.ntnu.stud.controller.fractalActionController.UIHandler;
 import edu.ntnu.stud.controller.parameterActionController.FileOperations;
-import edu.ntnu.stud.controller.parameterActionController.ParameterChangeHandler;
 import edu.ntnu.stud.controller.parameterActionController.ParameterController;
 import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
 import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFractalFactory;
 import edu.ntnu.stud.model.controls.KeyboardsControls;
-import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.view.display.ChaosGameDisplay;
 import edu.ntnu.stud.view.panels.ParameterElements;
 import edu.ntnu.stud.view.panels.PanelCreator;
@@ -23,7 +21,6 @@ import javafx.scene.control.TextArea;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
-import java.util.ArrayList;
 import java.util.Objects;
 
 public class AppInitializer {

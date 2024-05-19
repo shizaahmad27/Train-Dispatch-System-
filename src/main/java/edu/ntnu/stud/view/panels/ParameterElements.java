@@ -18,16 +18,14 @@ import java.util.function.BiConsumer;
 public class ParameterElements {
 
   private final TextArea feedbackTextArea;
-  public static Stage editorStage;
+  public  Stage editorStage;
 
 
   public ParameterElements(TextArea feedbackTextArea) {
     this.feedbackTextArea = feedbackTextArea;
-    if (editorStage == null) {
-      Platform.runLater(() -> {
-        editorStage = new Stage();
-      });
-    }
+    Platform.runLater(() -> {
+      editorStage = new Stage();
+    });
   }
   public GridPane getGridPane(List<TextField> textFields) {
     GridPane grid = new GridPane();

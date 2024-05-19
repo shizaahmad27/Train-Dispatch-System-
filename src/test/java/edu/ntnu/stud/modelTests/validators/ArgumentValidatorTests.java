@@ -67,23 +67,23 @@ public class ArgumentValidatorTests {
     @Test
     @DisplayName("Should not throw exception with valid parameters")
     void testValidParameters() {
-      assertDoesNotThrow(() -> ArgumentValidator.vector2DConctructorValidator(5, 5));
+      assertDoesNotThrow(() -> ArgumentValidator.vector2DConstructorValidator(5, 5));
     }
 
     @Test
     @DisplayName("Should throw exception with NaN values")
     void testNaNValues() {
-      assertThrows(IllegalArgumentException.class, () -> ArgumentValidator.vector2DConctructorValidator(Double.NaN, 5));
-      assertThrows(IllegalArgumentException.class, () -> ArgumentValidator.vector2DConctructorValidator(5, Double.NaN));
+      assertThrows(IllegalArgumentException.class, () -> ArgumentValidator.vector2DConstructorValidator(Double.NaN, 5));
+      assertThrows(IllegalArgumentException.class, () -> ArgumentValidator.vector2DConstructorValidator(5, Double.NaN));
     }
 
     @Test
     @DisplayName("Should throw exception with out of range values")
     void testOutOfRangeValues() {
-      assertThrows(InvalidRangeException.class, () -> ArgumentValidator.vector2DConctructorValidator(-1e7, 5));
-      assertThrows(InvalidRangeException.class, () -> ArgumentValidator.vector2DConctructorValidator(5, -1e7));
-      assertThrows(InvalidRangeException.class, () -> ArgumentValidator.vector2DConctructorValidator(1e7, 5));
-      assertThrows(InvalidRangeException.class, () -> ArgumentValidator.vector2DConctructorValidator(5, 1e7));
+      assertThrows(InvalidRangeException.class, () -> ArgumentValidator.vector2DConstructorValidator(-1e7, 5));
+      assertThrows(InvalidRangeException.class, () -> ArgumentValidator.vector2DConstructorValidator(5, -1e7));
+      assertThrows(InvalidRangeException.class, () -> ArgumentValidator.vector2DConstructorValidator(1e7, 5));
+      assertThrows(InvalidRangeException.class, () -> ArgumentValidator.vector2DConstructorValidator(5, 1e7));
     }
   }
 

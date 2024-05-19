@@ -1,8 +1,6 @@
 package edu.ntnu.stud;
 
-import edu.ntnu.stud.view.Main;
-
-public class App {
+public class ChaosGameApplication {
     public static void main(String[] args) {
            Main.main(args);
     }

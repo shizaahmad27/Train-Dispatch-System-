@@ -1,4 +1,4 @@
-package edu.ntnu.stud.controllerTests.fractalActionController;
+package edu.ntnu.stud.controllertTests;
 
 import edu.ntnu.stud.controller.MediatorController;
 import edu.ntnu.stud.controller.fractalActionController.ActionController;
@@ -45,9 +45,6 @@ public class ActionControllerJavaFxTests extends ApplicationTest {
   private UIHandler uiHandler;
 
   @Mock
-  private ChaosGame game;
-
-  @Mock
   private MandelbrotController mandelbrotController;
 
   @Mock
@@ -58,12 +55,6 @@ public class ActionControllerJavaFxTests extends ApplicationTest {
 
   @Mock
   private FileOperations fileOperations;
-
-  @Mock
-  private ParameterChangeHandler parameterChangeHandler;
-
-  @Mock
-  private ChaosGameCanvas canvas;
 
   private ParameterElements parameterElements;
 

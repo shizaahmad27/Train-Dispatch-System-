@@ -11,7 +11,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentMatcher;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -82,7 +81,7 @@ public class ChaosGameDescriptionTests {
     @Test
     @DisplayName("Test getTransforms")
     void testGetTransforms() {
-      assertEquals(transforms, description.getTransforms());
+      assertEquals(transforms, description.getTransformationsList());
     }
   }
 

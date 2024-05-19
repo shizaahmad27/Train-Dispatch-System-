@@ -155,7 +155,7 @@ public class ActionController {
     }
   }
 
-  public void changeColorOfCanvas(ImageView imageView) {
+  public void cycleCanvasColor(ImageView imageView) {
     if (this.canvas != null) {
       ChaosGameCanvas.colorCounter++;
       imageView.setImage(canvas.generateFractalImage());
