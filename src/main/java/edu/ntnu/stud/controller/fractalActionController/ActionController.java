@@ -19,10 +19,10 @@ import java.io.File;
 import java.io.FileNotFoundException;
 
 public class ActionController {
-  public static final int HEIGHT = 1000;
-  public static final int WIDTH = 1000;
-  private static final String TEXT_FILES_DIR = "src/main/resources/textFiles/";
-  private static final int MAX_STEPS = 10000000;
+  private final int HEIGHT = 1000;
+  private final int WIDTH = 1000;
+  private final String TEXT_FILES_DIR = "src/main/resources/textFiles/";
+  private final int MAX_STEPS = 10000000;
 
   private final UIHandler uiHandler;
   private final ParameterController parameterController;
