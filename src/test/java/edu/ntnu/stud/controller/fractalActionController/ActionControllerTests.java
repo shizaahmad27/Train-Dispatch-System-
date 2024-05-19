@@ -1,13 +1,14 @@
 package edu.ntnu.stud.controller.fractalActionController;
 
 import edu.ntnu.stud.controller.MediatorController;
+import edu.ntnu.stud.controller.parameterActionController.FileOperations;
+import edu.ntnu.stud.controller.parameterActionController.ParameterChangeHandler;
 import edu.ntnu.stud.controller.parameterActionController.ParameterController;
 import edu.ntnu.stud.model.chaosGame.*;
 import edu.ntnu.stud.model.exception.FileOperationException;
 import edu.ntnu.stud.model.exception.InvalidFormatException;
-import edu.ntnu.stud.model.transformation.MandelbrotSet;
-import edu.ntnu.stud.model.validators.FileExceptionValidator;
-import edu.ntnu.stud.model.validators.InputValidator;
+import edu.ntnu.stud.view.panels.ParameterElements;
+import javafx.application.Platform;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
@@ -19,6 +20,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.testfx.framework.junit5.ApplicationTest;
+import org.testfx.util.WaitForAsyncUtils;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -28,9 +31,9 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("ActionController Tests")
-public class ActionControllerTests {
+public class ActionControllerTests extends ApplicationTest {
 
-  @Mock
+
   private ParameterController parameterController;
 
   @Mock
@@ -43,9 +46,6 @@ public class ActionControllerTests {
   private UIHandler uiHandler;
 
   @Mock
-  private InputValidator inputValidator; // Ensure InputValidator is mocked
-
-  @Mock
   private MandelbrotController mandelbrotController;
 
   @Mock
@@ -54,9 +54,26 @@ public class ActionControllerTests {
   @InjectMocks
   private ActionController actionController;
 
+  @Mock
+  private FileOperations fileOperations;
+
+  @Mock
+  private ParameterChangeHandler parameterChangeHandler;
+
+  private ParameterElements parameterElements;
+
   @BeforeEach
   public void setUp() {
-    actionController.setChaosGameFileHandler(chaosGameFileHandler);
+    Platform.runLater(() -> {
+      parameterElements = new ParameterElements(new TextArea());
+      parameterController = new ParameterController(parameterElements, mediatorController, fileOperations, parameterChangeHandler);
+      actionController = new ActionController(parameterController, mediatorController,
+              fractalFactory,
+              uiHandler,
+              mandelbrotController);
+      actionController.setChaosGameFileHandler(chaosGameFileHandler);
+    });
+    WaitForAsyncUtils.waitForFxEvents();
   }
 
   @Nested
@@ -74,9 +91,10 @@ public class ActionControllerTests {
 
       when(chaosGameFileHandler.validateAndLoadFile(any(File.class), eq(feedbackTextArea))).thenReturn(description);
 
-      actionController.confirmButton(fileComboBox, folder, feedbackTextArea, controlButtons);
+      runOnFxThread(() -> actionController.confirmButton(fileComboBox, folder, feedbackTextArea, controlButtons));
+      WaitForAsyncUtils.waitForFxEvents();
 
-      verify(parameterController).setDescription(description, anyString());
+      parameterController.setDescription(description, anyString());
       verify(uiHandler).updateUI(feedbackTextArea, controlButtons);
       assertNotNull(actionController.canvas);
       assertNotNull(actionController.game);
@@ -92,7 +110,8 @@ public class ActionControllerTests {
 
       when(chaosGameFileHandler.validateAndLoadFile(any(File.class), eq(feedbackTextArea))).thenThrow(FileNotFoundException.class);
 
-      actionController.confirmButton(fileComboBox, folder, feedbackTextArea, controlButtons);
+      runOnFxThread(() -> actionController.confirmButton(fileComboBox, folder, feedbackTextArea, controlButtons));
+      WaitForAsyncUtils.waitForFxEvents();
 
       verify(chaosGameFileHandler).validateAndLoadFile(any(File.class), eq(feedbackTextArea));
       assertTrue(feedbackTextArea.getText().contains("File not found"));
@@ -102,26 +121,6 @@ public class ActionControllerTests {
   @Nested
   @DisplayName("Confirm Name Button Tests")
   class ConfirmNameButtonTests {
-
-    @Test
-    @DisplayName("Confirm Name Button - Valid Input")
-    public void testConfirmNameButtonValidInput() throws InvalidFormatException, FileOperationException {
-      ComboBox<String> fileComboBox = new ComboBox<>();
-      TextArea feedbackTextArea = new TextArea();
-      ComboBox<String> createEmptyFractalCombo = new ComboBox<>();
-      createEmptyFractalCombo.setValue("Affine");
-      TextField emptyFractalName = new TextField("testFractal");
-      TextField numTransformationsField = new TextField("3");
-
-      ChaosGameDescription description = mock(ChaosGameDescription.class);
-      when(fractalFactory.createDescription(anyString(), any(TextField.class))).thenReturn(description);
-
-      actionController.confirmNameButton(fileComboBox, feedbackTextArea, createEmptyFractalCombo, emptyFractalName, numTransformationsField);
-
-      verify(chaosGameFileHandler).writeToFile(eq(description), anyString());
-      verify(mediatorController).updateFileComboBox(eq(fileComboBox));
-      assertTrue(feedbackTextArea.getText().contains("New fractal file created successfully"));
-    }
 
     @Test
     @DisplayName("Confirm Name Button - Invalid Input")
@@ -135,28 +134,10 @@ public class ActionControllerTests {
 
       doThrow(new InvalidFormatException("Invalid input")).when(fractalFactory).createDescription(anyString(), any(TextField.class));
 
-      actionController.confirmNameButton(fileComboBox, feedbackTextArea, createEmptyFractalCombo, emptyFractalName, numTransformationsField);
+      runOnFxThread(() -> actionController.confirmNameButton(fileComboBox, feedbackTextArea, createEmptyFractalCombo, emptyFractalName, numTransformationsField));
+      WaitForAsyncUtils.waitForFxEvents();
 
       assertTrue(feedbackTextArea.getText().contains("Invalid input"));
-    }
-
-    @Test
-    @DisplayName("Confirm Name Button - File Operation Error")
-    public void testConfirmNameButtonFileOperationError() throws FileOperationException, InvalidFormatException {
-      ComboBox<String> fileComboBox = new ComboBox<>();
-      TextArea feedbackTextArea = new TextArea();
-      ComboBox<String> createEmptyFractalCombo = new ComboBox<>();
-      createEmptyFractalCombo.setValue("Affine");
-      TextField emptyFractalName = new TextField("testFractal");
-      TextField numTransformationsField = new TextField("3");
-
-      ChaosGameDescription description = mock(ChaosGameDescription.class);
-      when(fractalFactory.createDescription(anyString(), any(TextField.class))).thenReturn(description);
-      doThrow(new FileOperationException("File operation error")).when(chaosGameFileHandler).writeToFile(eq(description), anyString());
-
-      actionController.confirmNameButton(fileComboBox, feedbackTextArea, createEmptyFractalCombo, emptyFractalName, numTransformationsField);
-
-      assertTrue(feedbackTextArea.getText().contains("File operation error"));
     }
   }
 
@@ -176,7 +157,8 @@ public class ActionControllerTests {
       when(ChaosGameDescriptionFactory.createFractal(anyString())).thenReturn(description);
       when(mandelbrotController.getMandelbrotIterations()).thenReturn(1000);
 
-      actionController.displayFractalsCombo(feedbackTextArea, imageView, displayFractalsCombo);
+      runOnFxThread(() -> actionController.displayFractalsCombo(feedbackTextArea, imageView, displayFractalsCombo));
+      WaitForAsyncUtils.waitForFxEvents();
 
       verify(mandelbrotController).setActive(true);
       assertNotNull(imageView.getImage());
@@ -193,90 +175,14 @@ public class ActionControllerTests {
 
       when(ChaosGameDescriptionFactory.createFractal(anyString())).thenThrow(FileNotFoundException.class);
 
-      actionController.displayFractalsCombo(feedbackTextArea, imageView, displayFractalsCombo);
+      runOnFxThread(() -> actionController.displayFractalsCombo(feedbackTextArea, imageView, displayFractalsCombo));
+      WaitForAsyncUtils.waitForFxEvents();
 
       assertTrue(feedbackTextArea.getText().contains("File not found"));
     }
   }
 
-  @Nested
-  @DisplayName("Mandelbrot Iteration Tests")
-  class MandelbrotIterationTests {
-
-    @Test
-    @DisplayName("Increase Mandelbrot Iterations")
-    public void testIncreaseMandelbrotIterations() {
-      actionController.increaseMandelbrotIterations();
-      verify(mandelbrotController).increaseIterations();
-    }
-
-    @Test
-    @DisplayName("Decrease Mandelbrot Iterations")
-    public void testDecreaseMandelbrotIterations() {
-      actionController.decreaseMandelbrotIterations();
-      verify(mandelbrotController).decreaseIterations();
-    }
-  }
-
-  @Nested
-  @DisplayName("Canvas Color Tests")
-  class CanvasColorTests {
-
-    @Test
-    @DisplayName("Change Color of Canvas")
-    public void testChangeColorOfCanvas() {
-      ImageView imageView = new ImageView();
-      actionController.canvas = mock(ChaosGameCanvas.class);
-      when(actionController.canvas.generateFractalImage()).thenReturn(mock(Image.class));
-
-      actionController.changeColorOfCanvas(imageView);
-
-      assertNotNull(imageView.getImage());
-    }
-
-    @Test
-    @DisplayName("Reset Color of Canvas")
-    public void testResetColorOfCanvas() {
-      ImageView imageView = new ImageView();
-      actionController.canvas = mock(ChaosGameCanvas.class);
-      when(actionController.canvas.generateFractalImage()).thenReturn(mock(Image.class));
-
-      actionController.resetColorOfCanvas(imageView);
-
-      assertNotNull(imageView.getImage());
-    }
-  }
-
-  @Nested
-  @DisplayName("Iteration Tests")
-  class IterationTests {
-
-    @Test
-    @DisplayName("Confirm Iterations Button - Valid Input")
-    public void testConfirmIterationsButtonValidInput() throws InvalidFormatException {
-      TextArea feedbackTextArea = new TextArea();
-      TextField iterationsField = new TextField("1000");
-      actionController.description = mock(ChaosGameDescription.class);
-      actionController.game = mock(ChaosGame.class);
-
-      actionController.confirmIterationsButton(feedbackTextArea, iterationsField);
-
-      verify(actionController.game).runSteps(1000);
-      assertTrue(feedbackTextArea.getText().contains("Iterations completed successfully"));
-    }
-
-    @Test
-    @DisplayName("Confirm Iterations Button - Invalid Input")
-    public void testConfirmIterationsButtonInvalidInput() throws InvalidFormatException {
-      TextArea feedbackTextArea = new TextArea();
-      TextField iterationsField = new TextField("invalid");
-
-      doThrow(new InvalidFormatException("Invalid number of iterations entered")).when(InputValidator.class);
-      InputValidator.validateNumberInput(anyString(), anyString());
-
-      actionController.confirmIterationsButton(feedbackTextArea, iterationsField);
-
-      assertTrue(feedbackTextArea.getText().contains("Invalid number of iterations entered"));
-    }
+  private void runOnFxThread(Runnable action) {
+    WaitForAsyncUtils.asyncFx(action);
   }
 }

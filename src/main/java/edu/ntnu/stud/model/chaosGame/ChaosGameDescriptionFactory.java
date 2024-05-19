@@ -22,7 +22,7 @@ public class ChaosGameDescriptionFactory {
     /**
      * Switch method for choosing the fractal to be generated.
      */
-    public static ChaosGameDescription createFractal(String fractalType) throws FileNotFoundException {
+    public static ChaosGameDescription createFractal(String fractalType) throws IllegalArgumentException, FileNotFoundException{
         ArgumentValidator.createFractalFractalTypeValidator(fractalType);
 
         ChaosGameDescription description;

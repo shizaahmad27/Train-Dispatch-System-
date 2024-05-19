@@ -2,6 +2,7 @@ package edu.ntnu.stud.view.panels;
 
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -17,9 +18,20 @@ import javafx.stage.Stage;
 import java.util.List;
 import java.util.function.BiConsumer;
 
-public record ParameterElements(TextArea feedbackTextArea) {
-  public static final Stage editorStage = new Stage();
+public class ParameterElements {
 
+  private final TextArea feedbackTextArea;
+  public static Stage editorStage;
+
+
+  public ParameterElements(TextArea feedbackTextArea) {
+    this.feedbackTextArea = feedbackTextArea;
+    if (editorStage == null) {
+      Platform.runLater(() -> {
+        editorStage = new Stage();
+      });
+    }
+  }
   public GridPane getGridPane(List<TextField> textFields) {
     GridPane grid = new GridPane();
     grid.setHgap(10);
