@@ -1,8 +1,11 @@
 package edu.ntnu.stud;
 
 import edu.ntnu.stud.config.AppInitializer;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javafx.application.Application;
 import javafx.stage.Stage;
+
 
 /**
  * <h3>Main</h3>
@@ -18,6 +21,8 @@ import javafx.stage.Stage;
 
 
 public class Main extends Application {
+  private static final Logger LOGGER = Logger.getLogger(Main.class.getName());
+
   /**
    * <p>Main method that launches the JavaFX application.</p>
    *
@@ -40,7 +45,7 @@ public class Main extends Application {
       appInitializer.initialize(primaryStage);
 
     } catch (Exception e) {
-      e.printStackTrace();
+      LOGGER.log(Level.SEVERE, "An exception occurred", e);
     }
   }
 }
