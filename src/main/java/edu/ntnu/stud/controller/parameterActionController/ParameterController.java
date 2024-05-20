@@ -5,6 +5,7 @@ import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
 import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
 import edu.ntnu.stud.model.validators.ArgumentValidator;
 import edu.ntnu.stud.model.validators.InputValidator;
+import edu.ntnu.stud.view.panels.PanelCreator;
 import edu.ntnu.stud.view.panels.ParameterElements;
 import javafx.application.Platform;
 import javafx.scene.control.Button;
@@ -56,7 +57,7 @@ public class ParameterController {
 
   private ChaosGameDescription description;
   private String originalFilePath;
-  private final ComboBox<String> fileComboBox = new ComboBox<>();
+  private PanelCreator panelCreator;
   private ParameterChangeHandler parameterChangeHandler;
 
   /**
@@ -66,13 +67,15 @@ public class ParameterController {
    * @param parameterElements the parameter elements for the UI
    * @param mediatorController the mediator controller for updating file lists
    * @param fileOperations the file operations handler
+   * @param panelCreator the panel creator for creating UI elements
    * @throws IllegalArgumentException if any of the parameters are null
    */
-  public ParameterController(ParameterElements parameterElements, MediatorController mediatorController, FileOperations fileOperations) {
+  public ParameterController(ParameterElements parameterElements, MediatorController mediatorController, FileOperations fileOperations, PanelCreator panelCreator) {
     ArgumentValidator.validateNonNullParameterController(parameterElements == null || mediatorController == null, "ParameterElements and MediatorController cannot be null");
     this.parameterElements = parameterElements;
     this.fileOperations = fileOperations;
     this.mediatorController = mediatorController;
+    this.panelCreator = panelCreator;
   }
   /**
    * Sets the {@link ChaosGameDescription} and original file path for the controller.
@@ -147,12 +150,13 @@ public class ParameterController {
       changeParameter("Edit Constant C Value", textFields, feedbackTextArea,
               (fields, feedbackArea) -> {
                 try {
-                  parameterChangeHandler.updateConstantCAndWriteToFile(fields, feedbackArea, originalFilePath, fileNameField, fileComboBox);
+                  parameterChangeHandler.updateConstantCAndWriteToFile(fields, feedbackArea, originalFilePath, fileNameField, panelCreator.getFileComboBox());
+                  mediatorController.updateFileComboBox(panelCreator.getFileComboBox());
                 } catch (IllegalArgumentException e) {
                   feedbackArea.appendText(e.getMessage() + "\n");
                 }
               },
-              new HBox(), fileNameField, fileComboBox);
+              new HBox(), fileNameField, panelCreator.getFileComboBox());
     } catch (Exception ex) {
       feedbackTextArea.appendText(REQUIRED_VALUES_ERROR);
     }
@@ -173,12 +177,13 @@ public class ParameterController {
       changeParameter("Edit Min Coordinates", textFields, feedbackTextArea,
               (fields, feedbackArea) -> {
                 try {
-                  parameterChangeHandler.updateMinCoordsAndWriteToFile(fields, feedbackArea, originalFilePath, fileNameField,fileComboBox);
+                  parameterChangeHandler.updateMinCoordsAndWriteToFile(fields, feedbackArea, originalFilePath, fileNameField, panelCreator.getFileComboBox());
+                  mediatorController.updateFileComboBox(panelCreator.getFileComboBox());
                 } catch (IllegalArgumentException e) {
                   feedbackArea.appendText("Invalid input: " + e.getMessage() + "\n");
                 }
               },
-              new HBox(), fileNameField, fileComboBox);
+              new HBox(), fileNameField, panelCreator.getFileComboBox());
     } catch (Exception ex) {
       feedbackTextArea.appendText(FILE_ERROR);
     }
@@ -199,12 +204,13 @@ public class ParameterController {
       changeParameter("Edit Max Coordinates", textFields, feedbackTextArea,
               (fields, feedbackArea) -> {
                 try {
-                  parameterChangeHandler.updateMaxCoordsAndWriteToFile(fields, feedbackArea, originalFilePath, fileNameField, fileComboBox);
+                  parameterChangeHandler.updateMaxCoordsAndWriteToFile(fields, feedbackArea, originalFilePath, fileNameField, panelCreator.getFileComboBox());
+                  mediatorController.updateFileComboBox(panelCreator.getFileComboBox());
                 } catch (IllegalArgumentException e) {
                   feedbackArea.appendText("Invalid input: " + e.getMessage() + "\n");
                 }
               },
-              new HBox(), fileNameField, fileComboBox);
+              new HBox(), fileNameField, panelCreator.getFileComboBox());
     } catch (Exception ex) {
       feedbackTextArea.appendText(FILE_ERROR);
     }
@@ -238,6 +244,7 @@ public class ParameterController {
     List<String> errors = InputValidator.validateCoordsFields(fields);
     if (errors.isEmpty()) {
       description.updateVector(index, Double.parseDouble(fields.get(0).getText()), Double.parseDouble(fields.get(1).getText()));
+      mediatorController.updateFileComboBox(panelCreator.getFileComboBox());
     } else {
       throw new IllegalArgumentException(String.join("\n", errors));
     }
@@ -276,6 +283,7 @@ public class ParameterController {
               Double.parseDouble(fields.get(1).getText()),
               Double.parseDouble(fields.get(2).getText()),
               Double.parseDouble(fields.get(3).getText()));
+      mediatorController.updateFileComboBox(panelCreator.getFileComboBox());
     } else {
       throw new IllegalArgumentException(String.join("\n", errors));
     }
@@ -304,7 +312,7 @@ public class ParameterController {
       List<TextField> textFields = parameterElements.createTextFields(transform);
       TextField fileNameField = parameterElements.getTextField();
       HBox buttonBox = createButtonBox(transformIndex, getTransform, textFields);
-      changeParameter(title, textFields, feedbackTextArea, createUpdateAndWriteToFileFunction(updateTransform, transformIndex, fileNameField), buttonBox, fileNameField, fileComboBox);
+      changeParameter(title, textFields, feedbackTextArea, createUpdateAndWriteToFileFunction(updateTransform, transformIndex, fileNameField), buttonBox, fileNameField, panelCreator.getFileComboBox());
     } catch (Exception ex) {
       feedbackTextArea.appendText(REQUIRED_VALUES_ERROR);
     }
@@ -328,8 +336,8 @@ public class ParameterController {
     return (fields, feedbackArea) -> {
       try {
         updateTransform.accept(transformIndex[0], fields);
-        fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fileNameField.getText().trim(), fileComboBox);
-        mediatorController.updateFileComboBox(fileComboBox);
+        fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fileNameField.getText().trim(), panelCreator.getFileComboBox());
+        mediatorController.updateFileComboBox(panelCreator.getFileComboBox());
       } catch (IllegalArgumentException e) {
         feedbackArea.appendText("Invalid input: " + e.getMessage() + "\n");
       }

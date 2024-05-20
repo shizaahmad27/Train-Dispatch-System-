@@ -8,6 +8,7 @@ import edu.ntnu.stud.controller.parameterActionController.FileOperations;
 import edu.ntnu.stud.controller.parameterActionController.ParameterChangeHandler;
 import edu.ntnu.stud.controller.parameterActionController.ParameterController;
 import edu.ntnu.stud.model.chaosGame.*;
+import edu.ntnu.stud.view.panels.PanelCreator;
 import edu.ntnu.stud.view.panels.ParameterElements;
 import javafx.application.Platform;
 import javafx.scene.control.ComboBox;
@@ -62,7 +63,7 @@ public class ActionControllerJavaFxTests extends ApplicationTest {
   public void setUp() {
     Platform.runLater(() -> {
       parameterElements = new ParameterElements(new TextArea());
-      parameterController = new ParameterController(parameterElements, mediatorController, fileOperations);
+      parameterController = new ParameterController(parameterElements, mediatorController, fileOperations, new PanelCreator(new ChaosGameFractalFactory()));
       actionController = new ActionController(parameterController, mediatorController,
               fractalFactory,
               uiHandler,

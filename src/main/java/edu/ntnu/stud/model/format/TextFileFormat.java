@@ -141,7 +141,7 @@ public class TextFileFormat implements FileFormat {
   }
 
   /**
-   * <p>Writes the coordinates to the file. This method is called in {@link writeToFile} to write the
+   * <p>Writes the coordinates to the file. This method is called in {@link #writeToFile} to write the
    * coordinates to the file.</p>
    *
    * @param writer {@code BufferedWriter} the writer to write to the file.
@@ -155,7 +155,7 @@ public class TextFileFormat implements FileFormat {
   }
 
   /**
-   * <p>Writes the transformations to the file. This method is called in {@link writeToFile} to write the
+   * <p>Writes the transformations to the file. This method is called in {@link #writeToFile} to write the
    * transformations to the file.</p>
    *
    * @param writer {@code BufferedWriter} the writer to write to the file.

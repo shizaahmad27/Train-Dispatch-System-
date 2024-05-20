@@ -38,6 +38,9 @@ public class MandelbrotController {
   private final HashMap<Integer, Integer> INCREASE_MANDELBROT_ITERATIONS =
           new HashMap<>() {
             {
+              put(2, 3);
+              put(3, 4);
+              put(4, 5);
               put(5, 6);
               put(6, 7);
               put(7, 8);
@@ -82,7 +85,10 @@ public class MandelbrotController {
               put(8, 7);
               put(7, 6);
               put(6, 5);
-              put(5, 5);
+              put(5, 4);
+              put(4, 3);
+              put(3, 2);
+              put(2, 2);
             }
           };
 

@@ -294,17 +294,14 @@
         break;
       case "CHANGE_MATRIX":
         parameterController.changeMatrix(panelCreator.getFeedbackTextArea());
-        mediatorController.updateFileComboBox(fileComboBox);
 
         break;
       case "CHANGE_VECTOR":
         parameterController.changeVector(panelCreator.getFeedbackTextArea());
-        mediatorController.updateFileComboBox(fileComboBox);
 
         break;
       case "CHANGE_CONSTANT_C":
         parameterController.changeConstantC(panelCreator.getFeedbackTextArea());
-        mediatorController.updateFileComboBox(fileComboBox);
 
         break;
       case "CHANGE_MIN_COORDS":

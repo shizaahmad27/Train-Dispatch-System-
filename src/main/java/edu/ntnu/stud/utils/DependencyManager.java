@@ -77,10 +77,11 @@ public class DependencyManager {
     * @param parameterElements the ParameterElements instance to be used.
    * @param mediatorController  the MediatorController instance to be used.
    * @param fileOperations the FileOperations instance to be used.
+   * @param panelCreator the PanelCreator instance to be used.
    * @return a new instance of ParameterChangeHandler.
    */
-  public ParameterController createParameterController(ParameterElements parameterElements, MediatorController mediatorController, FileOperations fileOperations) {
-    return new ParameterController(parameterElements, mediatorController, fileOperations);
+  public ParameterController createParameterController(ParameterElements parameterElements, MediatorController mediatorController, FileOperations fileOperations, PanelCreator panelCreator) {
+    return new ParameterController(parameterElements, mediatorController, fileOperations, panelCreator);
   }
 
     /**

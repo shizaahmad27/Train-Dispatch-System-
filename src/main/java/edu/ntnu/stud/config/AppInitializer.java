@@ -62,18 +62,18 @@ public class AppInitializer {
     ChaosGameFileHandler chaosGameFileHandler = dependencyManager.createChaosGameFileHandler();
     FileOperations fileOperations = dependencyManager.createFileOperations(chaosGameFileHandler);
     ChaosGameDescription chaosGameDescription = dependencyManager.createChaosGameDescription();
-    ParameterController parameterController = dependencyManager.createParameterController(parameterElements, mediatorController, fileOperations);
     ChaosGameFractalFactory chaosGameFractalFactory = dependencyManager.createChaosGameFractalFactory();
+    PanelCreator panelCreator = dependencyManager.createPanelCreator(chaosGameFractalFactory);
+    ParameterController parameterController = dependencyManager.createParameterController(parameterElements, mediatorController, fileOperations, panelCreator);
     UIHandler uiHandler = dependencyManager.createUIHandler();
     MandelbrotController mandelbrotController = dependencyManager.createMandelbrotController();
     ActionController actionController = dependencyManager.createActionController(parameterController, mediatorController, chaosGameFractalFactory, uiHandler, mandelbrotController);
     ChaosGameCanvas chaosGameCanvas = dependencyManager.createChaosGameCanvas();
-    PanelCreator panelCreator = dependencyManager.createPanelCreator(chaosGameFractalFactory);
 
     display = dependencyManager.createChaosGameDisplay(actionController, parameterController, chaosGameFileHandler, chaosGameDescription, chaosGameCanvas, panelCreator, parameterElements.getFileComboBox(), mediatorController);
 
     keyboardsControls = dependencyManager.createKeyboardsControls();
-    KeyboardController keyboardController = dependencyManager.createKeyboardController(display, keyboardsControls);
+    dependencyManager.createKeyboardController(display, keyboardsControls);
   }
 
     /**
