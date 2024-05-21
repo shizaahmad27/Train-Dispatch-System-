@@ -249,7 +249,7 @@ public class ActionController {
       return mandelbrotSet.generateMandelbrotSet();
     } else {
       mandelbrotController.setActive(false);
-      int maxIterations = 10000000;
+      int maxIterations = 1000000;
       game.runSteps(maxIterations);
       return canvas.generateFractalImage();
     }

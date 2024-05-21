@@ -415,9 +415,12 @@ public class ArgumentValidator {
    * @param observer the observer to validate
    * @throws IllegalArgumentException if the observer is null
    */
-  public static void validateObserver(ChaosGameObserver observer) {
+  public static void validateObserver(ChaosGameObserver observer, List<ChaosGameObserver> observers) {
     if (observer == null) {
       throw new IllegalArgumentException("Observer cannot be null");
+    }
+    if (observers.contains(observer)) {
+      throw new IllegalArgumentException("Observer already added");
     }
   }
 

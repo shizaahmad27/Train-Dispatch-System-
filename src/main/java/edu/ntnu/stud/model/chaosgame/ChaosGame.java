@@ -83,10 +83,7 @@ public class ChaosGame {
    */
 
   public void addObserver(ChaosGameObserver observer) {
-    if (observers.contains(observer)) {
-      throw new IllegalArgumentException("Observer already added");
-    }
-    ArgumentValidator.validateObserver(observer);
+    ArgumentValidator.validateObserver(observer, observers);
     observers.add(observer);
   }
 
