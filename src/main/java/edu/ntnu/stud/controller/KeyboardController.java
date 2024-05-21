@@ -45,10 +45,10 @@ public class KeyboardController implements KeyboardObserver {
   @Override
   public void onKeyPressed(KeyEvent e) {
     switch (e.getCode()) {
-      case X -> display.xPressed();
-      case Y -> display.yPressed();
-      case P -> display.pPressed();
-      case M -> display.mPressed();
+      case X -> display.xpressed();
+      case Y -> display.ypressed();
+      case P -> display.ppressed();
+      case M -> display.mpressed();
     }
   }
 }

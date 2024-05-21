@@ -1,10 +1,10 @@
-package edu.ntnu.stud.controller.parameterActionController;
+package edu.ntnu.stud.controller.parameteractioncontroller;
 
 import edu.ntnu.stud.controller.MediatorController;
-import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
-import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
+import edu.ntnu.stud.model.chaosgame.ChaosGameDescription;
 import edu.ntnu.stud.model.validators.ArgumentValidator;
 import edu.ntnu.stud.model.validators.InputValidator;
+import edu.ntnu.stud.view.panels.PanelCreator;
 import edu.ntnu.stud.view.panels.ParameterElements;
 import javafx.application.Platform;
 import javafx.scene.control.Button;
@@ -14,7 +14,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-
 import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
@@ -30,10 +29,10 @@ import java.util.function.Function;
  *
  * <p>This class uses {@link ParameterElements} for creating and managing UI elements, {@link MediatorController} for coordinating with other parts of the application,
  * and {@link FileOperations} for file-related operations. It also uses {@link InputValidator} and {@link ArgumentValidator} for input and argument validation.</p>
- *
+
  * Responsibility: Handling parameter changes and writing to files.
  *
- * @see edu.ntnu.stud.model.chaosGame.ChaosGameDescription
+ * @see edu.ntnu.stud.model.chaosgame.ChaosGameDescription
  * @see ParameterElements
  * @see MediatorController
  * @see FileOperations
@@ -56,7 +55,7 @@ public class ParameterController {
 
   private ChaosGameDescription description;
   private String originalFilePath;
-  private final ComboBox<String> fileComboBox = new ComboBox<>();
+  private final PanelCreator panelCreator;
   private ParameterChangeHandler parameterChangeHandler;
 
   /**
@@ -66,13 +65,15 @@ public class ParameterController {
    * @param parameterElements the parameter elements for the UI
    * @param mediatorController the mediator controller for updating file lists
    * @param fileOperations the file operations handler
+   * @param panelCreator the panel creator for creating UI elements
    * @throws IllegalArgumentException if any of the parameters are null
    */
-  public ParameterController(ParameterElements parameterElements, MediatorController mediatorController, FileOperations fileOperations) {
+  public ParameterController(ParameterElements parameterElements, MediatorController mediatorController, FileOperations fileOperations, PanelCreator panelCreator) {
     ArgumentValidator.validateNonNullParameterController(parameterElements == null || mediatorController == null, "ParameterElements and MediatorController cannot be null");
     this.parameterElements = parameterElements;
     this.fileOperations = fileOperations;
     this.mediatorController = mediatorController;
+    this.panelCreator = panelCreator;
   }
   /**
    * Sets the {@link ChaosGameDescription} and original file path for the controller.
@@ -92,7 +93,7 @@ public class ParameterController {
   /**
    * Changes a parameter using the provided details and action.
    * It sets up the {@code EditorStage} using the {@link ParameterElements#setupEditorStage} method and sets the {@code Scene} using the {@link ParameterElements#setScene} method.
-   * The method creates a {@code VBox} using the {@link #createVBox} method, which contains the text fields, feedback area, and buttons for navigation.
+   * The method creates a {@code VBox} using the {@link #createVbox} method, which contains the text fields, feedback area, and buttons for navigation.
    * For the validator and action, it uses the provided {@code BiConsumer} to perform the parameter change.
    *
    * @param title the title of the parameter change
@@ -110,31 +111,30 @@ public class ParameterController {
     ArgumentValidator.validateNonNullParameterController(textFields == null || feedbackTextArea == null || action == null || buttonBox == null || fileNameField == null || fileComboBox == null, "Arguments cannot be null");
 
     parameterElements.setupEditorStage(title);
-    VBox vbox = createVBox(buttonBox, textFields, feedbackTextArea, action, fileNameField, fileComboBox);
+    VBox vbox = createVbox(buttonBox, textFields, feedbackTextArea, action, fileNameField);
     parameterElements.setScene(vbox);
   }
 
   /**
    * <p>Creates a VBox layout for the parameter editor.
    * It uses the {@link ParameterElements#getGridPane} method to create a GridPane with the provided text fields.
-   * Then, it uses the {@link ParameterElements#createVBox} method to create a VBox with the provided button box, grid pane, file name field, text fields, feedback text area, and action.</p>
+   * Then, it uses the {@link ParameterElements#createVbox} method to create a VBox with the provided button box, grid pane, file name field, text fields, feedback text area, and action.</p>
    *
    * @param buttonBox the button box for navigation
    * @param textFields the text fields for the parameters
    * @param feedbackTextArea the text area for feedback
    * @param action the action to perform on parameter change
    * @param fileNameField the text field for the file name
-   * @param fileComboBox the combo box for file selection
    * @return a VBox layout for the parameter editor
    */
-  private VBox createVBox(HBox buttonBox, List<TextField> textFields, TextArea feedbackTextArea, BiConsumer<List<TextField>, TextArea> action, TextField fileNameField, ComboBox<String> fileComboBox) {
+  private VBox createVbox(HBox buttonBox, List<TextField> textFields, TextArea feedbackTextArea, BiConsumer<List<TextField>, TextArea> action, TextField fileNameField) {
     GridPane grid = parameterElements.getGridPane(textFields);
-    return parameterElements.createVBox(buttonBox, grid, fileNameField, textFields, feedbackTextArea, action);
+    return parameterElements.createVbox(buttonBox, grid, fileNameField, textFields, feedbackTextArea, action);
   }
 
   /**
    * <p>Initiates the process to change the Constant C value.
-   * It creates text fields for the Constant C value using the {@link ParameterChangeHandler#createConstantCTextFields} method.
+   * It creates text fields for the Constant C value using the {@link ParameterChangeHandler#createConstantcTextFields} method.
    * Then, it calls the {@link #changeParameter} method with the appropriate parameters to handle the UI changes and the update process.
    * If an error occurs during the process, it catches the exception and appends the error message to the feedback text area. </p>
    *
@@ -142,17 +142,18 @@ public class ParameterController {
    */
   public void changeConstantC(TextArea feedbackTextArea) {
     try {
-      List<TextField> textFields = parameterChangeHandler.createConstantCTextFields();
+      List<TextField> textFields = parameterChangeHandler.createConstantcTextFields();
       TextField fileNameField = parameterElements.getTextField();
       changeParameter("Edit Constant C Value", textFields, feedbackTextArea,
               (fields, feedbackArea) -> {
                 try {
-                  parameterChangeHandler.updateConstantCAndWriteToFile(fields, feedbackArea, originalFilePath, fileComboBox);
+                  parameterChangeHandler.updateConstantcAndWriteToFile(fields, feedbackArea, originalFilePath, fileNameField);
+                  mediatorController.updateFileComboBox(panelCreator.getFileComboBox());
                 } catch (IllegalArgumentException e) {
                   feedbackArea.appendText(e.getMessage() + "\n");
                 }
               },
-              new HBox(), fileNameField, fileComboBox);
+              new HBox(), fileNameField, panelCreator.getFileComboBox());
     } catch (Exception ex) {
       feedbackTextArea.appendText(REQUIRED_VALUES_ERROR);
     }
@@ -173,12 +174,13 @@ public class ParameterController {
       changeParameter("Edit Min Coordinates", textFields, feedbackTextArea,
               (fields, feedbackArea) -> {
                 try {
-                  parameterChangeHandler.updateMinCoordsAndWriteToFile(fields, feedbackArea, originalFilePath, fileComboBox);
+                  parameterChangeHandler.updateMinCoordsAndWriteToFile(fields, feedbackArea, originalFilePath, fileNameField);
+                  mediatorController.updateFileComboBox(panelCreator.getFileComboBox());
                 } catch (IllegalArgumentException e) {
                   feedbackArea.appendText("Invalid input: " + e.getMessage() + "\n");
                 }
               },
-              new HBox(), fileNameField, fileComboBox);
+              new HBox(), fileNameField, panelCreator.getFileComboBox());
     } catch (Exception ex) {
       feedbackTextArea.appendText(FILE_ERROR);
     }
@@ -199,12 +201,13 @@ public class ParameterController {
       changeParameter("Edit Max Coordinates", textFields, feedbackTextArea,
               (fields, feedbackArea) -> {
                 try {
-                  parameterChangeHandler.updateMaxCoordsAndWriteToFile(fields, feedbackArea, originalFilePath, fileComboBox);
+                  parameterChangeHandler.updateMaxCoordsAndWriteToFile(fields, feedbackArea, originalFilePath, fileNameField);
+                  mediatorController.updateFileComboBox(panelCreator.getFileComboBox());
                 } catch (IllegalArgumentException e) {
                   feedbackArea.appendText("Invalid input: " + e.getMessage() + "\n");
                 }
               },
-              new HBox(), fileNameField, fileComboBox);
+              new HBox(), fileNameField, panelCreator.getFileComboBox());
     } catch (Exception ex) {
       feedbackTextArea.appendText(FILE_ERROR);
     }
@@ -238,6 +241,7 @@ public class ParameterController {
     List<String> errors = InputValidator.validateCoordsFields(fields);
     if (errors.isEmpty()) {
       description.updateVector(index, Double.parseDouble(fields.get(0).getText()), Double.parseDouble(fields.get(1).getText()));
+      mediatorController.updateFileComboBox(panelCreator.getFileComboBox());
     } else {
       throw new IllegalArgumentException(String.join("\n", errors));
     }
@@ -276,6 +280,7 @@ public class ParameterController {
               Double.parseDouble(fields.get(1).getText()),
               Double.parseDouble(fields.get(2).getText()),
               Double.parseDouble(fields.get(3).getText()));
+      mediatorController.updateFileComboBox(panelCreator.getFileComboBox());
     } else {
       throw new IllegalArgumentException(String.join("\n", errors));
     }
@@ -304,7 +309,7 @@ public class ParameterController {
       List<TextField> textFields = parameterElements.createTextFields(transform);
       TextField fileNameField = parameterElements.getTextField();
       HBox buttonBox = createButtonBox(transformIndex, getTransform, textFields);
-      changeParameter(title, textFields, feedbackTextArea, createUpdateAndWriteToFileFunction(updateTransform, transformIndex, fileNameField), buttonBox, fileNameField, fileComboBox);
+      changeParameter(title, textFields, feedbackTextArea, createUpdateAndWriteToFileFunction(updateTransform, transformIndex, fileNameField), buttonBox, fileNameField, panelCreator.getFileComboBox());
     } catch (Exception ex) {
       feedbackTextArea.appendText(REQUIRED_VALUES_ERROR);
     }
@@ -328,8 +333,8 @@ public class ParameterController {
     return (fields, feedbackArea) -> {
       try {
         updateTransform.accept(transformIndex[0], fields);
-        fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fileNameField.getText().trim(), fileComboBox);
-        mediatorController.updateFileComboBox(fileComboBox);
+        fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fileNameField.getText().trim());
+        mediatorController.updateFileComboBox(panelCreator.getFileComboBox());
       } catch (IllegalArgumentException e) {
         feedbackArea.appendText("Invalid input: " + e.getMessage() + "\n");
       }

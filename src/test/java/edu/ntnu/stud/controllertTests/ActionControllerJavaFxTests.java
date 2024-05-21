@@ -1,13 +1,13 @@
 package edu.ntnu.stud.controllertTests;
 
 import edu.ntnu.stud.controller.MediatorController;
-import edu.ntnu.stud.controller.fractalActionController.ActionController;
-import edu.ntnu.stud.controller.fractalActionController.MandelbrotController;
-import edu.ntnu.stud.controller.fractalActionController.UIHandler;
-import edu.ntnu.stud.controller.parameterActionController.FileOperations;
-import edu.ntnu.stud.controller.parameterActionController.ParameterChangeHandler;
-import edu.ntnu.stud.controller.parameterActionController.ParameterController;
-import edu.ntnu.stud.model.chaosGame.*;
+import edu.ntnu.stud.controller.fractalactioncontroller.ActionController;
+import edu.ntnu.stud.controller.fractalactioncontroller.MandelbrotController;
+import edu.ntnu.stud.controller.fractalactioncontroller.UiHandler;
+import edu.ntnu.stud.controller.parameteractioncontroller.FileOperations;
+import edu.ntnu.stud.controller.parameteractioncontroller.ParameterController;
+import edu.ntnu.stud.model.chaosgame.*;
+import edu.ntnu.stud.view.panels.PanelCreator;
 import edu.ntnu.stud.view.panels.ParameterElements;
 import javafx.application.Platform;
 import javafx.scene.control.ComboBox;
@@ -42,7 +42,7 @@ public class ActionControllerJavaFxTests extends ApplicationTest {
   private ChaosGameFractalFactory fractalFactory;
 
   @Mock
-  private UIHandler uiHandler;
+  private UiHandler uiHandler;
 
   @Mock
   private MandelbrotController mandelbrotController;
@@ -61,8 +61,8 @@ public class ActionControllerJavaFxTests extends ApplicationTest {
   @BeforeEach
   public void setUp() {
     Platform.runLater(() -> {
-      parameterElements = new ParameterElements(new TextArea());
-      parameterController = new ParameterController(parameterElements, mediatorController, fileOperations);
+      parameterElements = new ParameterElements();
+      parameterController = new ParameterController(parameterElements, mediatorController, fileOperations, new PanelCreator(new ChaosGameFractalFactory()));
       actionController = new ActionController(parameterController, mediatorController,
               fractalFactory,
               uiHandler,

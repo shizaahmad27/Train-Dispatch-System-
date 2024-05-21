@@ -1,7 +1,7 @@
 package edu.ntnu.stud.model.validators;
 
-import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
-import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
+import edu.ntnu.stud.model.chaosgame.ChaosGameCanvas;
+import edu.ntnu.stud.model.chaosgame.ChaosGameDescription;
 import edu.ntnu.stud.model.exception.InvalidFormatException;
 import edu.ntnu.stud.model.exception.InvalidRangeException;
 import edu.ntnu.stud.model.exception.NullArgumentException;
@@ -10,7 +10,6 @@ import edu.ntnu.stud.model.interfaces.KeyboardObserver;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Vector2D;
-
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.List;
@@ -19,7 +18,7 @@ import java.util.List;
  * <h3>Argument Validator</h3>
  * <p>Class for validating various arguments used across different methods and constructors.
  * It ensures that inputs are valid and throws appropriate exceptions when validation fails.</p>
- *
+
  * Responsibility: Validate method arguments and constructor parameters.
  *
  * @see InvalidFormatException
@@ -289,8 +288,8 @@ public class ArgumentValidator {
    * @throws IllegalArgumentException if any value is NaN or infinite
    */
   public static void validateMatrixValues(double a, double b, double c, double d) {
-    if (Double.isNaN(a) || Double.isNaN(b) || Double.isNaN(c) || Double.isNaN(d) ||
-            Double.isInfinite(a) || Double.isInfinite(b) || Double.isInfinite(c) || Double.isInfinite(d)) {
+    if (Double.isNaN(a) || Double.isNaN(b) || Double.isNaN(c) || Double.isNaN(d)
+            || Double.isInfinite(a) || Double.isInfinite(b) || Double.isInfinite(c) || Double.isInfinite(d)) {
       throw new IllegalArgumentException("Matrix values must be valid numbers");
     }
   }
@@ -416,9 +415,12 @@ public class ArgumentValidator {
    * @param observer the observer to validate
    * @throws IllegalArgumentException if the observer is null
    */
-  public static void validateObserver(ChaosGameObserver observer) {
+  public static void validateObserver(ChaosGameObserver observer, List<ChaosGameObserver> observers) {
     if (observer == null) {
       throw new IllegalArgumentException("Observer cannot be null");
+    }
+    if (observers.contains(observer)) {
+      throw new IllegalArgumentException("Observer already added");
     }
   }
 
@@ -460,12 +462,12 @@ public class ArgumentValidator {
     }
   }
 
-    /**
-     * Validates that the provided errors list is empty.
-     *
-     * @param errors the list of errors to validate
-     * @throws InvalidFormatException if the list is not empty
-     */
+  /**
+   * Validates that the provided errors list is empty.
+   *
+   * @param errors the list of errors to validate
+   * @throws InvalidFormatException if the list is not empty
+   */
 
   public static void validateErrors(List<String> errors) throws InvalidFormatException {
     if (!errors.isEmpty()) {

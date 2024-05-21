@@ -9,7 +9,6 @@ import javafx.scene.layout.HBox;
  *
  * <p>This class contains a constructor for the panel, functions for creating the buttons
  * and the getters for the buttons</p>
- *
  * Responsibility: Creating and implementing getters for the bottom panel.
  *
  * @see PanelCreator
@@ -35,7 +34,8 @@ public class BottomPanel {
   }
 
   /**
-   * <p>Getter for the "Clear canvas" button. This method is called by {@code ChaosGameDisplay} when it
+   * <p>Getter for the "Clear canvas" button.
+   * This method is called by {@code ChaosGameDisplay} when it
    * will set the action for the button.</p>
    *
    * @return The "Clear canvas" button.
@@ -45,7 +45,8 @@ public class BottomPanel {
   }
 
   /**
-   * <p>Getter for the "Exit application" button. This method is called by {@code ChaosGameDisplay} when it
+   * <p>Getter for the "Exit application" button.
+   * This method is called by {@code ChaosGameDisplay} when it
    * will set the action for the button.</p>
    *
    * @return The "Exit application" button.
@@ -56,7 +57,7 @@ public class BottomPanel {
 
   /**
    * <p>Creates a new {@code Button} with the given text. This method is called in the constructor
-   * and {@code createBottomHBox} when they need buttons.<p>
+   * and {@code createBottomHBox} when they need buttons.</p>
    *
    * @param text The text for the button.
    * @return A new {@code Button} with the given text.
@@ -69,22 +70,22 @@ public class BottomPanel {
   }
 
   /**
-   * <p>Creates a new {@code HBox} with the "Clear canvas" and "Exit application" buttons. This method is called by
-   * {@code PanelCreator} when it will create the bottom panel.</p>
+   * <p>Creates a new {@code HBox} with the "Clear canvas" and "Exit application" buttons.
+   * This method is called by {@code PanelCreator} when it will create the bottom panel.</p>
    *
    * @return A new {@code HBox} with the "Clear canvas" and "Exit application" buttons.
    */
 
-  public static HBox createBottomHBox() {
+  public static HBox createBottomHbox() {
     clearCanvasButton = createButton("Clear canvas");
     exitButton = createButton("Exit application");
     exitButton.getStyleClass().add("button-exit");
     exitButton.setPrefWidth(220);
 
-    HBox bottomHBox = new HBox(160);
-    bottomHBox.getChildren().addAll(clearCanvasButton, exitButton);
+    HBox bottomHbox = new HBox(160);
+    bottomHbox.getChildren().addAll(clearCanvasButton, exitButton);
 
-    return bottomHBox;
+    return bottomHbox;
   }
 
 }

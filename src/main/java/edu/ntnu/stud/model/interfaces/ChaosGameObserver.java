@@ -6,9 +6,9 @@ package edu.ntnu.stud.model.interfaces;
  * when the model changes. The only method in the interface is the {@code ChaosGameObserver#update} method.
  *
  * @see edu.ntnu.stud.view.display.ChaosGameDisplay
- * @see edu.ntnu.stud.model.chaosGame.ChaosGame
+ * @see edu.ntnu.stud.model.chaosgame.ChaosGame
  * @see javafx.scene.control.Button
- * @author: Shiza Ahmad
+ * @author Shiza Ahmad
  * @version 1.0.0
  * @since 0.1.0
  */
@@ -17,7 +17,7 @@ public interface ChaosGameObserver {
 
   /**
    * <p>The method, {@code update} is used to update the display when the model changes.
-   * It is called by {@link edu.ntnu.stud.model.chaosGame.ChaosGame}, when it notifies
+   * It is called by {@link edu.ntnu.stud.model.chaosgame.ChaosGame}, when it notifies
    * the observers of a change in the model. A change in the model is triggered by a button
    * being pressed in the GUI. (and the {@code Button#SetOnAction} method is called in the
    * {@link edu.ntnu.stud.view.display.ChaosGameDisplay}.) {@code update} is implemented in

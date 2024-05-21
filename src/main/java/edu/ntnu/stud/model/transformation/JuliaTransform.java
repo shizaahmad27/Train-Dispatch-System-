@@ -1,6 +1,6 @@
 package edu.ntnu.stud.model.transformation;
 
-import edu.ntnu.stud.model.chaosGame.ChaosGame;
+import edu.ntnu.stud.model.chaosgame.ChaosGame;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Vector2D;
@@ -16,10 +16,10 @@ import edu.ntnu.stud.model.validators.ArgumentValidator;
  * <p>Mathematical background: The Julia set is the set of numbers under the infinite iteration
  * of the function f(z) = z^2 + C, where C is a specified complex number. The set is a fractal,
  * meaning that it is self-similar in many places.</p>
- *
+
  * Responsibility: Represent a transformation in 2D space.
  *
- * @see edu.ntnu.stud.model.chaosGame.ChaosGame
+ * @see edu.ntnu.stud.model.chaosgame.ChaosGame
  * @see edu.ntnu.stud.model.interfaces.Transform2D
  * @see edu.ntnu.stud.model.math.Complex
  * @see edu.ntnu.stud.model.math.Vector2D
@@ -90,5 +90,6 @@ public class  JuliaTransform implements Transform2D {
     ArgumentValidator.transformPointNullValidator(complex, "Complex cannot be null");
     this.point = complex;
   }
-  }
+
+}
 

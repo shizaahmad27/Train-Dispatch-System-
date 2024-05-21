@@ -1,7 +1,7 @@
 package edu.ntnu.stud.modelTests.chaosGame;
 
-import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
-import edu.ntnu.stud.model.chaosGame.ChaosGameFractalFactory;
+import edu.ntnu.stud.model.chaosgame.ChaosGameDescription;
+import edu.ntnu.stud.model.chaosgame.ChaosGameFractalFactory;
 import edu.ntnu.stud.model.exception.InvalidFormatException;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.transformation.AffineTransform2D;

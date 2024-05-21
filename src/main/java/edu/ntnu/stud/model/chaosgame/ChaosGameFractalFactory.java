@@ -1,6 +1,6 @@
-package edu.ntnu.stud.model.chaosGame;
+package edu.ntnu.stud.model.chaosgame;
 
-import edu.ntnu.stud.controller.fractalActionController.ActionController;
+import edu.ntnu.stud.controller.fractalactioncontroller.ActionController;
 import edu.ntnu.stud.model.exception.InvalidFormatException;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;
@@ -12,7 +12,6 @@ import edu.ntnu.stud.view.panels.PanelCreator;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
-
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
