@@ -1,6 +1,6 @@
 package edu.ntnu.stud.controller;
-import javafx.scene.control.ComboBox;
 
+import javafx.scene.control.ComboBox;
 import java.io.File;
 import java.util.Arrays;
 import java.util.List;
@@ -13,7 +13,7 @@ import edu.ntnu.stud.model.validators.ArgumentValidator;
  * <h3>Mediator Controller</h3>
  * <p>The class, {@code MediatorController}, implements the Mediator design pattern to manage
  * and coordinate the interaction between different parts of the application.</p>
- *
+
  * Responsibility: Updating a ComboBox with file names from a specified directory
  *
  * @see javafx.scene.control.ComboBox

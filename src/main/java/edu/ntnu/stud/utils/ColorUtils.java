@@ -4,9 +4,10 @@ import edu.ntnu.stud.model.transformation.MandelbrotSet;
 
 /**
  * <h3>Color Utils</h3>
- * <p>The class {@code ColorUtils} is a utility class for converting HSB color values to RGB color values.
+ * <p>The class {@code ColorUtils} is a utility class
+ * for converting HSB color values to RGB color values.
  * The class has 1 method. It is used in {@link MandelbrotSet}.</p>
- *
+
  * Responsibility: Convert HSB color values to RGB color values.
  *
  * @see edu.ntnu.stud.model.transformation.MandelbrotSet
@@ -27,13 +28,15 @@ public class ColorUtils {
    */
 
   public static int hsbToRgb(float hue, float saturation, float brightness) {
-    int r, g, b;
+    int r;
+    int g;
+    int b;
 
     if (saturation == 0) {
       r = g = b = (int) (brightness * 255.0f + 0.5f);
     } else {
-      float h = (hue - (float)Math.floor(hue)) * 6.0f;
-      float f = h - (float)Math.floor(h);
+      float h = (hue - (float) Math.floor(hue)) * 6.0f;
+      float f = h - (float) Math.floor(h);
       float p = brightness * (1.0f - saturation);
       float q = brightness * (1.0f - saturation * f);
       float t = brightness * (1.0f - saturation * (1.0f - f));

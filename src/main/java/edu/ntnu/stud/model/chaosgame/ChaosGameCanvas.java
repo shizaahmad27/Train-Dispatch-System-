@@ -1,4 +1,4 @@
-package edu.ntnu.stud.model.chaosGame;
+package edu.ntnu.stud.model.chaosgame;
 
 import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.model.transformation.AffineTransform2D;
@@ -14,9 +14,11 @@ import edu.ntnu.stud.model.math.Matrix2x2;
  * <p>Represents a {@code ChaosGameCanvas}, which is a canvas that can be drawn on by a {@link ChaosGame}.
  * The canvas is represented as a 2D array of integers, where 1 represents a pixel and 0 represents no pixel.
  * The canvas can be transformed to an image, where the pixels are colored according to a color scheme.</p>
- *
+ * <p>
  * Responsibility: Represent a canvas that can be drawn on by a {@link ChaosGame}.
  *
+ * @author Shiza Ahmad
+ * @version 1.0.0
  * @see ChaosGame
  * @see ChaosGameDescription
  * @see Vector2D
@@ -28,15 +30,14 @@ import edu.ntnu.stud.model.math.Matrix2x2;
  * @see Matrix2x2
  * @see ArgumentValidator
  * @see IllegalArgumentException
- * @author Shiza Ahmad
- * @version 1.0.0
  * @since 0.1.0
- *
  */
 
 public class ChaosGameCanvas {
 
-  /** Counter for the color scheme of the fractal.*/
+  /**
+   * Counter for the color scheme of the fractal.
+   */
   public static int colorCounter = 0;
 
   private final int width;
@@ -51,8 +52,8 @@ public class ChaosGameCanvas {
    * The parameters are final and cannot be changed after construction because they are required for the {@code ChaosGameCanvas} to function. </p>
    * Utilizes the {@link ArgumentValidator} to validate the dimensions and coordinates of the canvas.
    *
-   * @param width The width of the canvas.
-   * @param height The height of the canvas.
+   * @param width     The width of the canvas.
+   * @param height    The height of the canvas.
    * @param minCoords The minimum coordinates of the canvas.
    * @param maxCoords The maximum coordinates of the canvas.
    * @throws IllegalArgumentException if the dimensions or coordinates are invalid.
@@ -117,10 +118,10 @@ public class ChaosGameCanvas {
    * The color is determined by the {@code pixelValue}, {@code colorCounter}, and the position {@code x} and {@code y} of the pixel.
    * Method is used to give fractals a gradient display if wanted. </p>
    *
-   * @param pixelValue The value of the pixel.
+   * @param pixelValue   The value of the pixel.
    * @param colorCounter The counter for the color scheme.
-   * @param x The x-coordinate of the pixel.
-   * @param y The y-coordinate of the pixel.
+   * @param x            The x-coordinate of the pixel.
+   * @param y            The y-coordinate of the pixel.
    * @return The color of the pixel.
    */
 
@@ -136,7 +137,8 @@ public class ChaosGameCanvas {
       default -> Color.GREY;
     };
     if (pixelValue == 1) {
-      return Color.color(1 - (1 - baseColor.getRed()) * ratio, 1 - (1 - baseColor.getGreen()) * ratio, 1 - (1 - baseColor.getBlue()) * ratio);
+      return Color.color(1 - (1 - baseColor.getRed()) * ratio, 1 -
+              (1 - baseColor.getGreen()) * ratio, 1 - (1 - baseColor.getBlue()) * ratio);
     } else {
       return Color.BLACK;
     }

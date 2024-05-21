@@ -1,8 +1,8 @@
-package edu.ntnu.stud.controller.fractalActionController;
+package edu.ntnu.stud.controller.fractalactioncontroller;
 
 import edu.ntnu.stud.controller.MediatorController;
-import edu.ntnu.stud.controller.parameterActionController.ParameterController;
-import edu.ntnu.stud.model.chaosGame.*;
+import edu.ntnu.stud.controller.parameteractioncontroller.ParameterController;
+import edu.ntnu.stud.model.chaosgame.*;
 import edu.ntnu.stud.model.exception.FileOperationException;
 import edu.ntnu.stud.model.exception.InvalidFormatException;
 import edu.ntnu.stud.model.transformation.MandelbrotSet;
@@ -14,7 +14,6 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
 import java.io.File;
 import java.io.FileNotFoundException;
 
@@ -24,17 +23,17 @@ import java.io.FileNotFoundException;
  * <p>The {@link ActionController} class is responsible for handling the user actions related to
  * fractals. It is the main controller for the fractal-related user actions, like generating fractals. It catches the calls
  * made by {@link edu.ntnu.stud.view.display.ChaosGameDisplay}. </p>
- *
+
  * Responibility: Handling fractal-related user actions.
  *
  * @see edu.ntnu.stud.view.display.ChaosGameDisplay
- * @see edu.ntnu.stud.model.chaosGame.ChaosGame
- * @see edu.ntnu.stud.model.chaosGame.ChaosGameCanvas
- * @see edu.ntnu.stud.model.chaosGame.ChaosGameDescription
- * @see edu.ntnu.stud.model.chaosGame.ChaosGameDescriptionFactory
- * @see edu.ntnu.stud.model.chaosGame.ChaosGameFractalFactory
- * @see edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler
- * @see edu.ntnu.stud.controller.fractalActionController.MandelbrotController
+ * @see edu.ntnu.stud.model.chaosgame.ChaosGame
+ * @see edu.ntnu.stud.model.chaosgame.ChaosGameCanvas
+ * @see edu.ntnu.stud.model.chaosgame.ChaosGameDescription
+ * @see edu.ntnu.stud.model.chaosgame.ChaosGameDescriptionFactory
+ * @see edu.ntnu.stud.model.chaosgame.ChaosGameFractalFactory
+ * @see edu.ntnu.stud.model.chaosgame.ChaosGameFileHandler
+ * @see edu.ntnu.stud.controller.fractalactioncontroller.MandelbrotController
  * @see edu.ntnu.stud.model.transformation.MandelbrotSet
  * @see edu.ntnu.stud.model.validators.InputValidator
  * @see edu.ntnu.stud.model.validators.FileExceptionValidator
@@ -46,21 +45,15 @@ import java.io.FileNotFoundException;
 public class ActionController {
 
   /**<p>The height and width of the canvas in the UI. The canvas will not change size so they are final</p>*/
-  private final int HEIGHT = 1000;
-  private final int WIDTH = 1000;
+  private static final int HEIGHT = 1000;
+  private static final int WIDTH = 1000;
 
-  /** The directory where the text files are stored.*/
-  private final String TEXT_FILES_DIR = "src/main/resources/textFiles/";
-
-  /** The maximum number of steps the chaos game can run.*/
-  private final int MAX_STEPS = 10000000;
-
-  private final UIHandler uiHandler;
+  private final UiHandler uiHandler;
   private final ParameterController parameterController;
   private final ChaosGameFractalFactory fractalFactory;
   private final MediatorController mediatorController;
+  private final MandelbrotController mandelbrotController;
 
-  private MandelbrotController mandelbrotController;
   public ChaosGameDescription description;
   private ChaosGameFileHandler chaosGameFileHandler;
   public ChaosGameCanvas canvas;
@@ -81,7 +74,7 @@ public class ActionController {
       ParameterController parameterController,
       MediatorController mediatorController,
       ChaosGameFractalFactory fractalFactory,
-      UIHandler uiHandler,
+      UiHandler uiHandler,
       MandelbrotController mandelbrotController) {
     this.parameterController = parameterController;
     this.mediatorController = mediatorController;
@@ -98,12 +91,14 @@ public class ActionController {
   public void setChaosGameFileHandler(ChaosGameFileHandler chaosGameFileHandler) {
     this.chaosGameFileHandler = chaosGameFileHandler;
   }
+
   /**
    *
-   * <p>This method will initialize the {@link edu.ntnu.stud.model.chaosGame.ChaosGameCanvas} and the {@link edu.ntnu.stud.model.chaosGame.ChaosGame} and set them as attributes.
+   * <p>This method will initialize the {@link edu.ntnu.stud.model.chaosgame.ChaosGameCanvas} and the {@link edu.ntnu.stud.model.chaosgame.ChaosGame} and set them as attributes.
    * The method is called in the {@link #confirmButton(ComboBox, File, TextArea, Button...)} and {@link #displayFractalsCombo} methods,
    * to make sure the canvas and game has been initialized before they generate the fractals.</p>
    */
+
   private void initializeCanvasAndGame() {
     this.canvas =
         new ChaosGameCanvas(
@@ -134,11 +129,12 @@ public class ActionController {
         this.description = chaosGameFileHandler.validateAndLoadFile(file, feedbackTextArea);
         parameterController.setDescription(this.description, file.getAbsolutePath());
         initializeCanvasAndGame();
-        uiHandler.updateUI(feedbackTextArea, controlButtons);
+        uiHandler.updateUi(feedbackTextArea, controlButtons);
       } catch (FileNotFoundException ex) {
         FileExceptionValidator.handleFileNotFoundException(ex, feedbackTextArea, file);
       }
-    } catch (Exception e) {
+    }
+    catch (Exception e) {
         feedbackTextArea.appendText("A file must be read first \n");
     }
   }
@@ -154,6 +150,7 @@ public class ActionController {
    * @param emptyFractalName The text field to get the new fractal name from.
    * @param numTransformationsField The text field to get the number of transformations from.
    */
+
   public void confirmNameButton(
       ComboBox<String> fileComboBox,
       TextArea feedbackTextArea,
@@ -169,7 +166,8 @@ public class ActionController {
       ChaosGameDescription description =
           fractalFactory.createDescription(selectedFractalType, numTransformationsField);
       if (description != null) {
-        String newFilePath = TEXT_FILES_DIR + newFileName + ".txt";
+        String testFilesDir = "src/main/resources/textFiles/";
+        String newFilePath = testFilesDir + newFileName + ".txt";
         chaosGameFileHandler.writeToFile(description, newFilePath);
         feedbackTextArea.appendText(
             "New fractal file created successfully: " + newFileName + ".txt\n");
@@ -251,7 +249,8 @@ public class ActionController {
       return mandelbrotSet.generateMandelbrotSet();
     } else {
       mandelbrotController.setActive(false);
-      game.runSteps(MAX_STEPS);
+      int maxIterations = 10000000;
+      game.runSteps(maxIterations);
       return canvas.generateFractalImage();
     }
   }

@@ -1,9 +1,9 @@
 package edu.ntnu.stud.controllertTests;
 
 import edu.ntnu.stud.controller.MediatorController;
-import edu.ntnu.stud.controller.fractalActionController.ActionController;
-import edu.ntnu.stud.controller.fractalActionController.MandelbrotController;
-import edu.ntnu.stud.model.chaosGame.*;
+import edu.ntnu.stud.controller.fractalactioncontroller.ActionController;
+import edu.ntnu.stud.controller.fractalactioncontroller.MandelbrotController;
+import edu.ntnu.stud.model.chaosgame.*;
 import edu.ntnu.stud.model.exception.FileOperationException;
 import edu.ntnu.stud.model.exception.InvalidFormatException;
 import edu.ntnu.stud.model.validators.InputValidator;

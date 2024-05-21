@@ -2,13 +2,11 @@ package edu.ntnu.stud.model.math;
 
 import edu.ntnu.stud.model.validators.ArgumentValidator;
 
-import java.util.Objects;
-
 /**
  * <h3>Matrix2x2</h3>
  * <p>The class Matrix2x2 represents a 2x2 matrix with four values. The class contains a method for
  * multiplying the matrix with a vector.</p>
- *
+
  * Responsibility: Represent a 2x2 matrix and multiply it with a vector.
  *
  * @see edu.ntnu.stud.model.math.Vector2D
@@ -19,6 +17,7 @@ import java.util.Objects;
  * @version 1.0.0
  * @since 0.1.0
  */
+
 public class Matrix2x2 {
   private final double a00;
   private final double a01;
@@ -35,7 +34,8 @@ public class Matrix2x2 {
    * @throws IllegalArgumentException if any of the values are NaN.
    */
   public Matrix2x2(double a00, double a01, double a10, double a11) {
-    ArgumentValidator.matrix2x2Validators(Double.isNaN(a00) || Double.isNaN(a01) || Double.isNaN(a10) || Double.isNaN(a11), "NaN is not allowed");
+    ArgumentValidator.matrix2x2Validators(Double.isNaN(a00)
+            || Double.isNaN(a01) || Double.isNaN(a10) || Double.isNaN(a11), "NaN is not allowed");
     this.a00 = a00;
     this.a01 = a01;
     this.a10 = a10;
@@ -97,14 +97,19 @@ public class Matrix2x2 {
    * Equals method for the {@code Matrix2x2} class.
    * <p>Compares the object with another object. Returns true if the object is the same as the
    * object being compared with.Implemented for testing purposes. </p>
+   *
    * @param o the object to compare with.
    * @return boolean true if the object is the same as the object being compared with.
    */
 
   @Override
   public boolean equals(Object o) {
-    if (this == o) return true;
-    if (o == null || getClass() != o.getClass()) return false;
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
     Matrix2x2 matrix2x2 = (Matrix2x2) o;
     return Double.compare(matrix2x2.a00, a00) == 0 &&
             Double.compare(matrix2x2.a01, a01) == 0 &&

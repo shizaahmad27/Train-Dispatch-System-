@@ -1,6 +1,6 @@
 package edu.ntnu.stud.model.transformation;
 
-import edu.ntnu.stud.model.chaosGame.ChaosGame;
+import edu.ntnu.stud.model.chaosgame.ChaosGame;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
@@ -15,7 +15,7 @@ import edu.ntnu.stud.model.validators.ArgumentValidator;
  *
  * Responsibility: Represent an affine transformation in 2D space.
  *
- * @see edu.ntnu.stud.model.chaosGame.ChaosGame
+ * @see edu.ntnu.stud.model.chaosgame.ChaosGame
  * @see edu.ntnu.stud.model.interfaces.Transform2D
  * @see edu.ntnu.stud.model.math.Matrix2x2
  * @see edu.ntnu.stud.model.math.Vector2D
@@ -23,6 +23,7 @@ import edu.ntnu.stud.model.validators.ArgumentValidator;
  * @author Shiza Ahmad
  * @version 1.0.0
  */
+
 public class AffineTransform2D implements Transform2D {
   private Matrix2x2 matrix;
   private Vector2D vector;

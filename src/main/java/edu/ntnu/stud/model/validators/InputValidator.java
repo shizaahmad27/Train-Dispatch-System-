@@ -1,17 +1,16 @@
 package edu.ntnu.stud.model.validators;
 
 import edu.ntnu.stud.model.exception.InvalidFormatException;
-import javafx.scene.control.TextField;
-
-
 import java.util.ArrayList;
 import java.util.List;
+import javafx.scene.control.TextField;
+
 
 /**
  * <h3>InputValidator</h3>
  * <p>Class for validating input fields in the GUI.
  * It is responsible for the validation visible in the GUI.</p>
- *
+
  * Responsibility: Validate input fields in the GUI.
  *
  * @see InvalidFormatException
@@ -56,10 +55,10 @@ public class InputValidator {
    * @param fields a list of text fields to validate
    * @return a list of error messages if validation fails, otherwise an empty list
    */
-  public static List<String> validateConstantCFields(List<TextField> fields) {
+  public static List<String> validateConstantcFields(List<TextField> fields) {
     List<String> errors = new ArrayList<>();
     try {
-      validateNumberInput(fields.get(0).getText(), "Invalid real part value");
+      validateNumberInput(fields.getFirst().getText(), "Invalid real part value");
     } catch (InvalidFormatException e) {
       errors.add(e.getMessage());
     }
@@ -80,7 +79,7 @@ public class InputValidator {
   public static List<String> validateCoordsFields(List<TextField> fields) {
     List<String> errors = new ArrayList<>();
     try {
-      validateNumberInput(fields.get(0).getText(), "Invalid X0 value");
+      validateNumberInput(fields.getFirst().getText(), "Invalid X0 value");
     } catch (InvalidFormatException e) {
       errors.add(e.getMessage());
     }
@@ -101,7 +100,7 @@ public class InputValidator {
   public static List<String> validateMatrixFields(List<TextField> fields) {
     List<String> errors = new ArrayList<>();
     try {
-      validateNumberInput(fields.get(0).getText(), "Invalid A00 value");
+      validateNumberInput(fields.getFirst().getText(), "Invalid A00 value");
     } catch (InvalidFormatException e) {
       errors.add(e.getMessage());
     }
@@ -122,6 +121,7 @@ public class InputValidator {
     }
     return errors;
   }
+
   /**
    * Validates the inputs for fractal configuration, including fractal type, file name,
    * and number of transformations for Affine fractals.
@@ -131,6 +131,7 @@ public class InputValidator {
    * @param numTransformationsField the text field for the number of transformations
    * @throws InvalidFormatException if any validation checks fail
    */
+
   public static void validateFractalInputs(String selectedFractalType, String newFileName, TextField numTransformationsField) throws InvalidFormatException {
     InputValidator.validateTextFieldInput(selectedFractalType, "No fractal type selected.");
     InputValidator.validateTextFieldInput(newFileName, "No file name entered.");

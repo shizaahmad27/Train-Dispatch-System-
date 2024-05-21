@@ -1,13 +1,11 @@
-package edu.ntnu.stud.controller.parameterActionController;
+package edu.ntnu.stud.controller.parameteractioncontroller;
 
-import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
+import edu.ntnu.stud.model.chaosgame.ChaosGameDescription;
 import edu.ntnu.stud.model.exception.InvalidFormatException;
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.model.validators.ArgumentValidator;
 import edu.ntnu.stud.model.validators.InputValidator;
-import edu.ntnu.stud.view.panels.PanelCreator;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import java.util.List;
@@ -15,14 +13,14 @@ import java.util.List;
 /**
  * <h3>Parameter Change Handler</h3>
  * <p>The class, {@code ParameterChangeHandler}, handles the update of parameters related to
- * {@link edu.ntnu.stud.model.chaosGame.ChaosGameDescription} and writes these changes to a file using {@link FileOperations}.
+ * {@link edu.ntnu.stud.model.chaosgame.ChaosGameDescription} and writes these changes to a file using {@link FileOperations}.
  * It also provides methods to create and update text fields in the user interface.
  * It uses {@link edu.ntnu.stud.model.validators.InputValidator} to validate user input.
  * The class was created to delegate the responsibility of handling parameter changes and writing to files from {@link ParameterController}.
  * It is used by {@link ParameterController} to handle parameter changes.
  * </p>
  *
- * @see edu.ntnu.stud.model.chaosGame.ChaosGameDescription
+ * @see edu.ntnu.stud.model.chaosgame.ChaosGameDescription
  * @see FileOperations
  * @see InvalidFormatException
  * @see javafx.scene.control.TextArea
@@ -39,7 +37,7 @@ public class ParameterChangeHandler {
   private final FileOperations fileOperations;
 
   /**
-   * Constructs a new {@code ParameterChangeHandler} with the specified {@link edu.ntnu.stud.model.chaosGame.ChaosGameDescription}
+   * Constructs a new {@code ParameterChangeHandler} with the specified {@link edu.ntnu.stud.model.chaosgame.ChaosGameDescription}
    * and {@link FileOperations}.
    *
    * @param description the chaos game description to update
@@ -58,7 +56,7 @@ public class ParameterChangeHandler {
    * @return a list of text fields for the Julia constant
    */
 
-  public List<TextField> createConstantCTextFields() {
+  public List<TextField> createConstantcTextFields() {
     return List.of(
             new TextField(String.valueOf(description.getJuliaConstant().getRealPart())),
             new TextField(String.valueOf(description.getJuliaConstant().getImaginaryPart()))
@@ -75,23 +73,22 @@ public class ParameterChangeHandler {
    * @param feedbackArea the text area for providing feedback
    * @param originalFilePath the path of the original file
    * @param fileNameField the text area for the file name
-   * @param fileComboBox the combo box to update with the file name
    * @throws InvalidFormatException if the input values are invalid
    */
 
-  public void updateConstantCAndWriteToFile(List<TextField> fields, TextArea feedbackArea, String originalFilePath, TextField fileNameField, ComboBox<String> fileComboBox) throws InvalidFormatException {
-    List<String> errors = InputValidator.validateConstantCFields(fields);
+  public void updateConstantcAndWriteToFile(List<TextField> fields, TextArea feedbackArea, String originalFilePath, TextField fileNameField) throws InvalidFormatException {
+    List<String> errors = InputValidator.validateConstantcFields(fields);
     ArgumentValidator.validateErrors(errors);
     description.updateJuliaConstant(Double.parseDouble(fields.get(0).getText()), Double.parseDouble(fields.get(1).getText()));
-    fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fileNameField.getText(), fileComboBox);
+    fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fileNameField.getText());
   }
 
-    /**
-     * <p>Creates text fields for the minimum coordinates.
-     * The method is used in {@link ParameterController} to create text fields for the user interface.</p>
-     *
-     * @return a list of text fields for the minimum coordinates
-     */
+  /**
+   * <p>Creates text fields for the minimum coordinates.
+   * The method is used in {@link ParameterController} to create text fields for the user interface.</p>
+   *
+   * @return a list of text fields for the minimum coordinates
+   */
 
   public List<TextField> createMinCoordsTextFields() {
     return List.of(
@@ -110,23 +107,22 @@ public class ParameterChangeHandler {
    * @param feedbackArea the text area for providing feedback
    * @param originalFilePath the path of the original file
    * @param fileNameField the text area for the file name
-   * @param fileComboBox the combo box to update with the file name
    * @throws InvalidFormatException if the input values are invalid
    */
 
-  public void updateMinCoordsAndWriteToFile(List<TextField> fields, TextArea feedbackArea, String originalFilePath, TextField fileNameField, ComboBox<String> fileComboBox) throws InvalidFormatException {
+  public void updateMinCoordsAndWriteToFile(List<TextField> fields, TextArea feedbackArea, String originalFilePath, TextField fileNameField) throws InvalidFormatException {
     List<String> errors = InputValidator.validateCoordsFields(fields);
     ArgumentValidator.validateErrors(errors);
     description.setMinCoords(new Vector2D(Double.parseDouble(fields.get(0).getText()), Double.parseDouble(fields.get(1).getText())));
-    fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fileNameField.getText(), fileComboBox);
+    fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fileNameField.getText());
   }
 
-    /**
-     * <p>Creates text fields for the maximum coordinates.
-     * The method is used in {@link ParameterController} to create text fields for the user interface.</p>
-     *
-     * @return a list of text fields for the maximum coordinates
-     */
+  /**
+   * <p>Creates text fields for the maximum coordinates.
+   * The method is used in {@link ParameterController} to create text fields for the user interface.</p>
+   *
+   * @return a list of text fields for the maximum coordinates
+   */
 
   public List<TextField> createMaxCoordsTextFields() {
     return List.of(
@@ -135,23 +131,23 @@ public class ParameterChangeHandler {
     );
   }
 
-    /**
-     * <p>Updates the maximum coordinates from the provided text fields and writes the changes to a file.
-     * The method is called in {@link ParameterController} when the user clicks the "Update" button for the maximum coordinates.
-     * Utilizes {@link InputValidator} to validate the input values, {@link ArgumentValidator} to validate the errors,
-     * and {@link FileOperations} to write the changes to a file.</p>
-     *
-     * @param fields the text fields containing the new maximum coordinates
-     * @param feedbackArea the text area for providing feedback
-     * @param originalFilePath the path of the original file
-     * @param fileComboBox the combo box to update with the file name
-     * @throws InvalidFormatException if the input values are invalid
-     */
-  public void updateMaxCoordsAndWriteToFile(List<TextField> fields, TextArea feedbackArea, String originalFilePath, TextField fileNameField, ComboBox<String> fileComboBox) throws InvalidFormatException {
+  /**
+   * <p>Updates the maximum coordinates from the provided text fields and writes the changes to a file.
+   * The method is called in {@link ParameterController} when the user clicks the "Update" button for the maximum coordinates.
+   * Utilizes {@link InputValidator} to validate the input values, {@link ArgumentValidator} to validate the errors,
+   * and {@link FileOperations} to write the changes to a file.</p>
+   *
+   * @param fields the text fields containing the new maximum coordinates
+   * @param feedbackArea the text area for providing feedback
+   * @param originalFilePath the path of the original file
+   * @throws InvalidFormatException if the input values are invalid
+   */
+
+  public void updateMaxCoordsAndWriteToFile(List<TextField> fields, TextArea feedbackArea, String originalFilePath, TextField fileNameField) throws InvalidFormatException {
     List<String> errors = InputValidator.validateCoordsFields(fields);
     ArgumentValidator.validateErrors(errors);
     description.setMaxCoords(new Vector2D(Double.parseDouble(fields.get(0).getText()), Double.parseDouble(fields.get(1).getText())));
-    fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fileNameField.getText(), fileComboBox);
+    fileOperations.writeChangesToFile(description, originalFilePath, feedbackArea, fileNameField.getText());
   }
 
   /**

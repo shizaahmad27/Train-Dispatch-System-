@@ -1,4 +1,5 @@
 package edu.ntnu.stud.model.math;
+
 import edu.ntnu.stud.model.validators.ArgumentValidator;
 
 

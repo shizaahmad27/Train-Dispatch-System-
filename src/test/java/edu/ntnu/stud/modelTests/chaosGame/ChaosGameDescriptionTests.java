@@ -1,6 +1,6 @@
 package edu.ntnu.stud.modelTests.chaosGame;
 
-import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
+import edu.ntnu.stud.model.chaosgame.ChaosGameDescription;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;
@@ -222,7 +222,7 @@ public class ChaosGameDescriptionTests {
 
       List<Matrix2x2> matrices = description.getMatrix();
       assertEquals(1, matrices.size());
-      assertEquals(new Matrix2x2(1, 2, 3, 4), matrices.get(0));
+      assertEquals(new Matrix2x2(1, 2, 3, 4), matrices.getFirst());
     }
   }
 

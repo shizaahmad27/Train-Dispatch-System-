@@ -1,6 +1,6 @@
 package edu.ntnu.stud.model.transformation;
-import edu.ntnu.stud.controller.fractalActionController.ActionController;
-import edu.ntnu.stud.controller.fractalActionController.MandelbrotController;
+import edu.ntnu.stud.controller.fractalactioncontroller.ActionController;
+import edu.ntnu.stud.controller.fractalactioncontroller.MandelbrotController;
 import edu.ntnu.stud.utils.ColorUtils;
 import javafx.scene.image.PixelWriter;
 import javafx.scene.image.WritableImage;

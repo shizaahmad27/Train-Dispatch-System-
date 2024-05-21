@@ -1,6 +1,6 @@
-package edu.ntnu.stud.model.chaosGame;
+package edu.ntnu.stud.model.chaosgame;
 
-import edu.ntnu.stud.controller.fractalActionController.ActionController;
+import edu.ntnu.stud.controller.fractalactioncontroller.ActionController;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
@@ -8,7 +8,6 @@ import edu.ntnu.stud.model.transformation.AffineTransform2D;
 import edu.ntnu.stud.model.transformation.JuliaTransform;
 import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.validators.ArgumentValidator;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,7 +36,6 @@ public class ChaosGameDescription {
   private Vector2D minCoords;
   private Vector2D maxCoords;
   private final List<Transform2D> transformationsList;
-  private String filePath;
 
 
   /**
@@ -62,6 +60,7 @@ public class ChaosGameDescription {
    *
    * @return Vector2D the {@code minCoords}
    */
+
   public Vector2D getMinCoords() {
     return minCoords;
   }
@@ -115,7 +114,6 @@ public class ChaosGameDescription {
    */
   public void setFilePath(String filePath) {
     ArgumentValidator.validateFilePath(filePath);
-    this.filePath = filePath;
   }
 
 
@@ -199,18 +197,18 @@ public class ChaosGameDescription {
    * <p> Updates the {@code Vector2D} transformation with the given index and vector values.
    * Utilizes the {@link ArgumentValidator} to validate the index and vector values.
    * Iterates through the list of {@code Transform2D} transformations and updates the {@code Vector2D} transformation.
-   * Utilizes the {@code setVector} method from {@code AffineTransform2D} to set the vector.
-   * </p>
+   * Utilizes the {@code setVector} method from {@code AffineTransform2D} to set the vector.</p>
+   *
    * @param index the index of the transformation
-   * @param x the x value of the vector
-   * @param y the y value of the vector
+   * @param x0 the x value of the vector
+   * @param x1 the y value of the vector
    */
-  public void updateVector(int index, double x, double y) {
+  public void updateVector(int index, double x0, double x1) {
     ArgumentValidator.validateIndex(index, transformationsList.size());
-    ArgumentValidator.validateVectorValues(x, y);
+    ArgumentValidator.validateVectorValues(x0, x1);
     Transform2D transform = transformationsList.get(index);
     if (transform instanceof AffineTransform2D affine) {
-      affine.setVector(new Vector2D(x, y));
+      affine.setVector(new Vector2D(x0, x1));
     }
   }
 

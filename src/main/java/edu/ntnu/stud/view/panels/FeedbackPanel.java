@@ -9,29 +9,17 @@ import javafx.scene.control.TextArea;
  * The panel contains {@code TextArea} where the user can see feedback messages.</p>
  *
  * <p>The class contains a constructor, and a function for creating the {@code TextArea}.</p>
- *
  * Responsibility: Creating a feedback panel.
  *
+ * @author Shiza Ahmad
+ * @version v1.0.0
  * @see PanelCreator
  * @see BottomPanel
  * @see TextArea
- * @author Shiza Ahmad
- * @version v1.0.0
  * @since v0.1.0
  */
 
 public class FeedbackPanel {
-  private TextArea feedbackTextArea;
-
-  /**
-   * <p>Constructor for the {@code FeedbackPanel} class.</p>
-   *
-   * <p>Creates a new {@code TextArea} for feedback messages.</p>
-   */
-  public FeedbackPanel() {
-    feedbackTextArea = createFeedbackTextArea();
-  }
-
   /**
    * <p>Creates a {@code TextArea} for feedback messages. This method is called in
    * the constructor of the class.</p>

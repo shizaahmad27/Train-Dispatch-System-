@@ -1,28 +1,28 @@
 package edu.ntnu.stud.model.validators;
-import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
-import edu.ntnu.stud.model.exception.FileOperationException;
-import javafx.scene.control.TextArea;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import edu.ntnu.stud.model.chaosgame.ChaosGameDescription;
+import edu.ntnu.stud.model.exception.FileOperationException;
 import java.io.IOException;
-import java.util.Scanner;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javafx.scene.control.TextArea;
+import java.util.Scanner;
 
 /**
  * <h3>File Exception Validator</h3>
  * <p>Class for validating file-related operations and handling exceptions.
  * It ensures that file operations are performed safely and logs any exceptions that occur.</p>
- *
+
  * Responsibility: Validate file operations and log exceptions.
  *
+ * @author shizaahmad
+ * @version v1.0.0
  * @see FileOperationException
  * @see FileNotFoundException
  * @see IOException
  * @see ChaosGameDescription
- * @author shizaahmad
- * @version v1.0.0
  * @since v0.1.0
  */
 public class FileExceptionValidator {
@@ -35,6 +35,7 @@ public class FileExceptionValidator {
    * @param file the file to validate
    * @throws FileNotFoundException if the file does not exist or is a directory
    */
+
   public static void validateFileExists(File file) throws FileNotFoundException {
     if (!file.exists() || file.isDirectory()) {
       LOGGER.log(Level.SEVERE, "File does not exist: " + file.getName());
@@ -45,7 +46,7 @@ public class FileExceptionValidator {
   /**
    * Logs an exception with a specified message.
    *
-   * @param ex the exception to log
+   * @param ex      the exception to log
    * @param message the message to log with the exception
    */
   public static void logException(Exception ex, String message) {
@@ -55,8 +56,8 @@ public class FileExceptionValidator {
   /**
    * Logs an IOException and then throws a FileOperationException.
    *
-   * @param e the IOException to log and rethrow
-   * @param x the error message prefix
+   * @param e    the IOException to log and rethrow
+   * @param x    the error message prefix
    * @param path the file path related to the exception
    * @throws FileOperationException always thrown with the provided message and the original exception
    */
@@ -114,9 +115,9 @@ public class FileExceptionValidator {
   /**
    * Validates the length of an array against an expected length.
    *
-   * @param array the array to validate
+   * @param array          the array to validate
    * @param expectedLength the expected length of the array
-   * @param errorMessage the error message to throw if validation fails
+   * @param errorMessage   the error message to throw if validation fails
    * @throws IllegalArgumentException if the array length is less than the expected length
    */
 
@@ -142,9 +143,9 @@ public class FileExceptionValidator {
   /**
    * Handles a FileNotFoundException by logging it and appending an error message to a TextArea.
    *
-   * @param ex the FileNotFoundException to handle
+   * @param ex               the FileNotFoundException to handle
    * @param feedbackTextArea the TextArea to append the error message to
-   * @param file the file that was not found
+   * @param file             the file that was not found
    */
 
   public static void handleFileNotFoundException(FileNotFoundException ex, TextArea feedbackTextArea, File file) {

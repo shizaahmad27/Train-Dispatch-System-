@@ -1,17 +1,16 @@
 package edu.ntnu.stud.model.format;
 
-import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
-import edu.ntnu.stud.model.chaosGame.ChaosGameDescriptionFactory;
+import edu.ntnu.stud.model.chaosgame.ChaosGameDescription;
+import edu.ntnu.stud.model.chaosgame.ChaosGameDescriptionFactory;
 import edu.ntnu.stud.model.exception.FileOperationException;
 import edu.ntnu.stud.model.interfaces.FileFormat;
+import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.math.Complex;
 import edu.ntnu.stud.model.math.Matrix2x2;
 import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.model.transformation.AffineTransform2D;
 import edu.ntnu.stud.model.transformation.JuliaTransform;
-import edu.ntnu.stud.model.interfaces.Transform2D;
 import edu.ntnu.stud.model.validators.FileExceptionValidator;
-
 import java.io.*;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -19,9 +18,10 @@ import java.util.stream.Stream;
 
 /**
  * <h3>Text File Format</h3>
- * <p>The class {@code TextFileFormat} implements the {@link FileFormat} interface and provides methods for reading
+ * <p>The class {@code TextFileFormat} implements the {@link FileFormat}
+ * interface and provides methods for reading
  * and writing {@link ChaosGameDescription} objects to and from text files.</p>
- *
+
  * Responsibility: Read and write {@link ChaosGameDescription} objects to and from text files.
  *
  * @see FileFormat
@@ -51,7 +51,7 @@ public class TextFileFormat implements FileFormat {
    */
 
   @Override
-  public ChaosGameDescription readFromFile(String path) throws FileNotFoundException, FileOperationException {
+  public ChaosGameDescription readFromFile(String path) throws FileNotFoundException {
     FileExceptionValidator.validateFilePath(path);
     try (Scanner scanner = new Scanner(new File(path))) {
       scanner.useDelimiter(",|\\s+");
@@ -220,6 +220,7 @@ public class TextFileFormat implements FileFormat {
    * @param parts {@code String[]} the parts of the Julia transformation. Validated to be of length 2.
    * @param transforms {@code List<Transform2D>} the list of transformations to add the Julia transformation to.
    */
+
   private static void addJuliaTransformation(String[] parts, List<Transform2D> transforms) {
     FileExceptionValidator.validateArrayLength(parts, 2, "Invalid Julia transformation data");
     Complex c = new Complex(
@@ -229,6 +230,7 @@ public class TextFileFormat implements FileFormat {
     transforms.add(new JuliaTransform(c, 1));
     transforms.add(new JuliaTransform(c, -1));
   }
+
   /**
    * <p>Adds an Affine transformation to the list of transformations. Will check if the parts are of length 6.
    * Then it will extract the matrix and vector and add the resulting Affine transformation to the list.
@@ -237,6 +239,7 @@ public class TextFileFormat implements FileFormat {
    * @param parts {@code String[]} the parts of the Affine transformation. Validated to be of length 6.
    * @param transforms {@code List<Transform2D>} the list of transformations to add the Affine transformation to.
    */
+
   private static void addAffineTransformation(String[] parts, List<Transform2D> transforms) {
     FileExceptionValidator.validateArrayLength(parts, 6, "Invalid Affine transformation data");
     Matrix2x2 matrix = new Matrix2x2(
@@ -249,6 +252,7 @@ public class TextFileFormat implements FileFormat {
     );
     transforms.add(new AffineTransform2D(matrix, vector));
   }
+
   /**
    * <p>Reads the minimum and maximum coordinates from the file. Will read the next two lines and split them
    * by comma. The resulting values will be used to create a new {@link Vector2D} object.
@@ -257,6 +261,7 @@ public class TextFileFormat implements FileFormat {
    * @param scanner {@code Scanner} the scanner to read the lines from.
    * @return a new {@code Vector2D} object.
    */
+
   private static Vector2D readMinMaxCoords(Scanner scanner) {
     FileExceptionValidator.validateHasNextLine(scanner);
     String[] lowerLeft = scanner.nextLine().split("#")[0].split(",");
@@ -266,6 +271,7 @@ public class TextFileFormat implements FileFormat {
             Double.parseDouble(lowerLeft[1].trim())
     );
   }
+
   /**
    * <p>Identifies the transformation type from the file. Will read the first line that is not a comment or empty.
    * The method is called in {@code readFromFile}</p>
@@ -273,6 +279,7 @@ public class TextFileFormat implements FileFormat {
    * @param scanner {@code Scanner} the scanner to read the lines from.
    * @return a {@code String} representing the transformation type.
    */
+
   private static String identifyTransformation(Scanner scanner) {
     return Stream.generate(scanner::nextLine)
             .map(String::trim)

@@ -2,21 +2,20 @@ package edu.ntnu.stud.utils;
 
 import edu.ntnu.stud.controller.KeyboardController;
 import edu.ntnu.stud.controller.MediatorController;
-import edu.ntnu.stud.controller.fractalActionController.ActionController;
-import edu.ntnu.stud.controller.fractalActionController.MandelbrotController;
-import edu.ntnu.stud.controller.fractalActionController.UIHandler;
-import edu.ntnu.stud.controller.parameterActionController.FileOperations;
-import edu.ntnu.stud.controller.parameterActionController.ParameterController;
-import edu.ntnu.stud.model.chaosGame.ChaosGameCanvas;
-import edu.ntnu.stud.model.chaosGame.ChaosGameDescription;
-import edu.ntnu.stud.model.chaosGame.ChaosGameFileHandler;
-import edu.ntnu.stud.model.chaosGame.ChaosGameFractalFactory;
+import edu.ntnu.stud.controller.fractalactioncontroller.ActionController;
+import edu.ntnu.stud.controller.fractalactioncontroller.MandelbrotController;
+import edu.ntnu.stud.controller.fractalactioncontroller.UiHandler;
+import edu.ntnu.stud.controller.parameteractioncontroller.FileOperations;
+import edu.ntnu.stud.controller.parameteractioncontroller.ParameterController;
+import edu.ntnu.stud.model.chaosgame.ChaosGameCanvas;
+import edu.ntnu.stud.model.chaosgame.ChaosGameDescription;
+import edu.ntnu.stud.model.chaosgame.ChaosGameFileHandler;
+import edu.ntnu.stud.model.chaosgame.ChaosGameFractalFactory;
 import edu.ntnu.stud.model.controls.KeyboardsControls;
 import edu.ntnu.stud.model.math.Vector2D;
 import edu.ntnu.stud.view.display.ChaosGameDisplay;
 import edu.ntnu.stud.view.panels.ParameterElements;
 import edu.ntnu.stud.view.panels.PanelCreator;
-import javafx.scene.control.ComboBox;
 
 import java.util.ArrayList;
 
@@ -94,13 +93,13 @@ public class DependencyManager {
   }
 
     /**
-     * Creates an instance of UIHandler.
+     * Creates an instance of UiHandler.
      *
-     * @return a new instance of UIHandler.
+     * @return a new instance of UiHandler.
      */
 
-  public UIHandler createUIHandler() {
-    return new UIHandler();
+  public UiHandler createUIHandler() {
+    return new UiHandler();
   }
 
     /**
@@ -118,12 +117,12 @@ public class DependencyManager {
      * @param parameterController the ParameterController instance to be used.
      * @param mediatorController the MediatorController instance to be used.
      * @param chaosGameFractalFactory the ChaosGameFractalFactory instance to be used.
-     * @param uiHandler the UIHandler instance to be used.
+     * @param uiHandler the UiHandler instance to be used.
      * @param mandelbrotController the MandelbrotController instance to be used.
      * @return a new instance of ActionController.
      */
 
-  public ActionController createActionController(ParameterController parameterController, MediatorController mediatorController, ChaosGameFractalFactory chaosGameFractalFactory, UIHandler uiHandler, MandelbrotController mandelbrotController) {
+  public ActionController createActionController(ParameterController parameterController, MediatorController mediatorController, ChaosGameFractalFactory chaosGameFractalFactory, UiHandler uiHandler, MandelbrotController mandelbrotController) {
     return new ActionController(parameterController, mediatorController, chaosGameFractalFactory, uiHandler, mandelbrotController);
   }
 
@@ -155,12 +154,10 @@ public class DependencyManager {
      * @param chaosGameDescription the ChaosGameDescription instance to be used.
      * @param chaosGameCanvas the ChaosGameCanvas instance to be used.
      * @param panelCreator the PanelCreator instance to be used.
-     * @param fileComboBox the ComboBox<String> instance to be used.
-     * @param mediatorController the MediatorController instance to be used.
-     * @return a new instance of ChaosGameDisplay.
+      * @return a new instance of ChaosGameDisplay.
      */
-  public ChaosGameDisplay createChaosGameDisplay(ActionController actionController, ParameterController parameterController, ChaosGameFileHandler chaosGameFileHandler, ChaosGameDescription chaosGameDescription, ChaosGameCanvas chaosGameCanvas, PanelCreator panelCreator, ComboBox<String> fileComboBox, MediatorController mediatorController) {
-    return new ChaosGameDisplay(actionController, parameterController, chaosGameFileHandler, chaosGameDescription, chaosGameCanvas, panelCreator, fileComboBox, mediatorController);
+  public ChaosGameDisplay createChaosGameDisplay(ActionController actionController, ParameterController parameterController, ChaosGameFileHandler chaosGameFileHandler, ChaosGameDescription chaosGameDescription, ChaosGameCanvas chaosGameCanvas, PanelCreator panelCreator) {
+    return new ChaosGameDisplay(actionController, parameterController, chaosGameFileHandler, chaosGameDescription, chaosGameCanvas, panelCreator);
   }
 
     /**
@@ -175,13 +172,12 @@ public class DependencyManager {
     /**
      * Creates an instance of KeyboardController.
      *
-     * @param display the ChaosGameDisplay instance to be used.
+     * @param display           the ChaosGameDisplay instance to be used.
      * @param keyboardsControls the KeyboardsControls instance to be used.
-     * @return a new instance of KeyboardController.
      */
-  public KeyboardController createKeyboardController(ChaosGameDisplay display, KeyboardsControls keyboardsControls) {
+
+  public void createKeyboardController(ChaosGameDisplay display, KeyboardsControls keyboardsControls) {
     KeyboardController keyboardController = new KeyboardController(display);
     keyboardsControls.addObserver(keyboardController);
-    return keyboardController;
   }
 }
