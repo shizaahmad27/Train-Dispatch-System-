@@ -1,5 +1,4 @@
 package edu.ntnu.stud.config;
-
 import edu.ntnu.stud.controller.fractalactioncontroller.UiHandler;
 import edu.ntnu.stud.utils.DependencyManager;
 import edu.ntnu.stud.controller.MediatorController;
