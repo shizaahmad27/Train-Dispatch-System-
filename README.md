@@ -38,3 +38,5 @@ However, if you want to decrease and print the new fractal, you have to confirm 
 - The saved files will (as of now) only save of thei directed path. This is inside resources/textFiles in the directory. 
 
 - Make sure to have all included txt files in your project for all the functionality to work. 
+
+(Project made public after submission)
