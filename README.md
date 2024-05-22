@@ -39,6 +39,6 @@ However, if you want to decrease and print the new fractal, you have to confirm 
 
 - Make sure to have all included txt files in your project for all the functionality to work. 
 
-- For the change buttons to make popups, they must be clicked twice. The first time will open them up in another window, but just go back to the main window and click the button again.
+- For the change buttons to make popups, they must be clicked twice. The first time will open them up in another window, but just go back to the main window and click the button again. 
 
 (Project made public after submission)
